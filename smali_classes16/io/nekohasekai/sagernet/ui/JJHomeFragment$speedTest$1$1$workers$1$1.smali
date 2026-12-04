@@ -465,6 +465,12 @@
 
     .line 842
     invoke-virtual {v5, v3}, Lio/nekohasekai/sagernet/database/ProxyEntity;->setStatus(I)V
+
+    # JIAJIA 664: 测速成功要清掉上一次的失败信息，否则 error 会一直挂着，
+    # 延迟排序没法用它判断「这个节点上一次是不通的」。
+    const/4 p1, 0x0
+
+    invoke-virtual {v5, p1}, Lio/nekohasekai/sagernet/database/ProxyEntity;->setError(Ljava/lang/String;)V
     :try_end_a6
     .catch Ljava/lang/Exception; {:try_start_9a .. :try_end_a6} :catch_aa
 

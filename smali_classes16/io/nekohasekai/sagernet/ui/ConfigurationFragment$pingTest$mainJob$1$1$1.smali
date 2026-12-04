@@ -551,6 +551,11 @@
 
     invoke-virtual {v1, v3}, Lio/nekohasekai/sagernet/database/ProxyEntity;->setPing(I)V
 
+    # JIAJIA 664: 成功即清空上次失败信息
+    const/4 v3, 0x0
+
+    invoke-virtual {v1, v3}, Lio/nekohasekai/sagernet/database/ProxyEntity;->setError(Ljava/lang/String;)V
+
     .line 779
     iget-object v3, p0, Lio/nekohasekai/sagernet/ui/ConfigurationFragment$pingTest$mainJob$1$1$1;->$test:Lio/nekohasekai/sagernet/ui/ConfigurationFragment$TestDialog;
 

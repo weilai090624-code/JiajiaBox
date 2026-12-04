@@ -22,6 +22,8 @@ public final class NodeSortHelper {
     private static boolean byLatency = false;
     /** 最近一次排序里已测（ping > 0）的节点数，用来在抽屉上给个直观提示。 */
     private static int measuredCount = 0;
+    /** 最近一次排序/切换的结果摘要，直接显示在抽屉那行，方便定位问题。 */
+    private static String lastStatus = "-";
     private static boolean initialized = false;
 
     public static boolean byLatency() { return byLatency; }
@@ -57,6 +59,23 @@ public final class NodeSortHelper {
     public static String title(android.content.Context context) {
         ensureLoaded(context);
         return "节点排序 · " + label();
+    }
+
+    private static boolean field(Object target, String name, Object value) {
+        Class<?> type = target.getClass();
+        while (type != null) {
+            try {
+                Field found = type.getDeclaredField(name);
+                found.setAccessible(true);
+                found.set(target, value);
+                return true;
+            } catch (NoSuchFieldException ignored) {
+                type = type.getSuperclass();
+            } catch (Throwable ignored) {
+                return false;
+            }
+        }
+        return false;
     }
 
     private static Object field(Object target, String name) {
@@ -109,11 +128,21 @@ public final class NodeSortHelper {
     }
 
     /**
-     * 已测 = ping > 0。之前要求 status == 1，可是重启后 status 常常还是 0（行上仍显示毫秒），
-     * 结果所有节点都被当成未测，延迟排序退化成订阅顺序，切换看着像没反应。
+     * 已测 = status == 1、ping > 0、且没有上一次的失败信息。
+     *
+     * error 字段记录「上一次测速失败的原因」，测速成功时会被清空（664 补的）。
+     * 只看 status/ping 不够：失败过的节点如果后来又成功过一次、或者 status 没写进库，
+     * 就会带着旧延迟留在中间——用户看到的「延迟排序混进不通的节点」就是这批。
      */
     private static boolean measured(Object proxy) {
-        return pingOf(proxy) > 0;
+        return statusOf(proxy) == 1 && pingOf(proxy) > 0 && errorOf(proxy) == null;
+    }
+
+    private static String errorOf(Object proxy) {
+        Object value = invoke(proxy, "getError");
+        if (!(value instanceof String)) return null;
+        String text = ((String) value).trim();
+        return text.isEmpty() ? null : text;
     }
 
     /** 订阅顺序比较：userOrder 升序，同值按 id。 */
@@ -140,9 +169,22 @@ public final class NodeSortHelper {
             List<Object> sorted = new ArrayList<>((List<Object>) current);
             Collections.sort(sorted, byLatency ? LATENCY : SUBSCRIPTION);
             measuredCount = countMeasured(sorted);
-            adapter.getClass().getMethod("submit", List.class).invoke(adapter, sorted);
+            try {
+                adapter.getClass().getMethod("submit", List.class).invoke(adapter, sorted);
+            } catch (Throwable submitError) {
+                // submit 走不通就直接换列表再通知刷新，保证界面一定换序
+                if (!field(adapter, "list", sorted)) throw submitError;
+                adapter.getClass().getMethod("notifyDataSetChanged").invoke(adapter);
+                lastStatus = "n=" + sorted.size() + " m=" + measuredCount + " fb";
+                record("applyTo fallback (submit failed): " + submitError);
+                SortDump.write(app(), "apply-fallback", adapter, current, sorted);
+                return true;
+            }
+            lastStatus = "n=" + sorted.size() + " m=" + measuredCount;
+            SortDump.write(app(), "apply", adapter, current, sorted);
             return true;
         } catch (Throwable error) {
+            lastStatus = "err:" + error.getClass().getSimpleName();
             record("applyTo failed: " + error);
             return false;
         }
@@ -214,6 +256,15 @@ public final class NodeSortHelper {
         }
     }
 
+    static android.content.Context app() {
+        try {
+            return (android.content.Context) Class.forName("io.nekohasekai.sagernet.ktx.UtilsKt")
+                .getMethod("getApp").invoke(null);
+        } catch (Throwable ignored) {
+            return null;
+        }
+    }
+
     private static int countMeasured(List<Object> list) {
         int count = 0;
         for (Object item : list) {
@@ -223,6 +274,8 @@ public final class NodeSortHelper {
     }
 
     public static int measuredCount() { return measuredCount; }
+
+    public static String lastStatus() { return lastStatus; }
 
     private static void record(String message) {
         try {
@@ -279,7 +332,9 @@ public final class NodeSortHelper {
             Collections.sort(result, byLatency ? LATENCY : SUBSCRIPTION);
             measuredCount = countMeasured(result);
             return result;
-        } catch (Throwable ignored) {
+        } catch (Throwable error) {
+            lastStatus = "sort-err:" + error.getClass().getSimpleName();
+            record("sortList failed: " + error);
             return input;
         }
     }

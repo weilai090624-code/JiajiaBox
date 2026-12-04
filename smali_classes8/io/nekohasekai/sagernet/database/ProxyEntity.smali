@@ -5210,12 +5210,23 @@
 .end method
 
 .method public final setStatus(I)V
-    .registers 2
+    .registers 3
     .param p1, "<set-?>"    # I
 
     .line 53
     iput p1, p0, Lio/nekohasekai/sagernet/database/ProxyEntity;->status:I
 
+    # JIAJIA 662: 只有 status == 1 才代表延迟有效；测速失败/未测时把旧 ping 清掉，
+    # 否则失败节点带着上次的旧延迟值参与排序，延迟排序里就会混进不通的节点。
+    const/4 v0, 0x1
+
+    if-eq p1, v0, :skip_clear_ping
+
+    const/4 v0, -0x1
+
+    iput v0, p0, Lio/nekohasekai/sagernet/database/ProxyEntity;->ping:I
+
+    :skip_clear_ping
     return-void
 .end method
 

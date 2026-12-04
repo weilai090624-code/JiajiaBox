@@ -2685,48 +2685,8 @@
     invoke-static {v0, p0}, Ljava/util/Collections;->sort(Ljava/util/List;Ljava/util/Comparator;)V
 
     .line 59
-    nop
-
-    .line 60
-    invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
-
-    move-result-object p0
-
-    const-wide/16 v1, 0x1
-
-    move-wide v3, v1
-
-    :goto_15
-    invoke-interface {p0}, Ljava/util/Iterator;->hasNext()Z
-
-    move-result v5
-
-    if-eqz v5, :cond_28
-
-    invoke-interface {p0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
-
-    move-result-object v5
-
-    check-cast v5, Lio/nekohasekai/sagernet/database/ProxyEntity;
-
-    add-long v6, v3, v1
-
-    invoke-virtual {v5, v3, v4}, Lio/nekohasekai/sagernet/database/ProxyEntity;->setUserOrder(J)V
-
-    move-wide v3, v6
-
-    goto :goto_15
-
-    .line 61
-    :cond_28
-    sget-object p0, Lio/nekohasekai/sagernet/database/SagerDatabase;->Companion:Lio/nekohasekai/sagernet/database/SagerDatabase$Companion;
-
-    invoke-virtual {p0}, Lio/nekohasekai/sagernet/database/SagerDatabase$Companion;->getProxyDao()Lio/nekohasekai/sagernet/database/ProxyEntity$Dao;
-
-    move-result-object p0
-
-    invoke-interface {p0, v0}, Lio/nekohasekai/sagernet/database/ProxyEntity$Dao;->updateProxy(Ljava/util/List;)I
-
-    .line 62
+    # JIAJIA 666: 以前这里把「按延迟排好的顺序」写回 userOrder 并落库，
+    # 等于每次全测完就把订阅顺序永久改写成延迟顺序，之后切「订阅顺序」就看不出区别。
+    # 只保留内存排序用于展示，不再回写数据库。
     return-object v0
 .end method

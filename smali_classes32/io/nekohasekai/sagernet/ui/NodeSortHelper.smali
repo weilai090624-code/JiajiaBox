@@ -34,6 +34,8 @@
 
 .field private static initialized:Z
 
+.field private static lastStatus:Ljava/lang/String;
+
 .field private static measuredCount:I
 
 .field private static pending:Ljava/lang/Runnable;
@@ -53,27 +55,32 @@
     .line 24
     sput v0, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->measuredCount:I
 
-    .line 25
+    .line 26
+    const-string v1, "-"
+
+    sput-object v1, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->lastStatus:Ljava/lang/String;
+
+    .line 27
     sput-boolean v0, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->initialized:Z
 
-    .line 151
+    .line 193
     new-instance v0, Lio/nekohasekai/sagernet/ui/NodeSortHelper$1;
 
     invoke-direct {v0}, Lio/nekohasekai/sagernet/ui/NodeSortHelper$1;-><init>()V
 
     sput-object v0, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->SUBSCRIPTION:Ljava/util/Comparator;
 
-    .line 158
+    .line 200
     new-instance v0, Lio/nekohasekai/sagernet/ui/NodeSortHelper$2;
 
     invoke-direct {v0}, Lio/nekohasekai/sagernet/ui/NodeSortHelper$2;-><init>()V
 
     sput-object v0, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->LATENCY:Ljava/util/Comparator;
 
-    .line 172
+    .line 214
     new-instance v0, Landroid/os/Handler;
 
-    .line 173
+    .line 215
     invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
 
     move-result-object v1
@@ -82,7 +89,7 @@
 
     sput-object v0, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->MAIN:Landroid/os/Handler;
 
-    .line 172
+    .line 214
     return-void
 .end method
 
@@ -155,121 +162,358 @@
     return-object p0
 .end method
 
-.method public static applyTo(Ljava/lang/Object;)Z
-    .registers 8
+.method static app()Landroid/content/Context;
+    .registers 5
 
-    .line 135
+    .line 261
     const/4 v0, 0x0
 
-    if-nez p0, :cond_4
+    :try_start_1
+    const-string v1, "io.nekohasekai.sagernet.ktx.UtilsKt"
 
-    return v0
+    invoke-static {v1}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
 
-    .line 137
-    :cond_4
-    :try_start_4
+    move-result-object v1
+
+    const-string v2, "getApp"
+
+    const/4 v3, 0x0
+
+    new-array v4, v3, [Ljava/lang/Class;
+
+    .line 262
+    invoke-virtual {v1, v2, v4}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+
+    move-result-object v1
+
+    new-array v2, v3, [Ljava/lang/Object;
+
+    invoke-virtual {v1, v0, v2}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Landroid/content/Context;
+    :try_end_18
+    .catchall {:try_start_1 .. :try_end_18} :catchall_19
+
+    .line 261
+    return-object v1
+
+    .line 263
+    :catchall_19
+    move-exception v1
+
+    .line 264
+    return-object v0
+.end method
+
+.method public static applyTo(Ljava/lang/Object;)Z
+    .registers 11
+
+    .line 164
+    const-string v0, " m="
+
+    const-string v1, "n="
+
+    const/4 v2, 0x0
+
+    if-nez p0, :cond_8
+
+    return v2
+
+    .line 166
+    :cond_8
+    :try_start_8
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
-    move-result-object v1
+    move-result-object v3
 
-    const-string v2, "getList"
+    const-string v4, "getList"
 
-    new-array v3, v0, [Ljava/lang/Class;
+    new-array v5, v2, [Ljava/lang/Class;
 
-    invoke-virtual {v1, v2, v3}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+    invoke-virtual {v3, v4, v5}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 
-    move-result-object v1
+    move-result-object v3
 
-    .line 138
-    new-array v2, v0, [Ljava/lang/Object;
+    .line 167
+    new-array v4, v2, [Ljava/lang/Object;
 
-    invoke-virtual {v1, p0, v2}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-virtual {v3, p0, v4}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
-    move-result-object v1
+    move-result-object v3
 
-    .line 139
-    instance-of v2, v1, Ljava/util/List;
+    .line 168
+    instance-of v4, v3, Ljava/util/List;
 
-    if-nez v2, :cond_1b
+    if-nez v4, :cond_1f
 
-    return v0
+    return v2
 
-    .line 140
-    :cond_1b
-    new-instance v2, Ljava/util/ArrayList;
+    .line 169
+    :cond_1f
+    new-instance v4, Ljava/util/ArrayList;
 
-    check-cast v1, Ljava/util/List;
+    move-object v5, v3
 
-    invoke-direct {v2, v1}, Ljava/util/ArrayList;-><init>(Ljava/util/Collection;)V
+    check-cast v5, Ljava/util/List;
 
-    .line 141
-    sget-boolean v1, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->byLatency:Z
+    invoke-direct {v4, v5}, Ljava/util/ArrayList;-><init>(Ljava/util/Collection;)V
 
-    if-eqz v1, :cond_29
+    .line 170
+    sget-boolean v5, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->byLatency:Z
 
-    sget-object v1, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->LATENCY:Ljava/util/Comparator;
+    if-eqz v5, :cond_2e
 
-    goto :goto_2b
+    sget-object v5, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->LATENCY:Ljava/util/Comparator;
 
-    :cond_29
-    sget-object v1, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->SUBSCRIPTION:Ljava/util/Comparator;
+    goto :goto_30
 
-    :goto_2b
-    invoke-static {v2, v1}, Ljava/util/Collections;->sort(Ljava/util/List;Ljava/util/Comparator;)V
+    :cond_2e
+    sget-object v5, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->SUBSCRIPTION:Ljava/util/Comparator;
 
-    .line 142
-    invoke-static {v2}, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->countMeasured(Ljava/util/List;)I
+    :goto_30
+    invoke-static {v4, v5}, Ljava/util/Collections;->sort(Ljava/util/List;Ljava/util/Comparator;)V
 
-    move-result v1
+    .line 171
+    invoke-static {v4}, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->countMeasured(Ljava/util/List;)I
 
-    sput v1, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->measuredCount:I
+    move-result v5
 
-    .line 143
+    sput v5, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->measuredCount:I
+    :try_end_39
+    .catchall {:try_start_8 .. :try_end_39} :catchall_df
+
+    .line 173
+    const/4 v5, 0x1
+
+    :try_start_3a
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
+    move-result-object v6
+
+    const-string v7, "submit"
+
+    new-array v8, v5, [Ljava/lang/Class;
+
+    const-class v9, Ljava/util/List;
+
+    aput-object v9, v8, v2
+
+    invoke-virtual {v6, v7, v8}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+
+    move-result-object v6
+
+    new-array v7, v5, [Ljava/lang/Object;
+
+    aput-object v4, v7, v2
+
+    invoke-virtual {v6, p0, v7}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+    :try_end_51
+    .catchall {:try_start_3a .. :try_end_51} :catchall_7d
+
+    .line 182
+    nop
+
+    .line 183
+    :try_start_52
+    new-instance v6, Ljava/lang/StringBuilder;
+
+    invoke-direct {v6}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v6, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
     move-result-object v1
 
-    const-string v3, "submit"
+    invoke-interface {v4}, Ljava/util/List;->size()I
 
-    const/4 v4, 0x1
+    move-result v6
 
-    new-array v5, v4, [Ljava/lang/Class;
-
-    const-class v6, Ljava/util/List;
-
-    aput-object v6, v5, v0
-
-    invoke-virtual {v1, v3, v5}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+    invoke-virtual {v1, v6}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
     move-result-object v1
 
-    new-array v3, v4, [Ljava/lang/Object;
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    aput-object v2, v3, v0
+    move-result-object v0
 
-    invoke-virtual {v1, p0, v3}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
-    :try_end_4c
-    .catchall {:try_start_4 .. :try_end_4c} :catchall_4d
+    sget v1, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->measuredCount:I
 
-    .line 144
-    return v4
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    .line 145
-    :catchall_4d
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    sput-object v0, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->lastStatus:Ljava/lang/String;
+
+    .line 184
+    invoke-static {}, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->app()Landroid/content/Context;
+
+    move-result-object v0
+
+    const-string v1, "apply"
+
+    invoke-static {v0, v1, p0, v3, v4}, Lio/nekohasekai/sagernet/ui/SortDump;->write(Landroid/content/Context;Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V
+
+    .line 185
+    return v5
+
+    .line 174
+    :catchall_7d
+    move-exception v6
+
+    .line 176
+    const-string v7, "list"
+
+    invoke-static {p0, v7, v4}, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->field(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Object;)Z
+
+    move-result v7
+
+    if-eqz v7, :cond_de
+
+    .line 177
+    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object v7
+
+    const-string v8, "notifyDataSetChanged"
+
+    new-array v9, v2, [Ljava/lang/Class;
+
+    invoke-virtual {v7, v8, v9}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+
+    move-result-object v7
+
+    new-array v8, v2, [Ljava/lang/Object;
+
+    invoke-virtual {v7, p0, v8}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 178
+    new-instance v7, Ljava/lang/StringBuilder;
+
+    invoke-direct {v7}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v7, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-interface {v4}, Ljava/util/List;->size()I
+
+    move-result v7
+
+    invoke-virtual {v1, v7}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    sget v1, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->measuredCount:I
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v1, " fb"
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    sput-object v0, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->lastStatus:Ljava/lang/String;
+
+    .line 179
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v1, "applyTo fallback (submit failed): "
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {v0}, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->record(Ljava/lang/String;)V
+
+    .line 180
+    invoke-static {}, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->app()Landroid/content/Context;
+
+    move-result-object v0
+
+    const-string v1, "apply-fallback"
+
+    invoke-static {v0, v1, p0, v3, v4}, Lio/nekohasekai/sagernet/ui/SortDump;->write(Landroid/content/Context;Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V
+
+    .line 181
+    return v5
+
+    .line 176
+    :cond_de
+    throw v6
+    :try_end_df
+    .catchall {:try_start_52 .. :try_end_df} :catchall_df
+
+    .line 186
+    :catchall_df
     move-exception p0
 
-    .line 146
-    new-instance v1, Ljava/lang/StringBuilder;
+    .line 187
+    new-instance v0, Ljava/lang/StringBuilder;
 
-    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "applyTo failed: "
+    const-string v1, "err:"
 
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v1
 
-    invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+    invoke-virtual {v1}, Ljava/lang/Class;->getSimpleName()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    sput-object v0, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->lastStatus:Ljava/lang/String;
+
+    .line 188
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v1, "applyTo failed: "
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
 
     move-result-object p0
 
@@ -279,14 +523,14 @@
 
     invoke-static {p0}, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->record(Ljava/lang/String;)V
 
-    .line 147
-    return v0
+    .line 189
+    return v2
 .end method
 
 .method public static byLatency()Z
     .registers 1
 
-    .line 27
+    .line 29
     sget-boolean v0, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->byLatency:Z
 
     return v0
@@ -295,7 +539,7 @@
 .method private static compareSubscription(Ljava/lang/Object;Ljava/lang/Object;)I
     .registers 6
 
-    .line 121
+    .line 150
     invoke-static {p0}, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->orderOf(Ljava/lang/Object;)J
 
     move-result-wide v0
@@ -308,12 +552,12 @@
 
     move-result v0
 
-    .line 122
+    .line 151
     if-eqz v0, :cond_f
 
     return v0
 
-    .line 123
+    .line 152
     :cond_f
     invoke-static {p0}, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->idOf(Ljava/lang/Object;)J
 
@@ -341,10 +585,10 @@
         }
     .end annotation
 
-    .line 218
+    .line 269
     nop
 
-    .line 219
+    .line 270
     invoke-interface {p0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object p0
@@ -362,7 +606,7 @@
 
     move-result-object v1
 
-    .line 220
+    .line 271
     invoke-static {v1}, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->measured(Ljava/lang/Object;)Z
 
     move-result v1
@@ -371,11 +615,11 @@
 
     add-int/lit8 v0, v0, 0x1
 
-    .line 221
+    .line 272
     :cond_18
     goto :goto_6
 
-    .line 222
+    .line 273
     :cond_19
     return v0
 .end method
@@ -383,7 +627,7 @@
 .method private static ensureLoaded(Landroid/content/Context;)V
     .registers 2
 
-    .line 31
+    .line 33
     sget-boolean v0, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->initialized:Z
 
     if-nez v0, :cond_e
@@ -392,50 +636,93 @@
 
     goto :goto_e
 
-    .line 32
+    .line 34
     :cond_7
     const/4 v0, 0x1
 
     sput-boolean v0, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->initialized:Z
 
-    .line 33
+    .line 35
     invoke-static {p0}, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->load(Landroid/content/Context;)V
 
-    .line 34
+    .line 36
     return-void
 
-    .line 31
+    .line 33
     :cond_e
     :goto_e
     return-void
 .end method
 
+.method private static errorOf(Ljava/lang/Object;)Ljava/lang/String;
+    .registers 3
+
+    .line 142
+    const-string v0, "getError"
+
+    invoke-static {p0, v0}, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->invoke(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object p0
+
+    .line 143
+    instance-of v0, p0, Ljava/lang/String;
+
+    const/4 v1, 0x0
+
+    if-nez v0, :cond_c
+
+    return-object v1
+
+    .line 144
+    :cond_c
+    check-cast p0, Ljava/lang/String;
+
+    invoke-virtual {p0}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object p0
+
+    .line 145
+    invoke-virtual {p0}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_19
+
+    goto :goto_1a
+
+    :cond_19
+    move-object v1, p0
+
+    :goto_1a
+    return-object v1
+.end method
+
 .method private static field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
     .registers 6
 
-    .line 63
+    .line 82
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v0
 
-    .line 64
+    .line 83
     :goto_4
     const/4 v1, 0x0
 
     if-eqz v0, :cond_1c
 
-    .line 66
+    .line 85
     :try_start_7
     invoke-virtual {v0, p1}, Ljava/lang/Class;->getDeclaredField(Ljava/lang/String;)Ljava/lang/reflect/Field;
 
     move-result-object v2
 
-    .line 67
+    .line 86
     const/4 v3, 0x1
 
     invoke-virtual {v2, v3}, Ljava/lang/reflect/Field;->setAccessible(Z)V
 
-    .line 68
+    .line 87
     invoke-virtual {v2, p0}, Ljava/lang/reflect/Field;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object p0
@@ -445,53 +732,111 @@
 
     return-object p0
 
-    .line 71
+    .line 90
     :catchall_14
     move-exception p0
 
-    .line 72
+    .line 91
     return-object v1
 
-    .line 69
+    .line 88
     :catch_16
     move-exception v1
 
-    .line 70
+    .line 89
     invoke-virtual {v0}, Ljava/lang/Class;->getSuperclass()Ljava/lang/Class;
 
     move-result-object v0
 
-    .line 73
+    .line 92
     goto :goto_4
 
-    .line 75
+    .line 94
     :cond_1c
     return-object v1
+.end method
+
+.method private static field(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Object;)Z
+    .registers 7
+
+    .line 65
+    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object v0
+
+    .line 66
+    :goto_4
+    const/4 v1, 0x0
+
+    if-eqz v0, :cond_1b
+
+    .line 68
+    :try_start_7
+    invoke-virtual {v0, p1}, Ljava/lang/Class;->getDeclaredField(Ljava/lang/String;)Ljava/lang/reflect/Field;
+
+    move-result-object v2
+
+    .line 69
+    const/4 v3, 0x1
+
+    invoke-virtual {v2, v3}, Ljava/lang/reflect/Field;->setAccessible(Z)V
+
+    .line 70
+    invoke-virtual {v2, p0, p2}, Ljava/lang/reflect/Field;->set(Ljava/lang/Object;Ljava/lang/Object;)V
+    :try_end_12
+    .catch Ljava/lang/NoSuchFieldException; {:try_start_7 .. :try_end_12} :catch_15
+    .catchall {:try_start_7 .. :try_end_12} :catchall_13
+
+    .line 71
+    return v3
+
+    .line 74
+    :catchall_13
+    move-exception p0
+
+    .line 75
+    return v1
+
+    .line 72
+    :catch_15
+    move-exception v1
+
+    .line 73
+    invoke-virtual {v0}, Ljava/lang/Class;->getSuperclass()Ljava/lang/Class;
+
+    move-result-object v0
+
+    .line 76
+    goto :goto_4
+
+    .line 78
+    :cond_1b
+    return v1
 .end method
 
 .method public static findAdapter(Landroid/app/Activity;)Ljava/lang/Object;
     .registers 2
 
-    .line 244
+    .line 297
     const/4 v0, 0x0
 
     if-nez p0, :cond_4
 
     return-object v0
 
-    .line 246
+    .line 299
     :cond_4
     :try_start_4
     invoke-virtual {p0}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
 
     move-result-object p0
 
-    .line 247
+    .line 300
     if-nez p0, :cond_b
 
     return-object v0
 
-    .line 248
+    .line 301
     :cond_b
     invoke-virtual {p0}, Landroid/view/Window;->getDecorView()Landroid/view/View;
 
@@ -505,25 +850,25 @@
 
     return-object p0
 
-    .line 249
+    .line 302
     :catchall_14
     move-exception p0
 
-    .line 250
+    .line 303
     return-object v0
 .end method
 
 .method private static idOf(Ljava/lang/Object;)J
     .registers 3
 
-    .line 87
+    .line 106
     const-string v0, "getId"
 
     invoke-static {p0, v0}, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->invoke(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
 
     move-result-object p0
 
-    .line 88
+    .line 107
     instance-of v0, p0, Ljava/lang/Number;
 
     if-eqz v0, :cond_11
@@ -536,7 +881,7 @@
 
     return-wide v0
 
-    .line 89
+    .line 108
     :cond_11
     const-wide v0, 0x7fffffffffffffffL
 
@@ -546,7 +891,7 @@
 .method private static invoke(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
     .registers 5
 
-    .line 80
+    .line 99
     :try_start_0
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -570,11 +915,11 @@
 
     return-object p0
 
-    .line 81
+    .line 100
     :catchall_12
     move-exception p0
 
-    .line 82
+    .line 101
     const/4 p0, 0x0
 
     return-object p0
@@ -583,7 +928,7 @@
 .method public static label()Ljava/lang/String;
     .registers 1
 
-    .line 54
+    .line 56
     sget-boolean v0, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->byLatency:Z
 
     if-eqz v0, :cond_7
@@ -599,15 +944,24 @@
     return-object v0
 .end method
 
+.method public static lastStatus()Ljava/lang/String;
+    .registers 1
+
+    .line 278
+    sget-object v0, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->lastStatus:Ljava/lang/String;
+
+    return-object v0
+.end method
+
 .method private static load(Landroid/content/Context;)V
     .registers 3
 
-    .line 37
+    .line 39
     if-nez p0, :cond_3
 
     return-void
 
-    .line 39
+    .line 41
     :cond_3
     :try_start_3
     const-string v0, "jj_node_sort"
@@ -620,7 +974,7 @@
 
     const-string v0, "by_latency"
 
-    .line 40
+    .line 42
     invoke-interface {p0, v0, v1}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
 
     move-result p0
@@ -629,43 +983,55 @@
     :try_end_12
     .catchall {:try_start_3 .. :try_end_12} :catchall_13
 
-    .line 42
+    .line 44
     goto :goto_14
 
-    .line 41
+    .line 43
     :catchall_13
     move-exception p0
 
-    .line 43
+    .line 45
     :goto_14
     return-void
 .end method
 
 .method private static measured(Ljava/lang/Object;)Z
-    .registers 1
+    .registers 3
 
-    .line 116
+    .line 138
+    invoke-static {p0}, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->statusOf(Ljava/lang/Object;)I
+
+    move-result v0
+
+    const/4 v1, 0x1
+
+    if-ne v0, v1, :cond_14
+
     invoke-static {p0}, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->pingOf(Ljava/lang/Object;)I
 
-    move-result p0
+    move-result v0
 
-    if-lez p0, :cond_8
+    if-lez v0, :cond_14
 
-    const/4 p0, 0x1
+    invoke-static {p0}, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->errorOf(Ljava/lang/Object;)Ljava/lang/String;
 
-    goto :goto_9
+    move-result-object p0
 
-    :cond_8
-    const/4 p0, 0x0
+    if-nez p0, :cond_14
 
-    :goto_9
-    return p0
+    goto :goto_15
+
+    :cond_14
+    const/4 v1, 0x0
+
+    :goto_15
+    return v1
 .end method
 
 .method public static measuredCount()I
     .registers 1
 
-    .line 225
+    .line 276
     sget v0, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->measuredCount:I
 
     return v0
@@ -674,7 +1040,7 @@
 .method public static onRowUpdated(Ljava/lang/Object;)V
     .registers 5
 
-    .line 183
+    .line 225
     if-eqz p0, :cond_33
 
     sget-boolean v0, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->byLatency:Z
@@ -683,7 +1049,7 @@
 
     goto :goto_33
 
-    .line 185
+    .line 227
     :cond_7
     invoke-static {}, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->runningTest()Z
 
@@ -693,17 +1059,17 @@
 
     return-void
 
-    .line 186
+    .line 228
     :cond_e
     const-class v0, Lio/nekohasekai/sagernet/ui/NodeSortHelper;
 
     monitor-enter v0
 
-    .line 187
+    .line 229
     :try_start_11
     sput-object p0, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->pendingAdapter:Ljava/lang/Object;
 
-    .line 188
+    .line 230
     sget-object p0, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->pending:Ljava/lang/Runnable;
 
     if-eqz p0, :cond_1e
@@ -714,7 +1080,7 @@
 
     invoke-virtual {p0, v1}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
 
-    .line 189
+    .line 231
     :cond_1e
     new-instance p0, Lio/nekohasekai/sagernet/ui/NodeSortHelper$3;
 
@@ -722,7 +1088,7 @@
 
     sput-object p0, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->pending:Ljava/lang/Runnable;
 
-    .line 201
+    .line 243
     sget-object p0, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->MAIN:Landroid/os/Handler;
 
     sget-object v1, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->pending:Ljava/lang/Runnable;
@@ -731,13 +1097,13 @@
 
     invoke-virtual {p0, v1, v2, v3}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
 
-    .line 202
+    .line 244
     monitor-exit v0
 
-    .line 203
+    .line 245
     return-void
 
-    .line 202
+    .line 244
     :catchall_30
     move-exception p0
 
@@ -747,7 +1113,7 @@
 
     throw p0
 
-    .line 183
+    .line 225
     :cond_33
     :goto_33
     return-void
@@ -756,14 +1122,14 @@
 .method private static orderOf(Ljava/lang/Object;)J
     .registers 3
 
-    .line 94
+    .line 113
     const-string v0, "getUserOrder"
 
     invoke-static {p0, v0}, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->invoke(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
 
     move-result-object v0
 
-    .line 95
+    .line 114
     instance-of v1, v0, Ljava/lang/Number;
 
     if-eqz v1, :cond_11
@@ -776,7 +1142,7 @@
 
     return-wide v0
 
-    .line 96
+    .line 115
     :cond_11
     invoke-static {p0}, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->idOf(Ljava/lang/Object;)J
 
@@ -788,14 +1154,14 @@
 .method private static pingOf(Ljava/lang/Object;)I
     .registers 2
 
-    .line 100
+    .line 119
     const-string v0, "getPing"
 
     invoke-static {p0, v0}, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->invoke(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
 
     move-result-object p0
 
-    .line 101
+    .line 120
     instance-of v0, p0, Ljava/lang/Number;
 
     if-eqz v0, :cond_11
@@ -808,7 +1174,7 @@
 
     return p0
 
-    .line 102
+    .line 121
     :cond_11
     const/4 p0, -0x1
 
@@ -818,13 +1184,13 @@
 .method private static record(Ljava/lang/String;)V
     .registers 5
 
-    .line 229
+    .line 282
     :try_start_0
     const-string v0, "JJSort"
 
     invoke-static {v0, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 230
+    .line 283
     const-string v0, "io.nekohasekai.sagernet.ktx.UtilsKt"
 
     invoke-static {v0}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
@@ -837,7 +1203,7 @@
 
     new-array v3, v2, [Ljava/lang/Class;
 
-    .line 231
+    .line 284
     invoke-virtual {v0, v1, v3}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 
     move-result-object v0
@@ -852,12 +1218,12 @@
 
     check-cast v0, Landroid/content/Context;
 
-    .line 232
+    .line 285
     invoke-virtual {v0}, Landroid/content/Context;->getCacheDir()Ljava/io/File;
 
     move-result-object v0
 
-    .line 233
+    .line 286
     new-instance v1, Ljava/io/File;
 
     const-string v2, "diagnostic-recording"
@@ -872,7 +1238,7 @@
 
     return-void
 
-    .line 234
+    .line 287
     :cond_2f
     new-instance v1, Ljava/io/FileOutputStream;
 
@@ -888,7 +1254,7 @@
     :try_end_3c
     .catchall {:try_start_0 .. :try_end_3c} :catchall_74
 
-    .line 236
+    .line 289
     :try_start_3c
     new-instance v0, Ljava/lang/StringBuilder;
 
@@ -932,16 +1298,16 @@
     :try_end_66
     .catchall {:try_start_3c .. :try_end_66} :catchall_6a
 
-    .line 237
+    .line 290
     :try_start_66
     invoke-virtual {v1}, Ljava/io/FileOutputStream;->close()V
     :try_end_69
     .catchall {:try_start_66 .. :try_end_69} :catchall_74
 
-    .line 239
+    .line 292
     goto :goto_75
 
-    .line 234
+    .line 287
     :catchall_6a
     move-exception p0
 
@@ -963,11 +1329,11 @@
     :try_end_74
     .catchall {:try_start_70 .. :try_end_74} :catchall_74
 
-    .line 238
+    .line 291
     :catchall_74
     move-exception p0
 
-    .line 240
+    .line 293
     :goto_75
     return-void
 .end method
@@ -975,26 +1341,26 @@
 .method public static restore(Landroid/app/Activity;)V
     .registers 1
 
-    .line 289
+    .line 344
     if-nez p0, :cond_3
 
     return-void
 
-    .line 290
+    .line 345
     :cond_3
     invoke-static {p0}, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->load(Landroid/content/Context;)V
 
-    .line 291
+    .line 346
     invoke-static {p0}, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->findAdapter(Landroid/app/Activity;)Ljava/lang/Object;
 
     move-result-object p0
 
-    .line 292
+    .line 347
     if-eqz p0, :cond_f
 
     invoke-static {p0}, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->applyTo(Ljava/lang/Object;)Z
 
-    .line 293
+    .line 348
     :cond_f
     return-void
 .end method
@@ -1002,7 +1368,7 @@
 .method private static runningTest()Z
     .registers 5
 
-    .line 208
+    .line 250
     const/4 v0, 0x0
 
     :try_start_1
@@ -1012,7 +1378,7 @@
 
     move-result-object v1
 
-    .line 209
+    .line 251
     const-string v2, "INSTANCE"
 
     invoke-virtual {v1, v2}, Ljava/lang/Class;->getField(Ljava/lang/String;)Ljava/lang/reflect/Field;
@@ -1025,7 +1391,7 @@
 
     move-result-object v2
 
-    .line 210
+    .line 252
     const-string v3, "getRunningTest"
 
     new-array v4, v0, [Ljava/lang/Class;
@@ -1040,7 +1406,7 @@
 
     move-result-object v1
 
-    .line 211
+    .line 253
     instance-of v2, v1, Ljava/lang/Boolean;
 
     if-eqz v2, :cond_2d
@@ -1060,23 +1426,23 @@
     :cond_2d
     return v0
 
-    .line 212
+    .line 254
     :catchall_2e
     move-exception v1
 
-    .line 213
+    .line 255
     return v0
 .end method
 
 .method private static save(Landroid/content/Context;)V
     .registers 3
 
-    .line 46
+    .line 48
     if-nez p0, :cond_3
 
     return-void
 
-    .line 48
+    .line 50
     :cond_3
     :try_start_3
     const-string v0, "jj_node_sort"
@@ -1087,7 +1453,7 @@
 
     move-result-object p0
 
-    .line 49
+    .line 51
     invoke-interface {p0}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
 
     move-result-object p0
@@ -1104,14 +1470,14 @@
     :try_end_19
     .catchall {:try_start_3 .. :try_end_19} :catchall_1a
 
-    .line 51
+    .line 53
     goto :goto_1b
 
-    .line 50
+    .line 52
     :catchall_1a
     move-exception p0
 
-    .line 52
+    .line 54
     :goto_1b
     return-void
 .end method
@@ -1119,14 +1485,14 @@
 .method private static search(Ljava/lang/Object;)Ljava/lang/Object;
     .registers 6
 
-    .line 255
+    .line 308
     const/4 v0, 0x0
 
     if-nez p0, :cond_4
 
     return-object v0
 
-    .line 257
+    .line 310
     :cond_4
     const/4 v1, 0x0
 
@@ -1149,7 +1515,7 @@
 
     move-result-object v2
 
-    .line 258
+    .line 311
     if-eqz v2, :cond_2a
 
     invoke-virtual {v2}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
@@ -1170,18 +1536,18 @@
 
     if-eqz v3, :cond_2a
 
-    .line 259
+    .line 312
     return-object v2
 
-    .line 262
+    .line 315
     :cond_2a
     goto :goto_2c
 
-    .line 261
+    .line 314
     :catchall_2b
     move-exception v2
 
-    .line 263
+    .line 316
     :goto_2c
     instance-of v2, p0, Landroid/view/ViewGroup;
 
@@ -1189,11 +1555,11 @@
 
     return-object v0
 
-    .line 264
+    .line 317
     :cond_31
     check-cast p0, Landroid/view/ViewGroup;
 
-    .line 265
+    .line 318
     nop
 
     :goto_34
@@ -1203,7 +1569,7 @@
 
     if-ge v1, v2, :cond_48
 
-    .line 266
+    .line 319
     invoke-virtual {p0, v1}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
 
     move-result-object v2
@@ -1212,41 +1578,41 @@
 
     move-result-object v2
 
-    .line 267
+    .line 320
     if-eqz v2, :cond_45
 
     return-object v2
 
-    .line 265
+    .line 318
     :cond_45
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_34
 
-    .line 269
+    .line 322
     :cond_48
     return-object v0
 .end method
 
 .method public static sortList(Landroid/content/Context;Ljava/util/List;)Ljava/util/List;
-    .registers 3
+    .registers 4
 
-    .line 275
+    .line 328
     if-nez p1, :cond_3
 
     return-object p1
 
-    .line 276
+    .line 329
     :cond_3
     invoke-static {p0}, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->ensureLoaded(Landroid/content/Context;)V
 
-    .line 278
+    .line 331
     :try_start_6
     new-instance p0, Ljava/util/ArrayList;
 
     invoke-direct {p0, p1}, Ljava/util/ArrayList;-><init>(Ljava/util/Collection;)V
 
-    .line 279
+    .line 332
     sget-boolean v0, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->byLatency:Z
 
     if-eqz v0, :cond_12
@@ -1261,7 +1627,7 @@
     :goto_14
     invoke-static {p0, v0}, Ljava/util/Collections;->sort(Ljava/util/List;Ljava/util/Comparator;)V
 
-    .line 280
+    .line 333
     invoke-static {p0}, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->countMeasured(Ljava/util/List;)I
 
     move-result v0
@@ -1270,28 +1636,78 @@
     :try_end_1d
     .catchall {:try_start_6 .. :try_end_1d} :catchall_1e
 
-    .line 281
+    .line 334
     return-object p0
 
-    .line 282
+    .line 335
     :catchall_1e
     move-exception p0
 
-    .line 283
+    .line 336
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v1, "sort-err:"
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/lang/Class;->getSimpleName()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    sput-object v0, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->lastStatus:Ljava/lang/String;
+
+    .line 337
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v1, "sortList failed: "
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-static {p0}, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->record(Ljava/lang/String;)V
+
+    .line 338
     return-object p1
 .end method
 
 .method private static statusOf(Ljava/lang/Object;)I
     .registers 2
 
-    .line 106
+    .line 125
     const-string v0, "getStatus"
 
     invoke-static {p0, v0}, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->invoke(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
 
     move-result-object p0
 
-    .line 107
+    .line 126
     instance-of v0, p0, Ljava/lang/Number;
 
     if-eqz v0, :cond_11
@@ -1304,7 +1720,7 @@
 
     return p0
 
-    .line 108
+    .line 127
     :cond_11
     const/4 p0, -0x1
 
@@ -1314,10 +1730,10 @@
 .method public static title(Landroid/content/Context;)Ljava/lang/String;
     .registers 2
 
-    .line 58
+    .line 60
     invoke-static {p0}, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->ensureLoaded(Landroid/content/Context;)V
 
-    .line 59
+    .line 61
     new-instance p0, Ljava/lang/StringBuilder;
 
     invoke-direct {p0}, Ljava/lang/StringBuilder;-><init>()V
@@ -1346,17 +1762,17 @@
 .method public static toggle(Ljava/lang/Object;)Z
     .registers 2
 
-    .line 128
+    .line 157
     sget-boolean v0, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->byLatency:Z
 
     xor-int/lit8 v0, v0, 0x1
 
     sput-boolean v0, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->byLatency:Z
 
-    .line 129
+    .line 158
     invoke-static {p0}, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->applyTo(Ljava/lang/Object;)Z
 
-    .line 130
+    .line 159
     sget-boolean p0, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->byLatency:Z
 
     return p0
@@ -1365,28 +1781,28 @@
 .method public static toggleFromActivity(Landroid/app/Activity;)Z
     .registers 3
 
-    .line 300
+    .line 355
     invoke-static {p0}, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->load(Landroid/content/Context;)V
 
-    .line 301
+    .line 356
     sget-boolean v0, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->byLatency:Z
 
     xor-int/lit8 v0, v0, 0x1
 
     sput-boolean v0, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->byLatency:Z
 
-    .line 302
+    .line 357
     invoke-static {p0}, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->save(Landroid/content/Context;)V
 
-    .line 303
+    .line 358
     invoke-static {p0}, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->findAdapter(Landroid/app/Activity;)Ljava/lang/Object;
 
     move-result-object p0
 
-    .line 304
+    .line 359
     if-nez p0, :cond_2c
 
-    .line 305
+    .line 360
     new-instance p0, Ljava/lang/StringBuilder;
 
     invoke-direct {p0}, Ljava/lang/StringBuilder;-><init>()V
@@ -1409,18 +1825,18 @@
 
     invoke-static {p0}, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->record(Ljava/lang/String;)V
 
-    .line 306
+    .line 361
     const/4 p0, 0x0
 
     return p0
 
-    .line 308
+    .line 363
     :cond_2c
     invoke-static {p0}, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->applyTo(Ljava/lang/Object;)Z
 
     move-result p0
 
-    .line 309
+    .line 364
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -1453,6 +1869,6 @@
 
     invoke-static {v0}, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->record(Ljava/lang/String;)V
 
-    .line 310
+    .line 365
     return p0
 .end method

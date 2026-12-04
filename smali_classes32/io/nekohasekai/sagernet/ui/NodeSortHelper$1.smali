@@ -21,7 +21,7 @@
 .method constructor <init>()V
     .registers 1
 
-    .line 151
+    .line 193
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -32,7 +32,7 @@
 .method public compare(Ljava/lang/Object;Ljava/lang/Object;)I
     .registers 3
 
-    .line 154
+    .line 196
     # invokes: Lio/nekohasekai/sagernet/ui/NodeSortHelper;->compareSubscription(Ljava/lang/Object;Ljava/lang/Object;)I
     invoke-static {p1, p2}, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->access$000(Ljava/lang/Object;Ljava/lang/Object;)I
 

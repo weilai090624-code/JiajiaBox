@@ -1021,6 +1021,9 @@
 
     invoke-virtual {v7, v9}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
+    # JIAJIA 665: 文字本身也要能点，避免触摸被内层 TextView 吃掉、外层收不到点击
+    invoke-virtual {v3, v9}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
     const/4 v10, 0x0
 
     invoke-virtual {v7, v10}, Landroid/widget/LinearLayout;->setClickable(Z)V

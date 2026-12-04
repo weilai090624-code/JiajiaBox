@@ -21,7 +21,7 @@
 .method constructor <init>()V
     .registers 1
 
-    .line 189
+    .line 231
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -32,40 +32,40 @@
 .method public run()V
     .registers 4
 
-    .line 193
+    .line 235
     const-class v0, Lio/nekohasekai/sagernet/ui/NodeSortHelper;
 
     monitor-enter v0
 
-    .line 194
+    .line 236
     const/4 v1, 0x0
 
     :try_start_4
     # setter for: Lio/nekohasekai/sagernet/ui/NodeSortHelper;->pending:Ljava/lang/Runnable;
     invoke-static {v1}, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->access$302(Ljava/lang/Runnable;)Ljava/lang/Runnable;
 
-    .line 195
+    .line 237
     # getter for: Lio/nekohasekai/sagernet/ui/NodeSortHelper;->pendingAdapter:Ljava/lang/Object;
     invoke-static {}, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->access$400()Ljava/lang/Object;
 
     move-result-object v2
 
-    .line 196
+    .line 238
     # setter for: Lio/nekohasekai/sagernet/ui/NodeSortHelper;->pendingAdapter:Ljava/lang/Object;
     invoke-static {v1}, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->access$402(Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 197
+    .line 239
     monitor-exit v0
     :try_end_f
     .catchall {:try_start_4 .. :try_end_f} :catchall_13
 
-    .line 198
+    .line 240
     invoke-static {v2}, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->applyTo(Ljava/lang/Object;)Z
 
-    .line 199
+    .line 241
     return-void
 
-    .line 197
+    .line 239
     :catchall_13
     move-exception v1
 

@@ -402,6 +402,11 @@
 
     .line 876
     invoke-virtual {v5, p1}, Lio/nekohasekai/sagernet/database/ProxyEntity;->setPing(I)V
+
+    # JIAJIA 664: 成功即清空上次失败信息
+    const/4 p1, 0x0
+
+    invoke-virtual {v5, p1}, Lio/nekohasekai/sagernet/database/ProxyEntity;->setError(Ljava/lang/String;)V
     :try_end_7e
     .catch Lio/nekohasekai/sagernet/plugin/PluginManager$PluginNotFoundException; {:try_start_72 .. :try_end_7e} :catch_8c
     .catch Ljava/lang/Exception; {:try_start_72 .. :try_end_7e} :catch_85
