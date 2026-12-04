@@ -14,22 +14,11 @@ public final class SortRowClick implements View.OnClickListener {
         this.label = label;
     }
 
-    private static int taps = 0;
-
     @Override
     public void onClick(View view) {
-        taps++;
-        SortDump.write(view.getContext(), "click#" + taps, null, null, null);
         android.util.Log.e("JJSort", "clicked");
         boolean applied = NodeSortHelper.toggleFromActivity(activity);
         android.util.Log.e("JJSort", "applied=" + applied + " label=" + NodeSortHelper.label());
-        if (label != null) {
-            StringBuilder text = new StringBuilder("节点排序 · ").append(NodeSortHelper.label());
-            text.append(" · ").append(NodeSortHelper.lastStatus());
-            if (NodeSortHelper.byLatency() && NodeSortHelper.measuredCount() == 0) {
-                text.append(" 先测速");
-            }
-            label.setText(text.toString());
-        }
+        if (label != null) label.setText("节点排序 · " + NodeSortHelper.label());
     }
 }

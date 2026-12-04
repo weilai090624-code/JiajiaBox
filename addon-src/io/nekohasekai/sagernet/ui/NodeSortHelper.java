@@ -177,11 +177,9 @@ public final class NodeSortHelper {
                 adapter.getClass().getMethod("notifyDataSetChanged").invoke(adapter);
                 lastStatus = "n=" + sorted.size() + " m=" + measuredCount + " fb";
                 record("applyTo fallback (submit failed): " + submitError);
-                SortDump.write(app(), "apply-fallback", adapter, current, sorted);
                 return true;
             }
             lastStatus = "n=" + sorted.size() + " m=" + measuredCount;
-            SortDump.write(app(), "apply", adapter, current, sorted);
             return true;
         } catch (Throwable error) {
             lastStatus = "err:" + error.getClass().getSimpleName();

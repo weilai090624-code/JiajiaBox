@@ -21,7 +21,7 @@
 .method constructor <init>()V
     .registers 1
 
-    .line 200
+    .line 198
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -32,19 +32,19 @@
 .method public compare(Ljava/lang/Object;Ljava/lang/Object;)I
     .registers 5
 
-    .line 203
+    .line 201
     # invokes: Lio/nekohasekai/sagernet/ui/NodeSortHelper;->measured(Ljava/lang/Object;)Z
     invoke-static {p1}, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->access$100(Ljava/lang/Object;)Z
 
     move-result v0
 
-    .line 204
+    .line 202
     # invokes: Lio/nekohasekai/sagernet/ui/NodeSortHelper;->measured(Ljava/lang/Object;)Z
     invoke-static {p2}, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->access$100(Ljava/lang/Object;)Z
 
     move-result v1
 
-    .line 205
+    .line 203
     if-eq v0, v1, :cond_10
 
     if-eqz v0, :cond_e
@@ -59,11 +59,11 @@
     :goto_f
     return p1
 
-    .line 206
+    .line 204
     :cond_10
     if-eqz v0, :cond_21
 
-    .line 207
+    .line 205
     # invokes: Lio/nekohasekai/sagernet/ui/NodeSortHelper;->pingOf(Ljava/lang/Object;)I
     invoke-static {p1}, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->access$200(Ljava/lang/Object;)I
 
@@ -78,12 +78,12 @@
 
     move-result v0
 
-    .line 208
+    .line 206
     if-eqz v0, :cond_21
 
     return v0
 
-    .line 210
+    .line 208
     :cond_21
     # invokes: Lio/nekohasekai/sagernet/ui/NodeSortHelper;->compareSubscription(Ljava/lang/Object;Ljava/lang/Object;)I
     invoke-static {p1, p2}, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->access$000(Ljava/lang/Object;Ljava/lang/Object;)I
