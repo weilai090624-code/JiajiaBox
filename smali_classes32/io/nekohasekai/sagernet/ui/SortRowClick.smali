@@ -86,43 +86,60 @@
     .line 22
     iget-object v0, p0, Lio/nekohasekai/sagernet/ui/SortRowClick;->label:Landroid/widget/TextView;
 
-    if-eqz v0, :cond_56
+    if-eqz v0, :cond_65
 
-    iget-object v0, p0, Lio/nekohasekai/sagernet/ui/SortRowClick;->label:Landroid/widget/TextView;
-
-    if-eqz p1, :cond_51
-
-    new-instance p1, Ljava/lang/StringBuilder;
-
-    invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
+    .line 23
+    new-instance v0, Ljava/lang/StringBuilder;
 
     const-string v1, "\u8282\u70b9\u6392\u5e8f \u00b7 "
 
-    invoke-virtual {p1, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object p1
+    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
     invoke-static {}, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->label()Ljava/lang/String;
 
     move-result-object v1
 
-    invoke-virtual {p1, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result-object p1
+    move-result-object v0
 
-    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    .line 24
+    invoke-static {}, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->byLatency()Z
 
-    move-result-object p1
+    move-result v1
 
-    goto :goto_53
+    if-eqz v1, :cond_55
 
-    :cond_51
-    const-string p1, "\u8282\u70b9\u6392\u5e8f \u00b7 \u5217\u8868\u672a\u5c31\u7eea"
+    invoke-static {}, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->measuredCount()I
 
-    :goto_53
-    invoke-virtual {v0, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    move-result v1
 
-    .line 23
-    :cond_56
+    if-nez v1, :cond_55
+
+    .line 25
+    const-string v1, "\uff08\u5148\u6d4b\u901f\uff09"
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 27
+    :cond_55
+    if-nez p1, :cond_5c
+
+    const-string p1, "\uff08\u5217\u8868\u5237\u65b0\u540e\u751f\u6548\uff09"
+
+    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 28
+    :cond_5c
+    iget-object p1, p0, Lio/nekohasekai/sagernet/ui/SortRowClick;->label:Landroid/widget/TextView;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {p1, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 30
+    :cond_65
     return-void
 .end method

@@ -19,6 +19,13 @@ public final class SortRowClick implements View.OnClickListener {
         android.util.Log.e("JJSort", "clicked");
         boolean applied = NodeSortHelper.toggleFromActivity(activity);
         android.util.Log.e("JJSort", "applied=" + applied + " label=" + NodeSortHelper.label());
-        if (label != null) label.setText(applied ? "节点排序 · " + NodeSortHelper.label() : "节点排序 · 列表未就绪");
+        if (label != null) {
+            StringBuilder text = new StringBuilder("节点排序 · ").append(NodeSortHelper.label());
+            if (NodeSortHelper.byLatency() && NodeSortHelper.measuredCount() == 0) {
+                text.append("（先测速）");
+            }
+            if (!applied) text.append("（列表刷新后生效）");
+            label.setText(text.toString());
+        }
     }
 }

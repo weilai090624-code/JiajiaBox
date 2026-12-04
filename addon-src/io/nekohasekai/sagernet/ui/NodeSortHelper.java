@@ -20,6 +20,8 @@ public final class NodeSortHelper {
     private static final String PREFS = "jj_node_sort";
     private static final String KEY = "by_latency";
     private static boolean byLatency = false;
+    /** 最近一次排序里已测（ping > 0）的节点数，用来在抽屉上给个直观提示。 */
+    private static int measuredCount = 0;
     private static boolean initialized = false;
 
     public static boolean byLatency() { return byLatency; }
@@ -106,9 +108,12 @@ public final class NodeSortHelper {
         return -1;
     }
 
-    /** 行上真正显示出毫秒数的条件：status == 1 且 ping > 0。 */
+    /**
+     * 已测 = ping > 0。之前要求 status == 1，可是重启后 status 常常还是 0（行上仍显示毫秒），
+     * 结果所有节点都被当成未测，延迟排序退化成订阅顺序，切换看着像没反应。
+     */
     private static boolean measured(Object proxy) {
-        return statusOf(proxy) == 1 && pingOf(proxy) > 0;
+        return pingOf(proxy) > 0;
     }
 
     /** 订阅顺序比较：userOrder 升序，同值按 id。 */
@@ -134,9 +139,11 @@ public final class NodeSortHelper {
             if (!(current instanceof List)) return false;
             List<Object> sorted = new ArrayList<>((List<Object>) current);
             Collections.sort(sorted, byLatency ? LATENCY : SUBSCRIPTION);
+            measuredCount = countMeasured(sorted);
             adapter.getClass().getMethod("submit", List.class).invoke(adapter, sorted);
             return true;
-        } catch (Throwable ignored) {
+        } catch (Throwable error) {
+            record("applyTo failed: " + error);
             return false;
         }
     }
@@ -207,6 +214,31 @@ public final class NodeSortHelper {
         }
     }
 
+    private static int countMeasured(List<Object> list) {
+        int count = 0;
+        for (Object item : list) {
+            if (measured(item)) count++;
+        }
+        return count;
+    }
+
+    public static int measuredCount() { return measuredCount; }
+
+    private static void record(String message) {
+        try {
+            android.util.Log.w("JJSort", message);
+            android.content.Context context = (android.content.Context) Class.forName("io.nekohasekai.sagernet.ktx.UtilsKt")
+                .getMethod("getApp").invoke(null);
+            java.io.File directory = context.getCacheDir();
+            if (!new java.io.File(directory, "diagnostic-recording").exists()) return;
+            try (java.io.FileOutputStream stream =
+                     new java.io.FileOutputStream(new java.io.File(directory, "diagnostic.log"), true)) {
+                stream.write((System.currentTimeMillis() + " [JJSort] " + message + "\n").getBytes("UTF-8"));
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
     /** 从 Activity 的视图树里找节点列表的 adapter，绕开 FragmentManager。 */
     public static Object findAdapter(android.app.Activity activity) {
         if (activity == null) return null;
@@ -245,6 +277,7 @@ public final class NodeSortHelper {
         try {
             java.util.List<Object> result = new ArrayList<>(input);
             Collections.sort(result, byLatency ? LATENCY : SUBSCRIPTION);
+            measuredCount = countMeasured(result);
             return result;
         } catch (Throwable ignored) {
             return input;
@@ -259,17 +292,21 @@ public final class NodeSortHelper {
         if (adapter != null) applyTo(adapter);
     }
 
-    /** 从抽屉里点一下：切换排序并刷新列表；返回是否真的应用了。 */
+    /**
+     * 从抽屉里点一下：切换排序并刷新列表；返回是否当场应用成功。
+     * 先保存再应用——列表还没就绪时也不丢状态，下一次列表刷新（submit）就会按新模式排。
+     */
     public static boolean toggleFromActivity(android.app.Activity activity) {
         load(activity);
+        byLatency = !byLatency;
+        save(activity);
         Object adapter = findAdapter(activity);
-        if (adapter == null) return false;
-        byLatency = !byLatency;
-        if (applyTo(adapter)) {
-            save(activity);
-            return true;
+        if (adapter == null) {
+            record("toggle: no adapter, saved byLatency=" + byLatency);
+            return false;
         }
-        byLatency = !byLatency;
-        return false;
+        boolean applied = applyTo(adapter);
+        record("toggle: byLatency=" + byLatency + " applied=" + applied);
+        return applied;
     }
 }
