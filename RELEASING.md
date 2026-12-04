@@ -1,29 +1,34 @@
 # 源码与成品上传信息
 
-当前发布版本：`0.0.5 beta`，内部版本号 `659`，Android 包名 `com.linjiajia.top`，架构 `arm64-v8a`。本次发布 659，Google 全系域名固定走代理、移除「Play 商店规则」与分应用代理，并修复节点排序。
+当前发布版本：`0.0.5 beta`，内部版本号 `667`，Android 包名 `com.linjiajia.top`，架构 `arm64-v8a`。本次发布 667，修复节点排序（订阅顺序不再被测速改写），Google 全系域名固定走代理，移除「Play 商店规则」与分应用代理。
 
 | 项目 | 值 |
 | --- | --- |
 | GitHub 仓库 | https://github.com/weilai090624-code/JiajiaBox |
 | Git HTTPS 地址 | https://github.com/weilai090624-code/JiajiaBox.git |
 | 源码分支 | `main` |
-| 对应版本标签 | `v0.0.5-beta.659` |
-| 预发布页面 | https://github.com/weilai090624-code/JiajiaBox/releases/tag/v0.0.5-beta.659 |
-| APK | `JiajiaBox-0.0.5-beta-659-no-playstore-rule.apk` |
-| APK SHA-256 | `c51119476f15fbe455fd304c2c078cf300986a35011c2e97fae449de0b5981a5` |
-| 对应源码归档 | `JiajiaBox-v0.0.5-beta.659-source.tar.gz` |
+| 对应版本标签 | `v0.0.5-beta.667` |
+| 预发布页面 | https://github.com/weilai090624-code/JiajiaBox/releases/tag/v0.0.5-beta.667 |
+| APK | `JiajiaBox-0.0.5-beta-667-sort-final.apk` |
+| APK SHA-256 | `cd1351d19fb3197ee7ff10961c5c77ad20b1c0b5b0589299dda16101ed0a7ac8` |
+| 对应源码归档 | `JiajiaBox-v0.0.5-beta.667-source.tar.gz` |
 | 校验清单 | `SHA256SUMS.txt`（含 APK 与源码归档） |
 
 本机项目路径：`/root/JiajiaBox-push`。成品位于 `/sdcard/Download/JiajiaBox Claude code/builds/next/`；发布素材位于 `build/release-upload-535/`。`build/`、缓存、APK、DEX 与 `.so` 产物由 `.gitignore` 排除，APK 作为 Releases 附件发布。
 
 本版主要变化：
 
-- Google 全系域名默认走代理：内置 `geosite.db` 的 `google` 分类声明为规则集并前置于 CN 分流，
+- **修复节点排序**：
+  - 全测结束后不再把「按延迟排好的顺序」写回 `userOrder` 并落库 —— 之前每跑一次全测，
+    订阅顺序就被永久改写成延迟顺序，切换排序看着像没反应；
+  - 订阅顺序按 `userOrder`（与数据库、订阅下发顺序一致），延迟排序按延迟升序、
+    未测与带有失败记录的节点沉底；
+  - 单节点测速刷新延迟后自动重排，不再原地留旧位置；
+  - 抽屉里的「节点排序」行文字本身也可点击。
+- **Google 全系域名默认走代理**：内置 `geosite.db` 的 `google` 分类声明为规则集并前置于 CN 分流，
   直连规则里的 Google 域名一律剔除，避免 `googleapis.cn` 等被解析成国内地址后走直连；
 - 不再自动创建「Play 商店规则（`googleapis.cn` 直连）」，已有安装升级后会自动清除该规则；
 - 移除分应用代理（Apps VPN mode）：设置入口隐藏，VPN 恒为全设备模式；
-- 修复节点排序：订阅顺序改按 `userOrder`，延迟排序只把真正测出延迟的节点排前、未测的置后，
-  单节点测速刷新延迟后自动重排；
 - 延续 655 的 anytls 证书处理，以及 653 的单节点测速、DNS 污染修复、X/Grok 强制走代理等改动。
 
 发布顺序：先提供本地 APK，由用户实测；用户明确同意后，再推送对应源码和成品。应用行为或 APK 有新改动时重新执行此流程。
