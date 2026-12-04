@@ -6546,23 +6546,7 @@
     .registers 4
 
     .line 152
-    sget-object v0, Lio/nekohasekai/sagernet/database/DataStore;->proxyApps$delegate:Lio/nekohasekai/sagernet/ktx/PreferenceProxy;
-
-    sget-object v1, Lio/nekohasekai/sagernet/database/DataStore;->$$delegatedProperties:[Lkotlin/reflect/KProperty;
-
-    const/16 v2, 0x20
-
-    aget-object v1, v1, v2
-
-    invoke-virtual {v0, p0, v1}, Lio/nekohasekai/sagernet/ktx/PreferenceProxy;->getValue(Ljava/lang/Object;Lkotlin/reflect/KProperty;)Ljava/lang/Object;
-
-    move-result-object v0
-
-    check-cast v0, Ljava/lang/Boolean;
-
-    invoke-virtual {v0}, Ljava/lang/Boolean;->booleanValue()Z
-
-    move-result v0
+    const/4 v0, 0x0
 
     return v0
 .end method

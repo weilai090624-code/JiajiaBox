@@ -7,7 +7,15 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 
-/** 节点列表排序：订阅默认（按 id）与延迟升序之间切换。 */
+/**
+ * 节点列表排序：订阅顺序（userOrder）与延迟升序之间切换。
+ *
+ * 订阅顺序 = 数据库 ORDER BY userOrder，与订阅下发顺序一致；
+ * 曾用 id 排序，重新拉订阅后 id 与 userOrder 不一致，会打乱订阅顺序。
+ *
+ * 延迟顺序 = 已测（status 正常且 ping > 0）在前按 ping 升序，
+ * 未测/失败在后；同档位再按 userOrder、id 稳定。
+ */
 public final class NodeSortHelper {
     private static final String PREFS = "jj_node_sort";
     private static final String KEY = "by_latency";
@@ -65,22 +73,49 @@ public final class NodeSortHelper {
         return null;
     }
 
-    private static long idOf(Object proxy) {
+    private static Object invoke(Object target, String name) {
         try {
-            Object value = proxy.getClass().getMethod("getId").invoke(proxy);
-            if (value instanceof Number) return ((Number) value).longValue();
+            return target.getClass().getMethod(name).invoke(target);
         } catch (Throwable ignored) {
+            return null;
         }
+    }
+
+    private static long idOf(Object proxy) {
+        Object value = invoke(proxy, "getId");
+        if (value instanceof Number) return ((Number) value).longValue();
         return Long.MAX_VALUE;
     }
 
+    /** 订阅内顺序；拿不到时退回 id，保证仍然是确定的全序。 */
+    private static long orderOf(Object proxy) {
+        Object value = invoke(proxy, "getUserOrder");
+        if (value instanceof Number) return ((Number) value).longValue();
+        return idOf(proxy);
+    }
+
     private static int pingOf(Object proxy) {
-        try {
-            Object value = proxy.getClass().getMethod("getPing").invoke(proxy);
-            if (value instanceof Number) return ((Number) value).intValue();
-        } catch (Throwable ignored) {
-        }
+        Object value = invoke(proxy, "getPing");
+        if (value instanceof Number) return ((Number) value).intValue();
         return -1;
+    }
+
+    private static int statusOf(Object proxy) {
+        Object value = invoke(proxy, "getStatus");
+        if (value instanceof Number) return ((Number) value).intValue();
+        return -1;
+    }
+
+    /** 行上真正显示出毫秒数的条件：status == 1 且 ping > 0。 */
+    private static boolean measured(Object proxy) {
+        return statusOf(proxy) == 1 && pingOf(proxy) > 0;
+    }
+
+    /** 订阅顺序比较：userOrder 升序，同值按 id。 */
+    private static int compareSubscription(Object left, Object right) {
+        int byOrder = Long.compare(orderOf(left), orderOf(right));
+        if (byOrder != 0) return byOrder;
+        return Long.compare(idOf(left), idOf(right));
     }
 
     /** 切换排序方式并立即应用；返回切换后的状态。 */
@@ -98,29 +133,75 @@ public final class NodeSortHelper {
             Object current = getList.invoke(adapter);
             if (!(current instanceof List)) return false;
             List<Object> sorted = new ArrayList<>((List<Object>) current);
-            if (byLatency) {
-                Collections.sort(sorted, new Comparator() {
-                    @Override
-                    public int compare(Object left, Object right) {
-                        int lp = pingOf(left);
-                        int rp = pingOf(right);
-                        boolean lv = lp > 0;
-                        boolean rv = rp > 0;
-                        if (lv != rv) return lv ? -1 : 1;
-                        if (lv && lp != rp) return Integer.compare(lp, rp);
-                        return Long.compare(idOf(left), idOf(right));
-                    }
-                });
-            } else {
-                Collections.sort(sorted, new Comparator() {
-                    @Override
-                    public int compare(Object left, Object right) {
-                        return Long.compare(idOf(left), idOf(right));
-                    }
-                });
-            }
+            Collections.sort(sorted, byLatency ? LATENCY : SUBSCRIPTION);
             adapter.getClass().getMethod("submit", List.class).invoke(adapter, sorted);
             return true;
+        } catch (Throwable ignored) {
+            return false;
+        }
+    }
+
+    private static final Comparator<Object> SUBSCRIPTION = new Comparator() {
+        @Override
+        public int compare(Object left, Object right) {
+            return compareSubscription(left, right);
+        }
+    };
+
+    private static final Comparator<Object> LATENCY = new Comparator() {
+        @Override
+        public int compare(Object left, Object right) {
+            boolean lm = measured(left);
+            boolean rm = measured(right);
+            if (lm != rm) return lm ? -1 : 1;
+            if (lm) {
+                int byPing = Integer.compare(pingOf(left), pingOf(right));
+                if (byPing != 0) return byPing;
+            }
+            return compareSubscription(left, right);
+        }
+    };
+
+    private static final android.os.Handler MAIN =
+        new android.os.Handler(android.os.Looper.getMainLooper());
+    private static Runnable pending;
+    private static Object pendingAdapter;
+
+    /**
+     * 单行延迟变化后调用：延迟排序下延迟值变了就该换位置，
+     * 否则原地留下的旧位置会和新延迟打架（出现高延迟/未测夹在中间）。
+     * 300ms 去抖，避免测速过程中反复整表重绑。
+     */
+    public static void onRowUpdated(Object adapter) {
+        if (adapter == null || !byLatency) return;
+        // 全测进行中：行会连续刷新，交给测完那次 submit 重排，避免中途整表跳动
+        if (runningTest()) return;
+        synchronized (NodeSortHelper.class) {
+            pendingAdapter = adapter;
+            if (pending != null) MAIN.removeCallbacks(pending);
+            pending = new Runnable() {
+                @Override
+                public void run() {
+                    Object target;
+                    synchronized (NodeSortHelper.class) {
+                        pending = null;
+                        target = pendingAdapter;
+                        pendingAdapter = null;
+                    }
+                    applyTo(target);
+                }
+            };
+            MAIN.postDelayed(pending, 300L);
+        }
+    }
+
+    /** 全测进行中返回 true（DataStore.getRunningTest），拿不到就当 false。 */
+    private static boolean runningTest() {
+        try {
+            Class<?> type = Class.forName("io.nekohasekai.sagernet.database.DataStore");
+            Object store = type.getField("INSTANCE").get(null);
+            Object value = type.getMethod("getRunningTest").invoke(store);
+            return value instanceof Boolean && ((Boolean) value).booleanValue();
         } catch (Throwable ignored) {
             return false;
         }
@@ -163,36 +244,12 @@ public final class NodeSortHelper {
         ensureLoaded(context);
         try {
             java.util.List<Object> result = new ArrayList<>(input);
-            if (byLatency) {
-                Collections.sort(result, LATENCY);
-            } else {
-                Collections.sort(result, BY_ID);
-            }
+            Collections.sort(result, byLatency ? LATENCY : SUBSCRIPTION);
             return result;
         } catch (Throwable ignored) {
             return input;
         }
     }
-
-    private static final Comparator<Object> BY_ID = new Comparator() {
-        @Override
-        public int compare(Object left, Object right) {
-            return Long.compare(idOf(left), idOf(right));
-        }
-    };
-
-    private static final Comparator<Object> LATENCY = new Comparator() {
-        @Override
-        public int compare(Object left, Object right) {
-            int lp = pingOf(left);
-            int rp = pingOf(right);
-            boolean lv = lp > 0;
-            boolean rv = rp > 0;
-            if (lv != rv) return lv ? -1 : 1;
-            if (lv && lp != rp) return Integer.compare(lp, rp);
-            return Long.compare(idOf(left), idOf(right));
-        }
-    };
 
     /** 界面初始化后应用上次的排序选择。 */
     public static void restore(android.app.Activity activity) {

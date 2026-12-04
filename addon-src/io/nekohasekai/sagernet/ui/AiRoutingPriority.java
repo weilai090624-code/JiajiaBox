@@ -95,6 +95,7 @@ public final class AiRoutingPriority {
             RoutingFallback.sanitizeSaved();
             config = TelegramRouting.apply(config);
             config = forceXThroughProxy(config);
+            config = GoogleForceProxy.apply(config);
             config = routeDnsThroughProxy(config);
             Class<?> database = Class.forName("io.nekohasekai.sagernet.database.SagerDatabase");
             Object companion = database.getField("Companion").get(null);

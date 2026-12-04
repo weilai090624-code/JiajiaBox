@@ -28,8 +28,14 @@ JiajiaBox 基于 NekoBox for Android / SagerNet，并包含修改过的 sing-box
 ### 分流与路由
 
 - AI 分流与 Telegram 分流规则
+- Google 全系域名固定走代理：声明 `geosite:google` 规则集并前置于 CN 分流之前，
+  直连规则中的 Google 域名一律剔除；不再创建「Play 商店规则（`googleapis.cn` 直连）」，
+  已有安装会自动清除该规则
 - CN 域名/IP 分流与 `gvt1-cn.com` / `gvt1.com` 强制代理规则
 - 路由优先级、规则排序与运行时规则应用
+- 节点列表排序：订阅顺序按 `userOrder`，延迟排序按「已测延迟升序 + 未测置后」，
+  延迟刷新后自动重排
+- 移除分应用代理（Apps VPN mode）：设置项隐藏，VPN 恒为全设备模式
 - 地球/地区统计与连接出口展示
 
 ### 协议与原生核心

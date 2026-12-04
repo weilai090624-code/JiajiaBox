@@ -1848,7 +1848,8 @@
 
     .line 213
     .local v3, "displayCountry":Ljava/lang/String;
-    const-string v4, "cn"
+    # JIAJIA 658: 不再自动创建「中国 Play 商店规则」（googleapis.cn 直连），Google 全系走代理
+    const-string v4, "__no_play_store_rule__"
 
     invoke-static {v7, v4}, Lkotlin/jvm/internal/Intrinsics;->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
 

@@ -394,6 +394,8 @@
     .line 931
     invoke-virtual {p0, v0}, Lio/nekohasekai/sagernet/ui/JJHomeFragment$NodeAdapter;->notifyItemChanged(I)V
 
+    invoke-static {p0}, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->onRowUpdated(Ljava/lang/Object;)V
+
     .line 932
     return-void
 .end method

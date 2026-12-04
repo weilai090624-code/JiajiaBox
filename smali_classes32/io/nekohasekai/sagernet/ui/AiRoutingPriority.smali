@@ -616,18 +616,23 @@
     move-result-object p0
 
     .line 98
-    invoke-static {p0}, Lio/nekohasekai/sagernet/ui/AiRoutingPriority;->routeDnsThroughProxy(Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {p0}, Lio/nekohasekai/sagernet/ui/GoogleForceProxy;->apply(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p0
 
     .line 99
+    invoke-static {p0}, Lio/nekohasekai/sagernet/ui/AiRoutingPriority;->routeDnsThroughProxy(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
+    .line 100
     const-string v0, "io.nekohasekai.sagernet.database.SagerDatabase"
 
     invoke-static {v0}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
 
     move-result-object v0
 
-    .line 100
+    .line 101
     const-string v1, "Companion"
 
     invoke-virtual {v0, v1}, Ljava/lang/Class;->getField(Ljava/lang/String;)Ljava/lang/reflect/Field;
@@ -640,7 +645,7 @@
 
     move-result-object v0
 
-    .line 101
+    .line 102
     invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v2
@@ -661,7 +666,7 @@
 
     move-result-object v0
 
-    .line 102
+    .line 103
     invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v2
@@ -682,26 +687,26 @@
 
     check-cast v0, Ljava/util/List;
 
-    .line 103
+    .line 104
     nop
 
-    .line 104
+    .line 105
     invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object v0
 
-    :goto_4c
+    :goto_50
     invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v2
 
-    if-eqz v2, :cond_97
+    if-eqz v2, :cond_9b
 
     invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
     move-result-object v2
 
-    .line 105
+    .line 106
     const-string v3, "\u4f73\u5609 \u00b7 \u4e3b\u6d41 AI \u805a\u5408\u5206\u6d41"
 
     invoke-virtual {v2}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
@@ -726,9 +731,9 @@
 
     move-result v3
 
-    if-eqz v3, :cond_96
+    if-eqz v3, :cond_9a
 
-    .line 106
+    .line 107
     invoke-virtual {v2}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v3
@@ -753,18 +758,18 @@
 
     move-result v3
 
-    if-eqz v3, :cond_96
-
-    .line 107
-    if-nez v1, :cond_8e
+    if-eqz v3, :cond_9a
 
     .line 108
+    if-nez v1, :cond_92
+
+    .line 109
     move-object v1, v2
 
-    goto :goto_96
+    goto :goto_9a
 
-    .line 107
-    :cond_8e
+    .line 108
+    :cond_92
     new-instance p0, Ljava/lang/IllegalStateException;
 
     const-string v0, "\u5b58\u5728\u91cd\u590d AI \u5206\u6d41\u89c4\u5219\uff0c\u8bf7\u5220\u9664\u91cd\u590d\u89c4\u5219"
@@ -773,35 +778,35 @@
 
     throw p0
 
-    .line 110
-    :cond_96
-    :goto_96
-    goto :goto_4c
-
     .line 111
-    :cond_97
-    if-nez v1, :cond_9f
+    :cond_9a
+    :goto_9a
+    goto :goto_50
 
     .line 112
+    :cond_9b
+    if-nez v1, :cond_a3
+
+    .line 113
     const-string v0, "AI routing disabled: using ordinary routing; OpenAI/Codex traffic is not pinned to an AI outbound"
 
     invoke-static {v0}, Lio/nekohasekai/sagernet/ui/AiRoutingPriority;->record(Ljava/lang/String;)V
 
-    .line 113
+    .line 114
     return-object p0
 
-    .line 115
-    :cond_9f
+    .line 116
+    :cond_a3
     invoke-static {p0}, Lio/nekohasekai/sagernet/ui/AiRoutingPriority;->apply(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p0
 
-    .line 116
+    .line 117
     new-instance v0, Lorg/json/JSONObject;
 
     invoke-direct {v0, p0}, Lorg/json/JSONObject;-><init>(Ljava/lang/String;)V
 
-    .line 117
+    .line 118
     const-string v2, "route"
 
     invoke-virtual {v0, v2}, Lorg/json/JSONObject;->getJSONObject(Ljava/lang/String;)Lorg/json/JSONObject;
@@ -814,58 +819,58 @@
 
     move-result-object v0
 
-    .line 118
+    .line 119
     const-string v2, ""
 
-    .line 119
+    .line 120
     const/4 v3, 0x0
 
-    :goto_b7
+    :goto_bb
     invoke-virtual {v0}, Lorg/json/JSONArray;->length()I
 
     move-result v5
 
-    if-ge v3, v5, :cond_fb
+    if-ge v3, v5, :cond_ff
 
-    .line 120
+    .line 121
     invoke-virtual {v0, v3}, Lorg/json/JSONArray;->getJSONObject(I)Lorg/json/JSONObject;
 
     move-result-object v5
 
-    .line 121
+    .line 122
     const-string v6, "domain_suffix"
 
     invoke-virtual {v5, v6}, Lorg/json/JSONObject;->optJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;
 
     move-result-object v6
 
-    .line 122
-    if-nez v6, :cond_ca
-
-    goto :goto_f8
-
     .line 123
-    :cond_ca
-    nop
+    if-nez v6, :cond_ce
+
+    goto :goto_fc
 
     .line 124
+    :cond_ce
     nop
 
     .line 125
+    nop
+
+    .line 126
     const/4 v7, 0x0
 
     const/4 v8, 0x0
 
     const/4 v9, 0x0
 
-    :goto_cf
+    :goto_d3
     invoke-virtual {v6}, Lorg/json/JSONArray;->length()I
 
     move-result v10
 
-    if-ge v7, v10, :cond_ee
+    if-ge v7, v10, :cond_f2
 
-    .line 126
+    .line 127
     const-string v10, "gemini.google.com"
 
     invoke-virtual {v6, v7}, Lorg/json/JSONArray;->optString(I)Ljava/lang/String;
@@ -878,7 +883,7 @@
 
     or-int/2addr v8, v10
 
-    .line 127
+    .line 128
     const-string v10, "claude.ai"
 
     invoke-virtual {v6, v7}, Lorg/json/JSONArray;->optString(I)Ljava/lang/String;
@@ -891,16 +896,16 @@
 
     or-int/2addr v9, v10
 
-    .line 125
+    .line 126
     add-int/lit8 v7, v7, 0x1
 
-    goto :goto_cf
+    goto :goto_d3
 
-    .line 129
-    :cond_ee
-    if-eqz v8, :cond_f8
+    .line 130
+    :cond_f2
+    if-eqz v8, :cond_fc
 
-    if-eqz v9, :cond_f8
+    if-eqz v9, :cond_fc
 
     const-string v2, "outbound"
 
@@ -908,22 +913,22 @@
 
     move-result-object v2
 
-    .line 119
-    :cond_f8
-    :goto_f8
+    .line 120
+    :cond_fc
+    :goto_fc
     add-int/lit8 v3, v3, 0x1
 
-    goto :goto_b7
+    goto :goto_bb
 
-    .line 131
-    :cond_fb
+    .line 132
+    :cond_ff
     invoke-virtual {v2}, Ljava/lang/String;->isEmpty()Z
 
     move-result v0
 
-    if-nez v0, :cond_145
+    if-nez v0, :cond_149
 
-    .line 132
+    .line 133
     invoke-virtual {v1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v0
@@ -948,7 +953,7 @@
 
     move-result-wide v0
 
-    .line 133
+    .line 134
     new-instance v3, Ljava/lang/StringBuilder;
 
     invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
@@ -983,19 +988,19 @@
 
     move-result-object v0
 
-    .line 135
+    .line 136
     const-string v1, "AiRouting"
 
     invoke-static {v1, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 136
+    .line 137
     invoke-static {v0}, Lio/nekohasekai/sagernet/ui/AiRoutingPriority;->record(Ljava/lang/String;)V
 
-    .line 137
+    .line 138
     return-object p0
 
-    .line 131
-    :cond_145
+    .line 132
+    :cond_149
     new-instance p0, Ljava/lang/IllegalStateException;
 
     const-string v0, "AI \u5206\u6d41\u672a\u8fdb\u5165\u8fd0\u884c\u914d\u7f6e\uff1b\u5b8c\u6574\u81ea\u5b9a\u4e49\u914d\u7f6e\u6216\u914d\u7f6e\u8986\u76d6\u53ef\u80fd\u7ed5\u8fc7\u4e86\u89c4\u5219\u751f\u6210"
@@ -1003,14 +1008,14 @@
     invoke-direct {p0, v0}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
 
     throw p0
-    :try_end_14d
-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_14d} :catch_14d
-
-    .line 138
-    :catch_14d
-    move-exception p0
+    :try_end_151
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_151} :catch_151
 
     .line 139
+    :catch_151
+    move-exception p0
+
+    .line 140
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -1031,7 +1036,7 @@
 
     invoke-static {v0}, Lio/nekohasekai/sagernet/ui/AiRoutingPriority;->record(Ljava/lang/String;)V
 
-    .line 140
+    .line 141
     new-instance v0, Ljava/lang/IllegalStateException;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -1064,7 +1069,7 @@
 .method private static forceXThroughProxy(Ljava/lang/String;)Ljava/lang/String;
     .registers 14
 
-    .line 148
+    .line 149
     const-string v0, "rules"
 
     :try_start_2
@@ -1072,59 +1077,59 @@
 
     invoke-direct {v1, p0}, Lorg/json/JSONObject;-><init>(Ljava/lang/String;)V
 
-    .line 149
+    .line 150
     const-string v2, "route"
 
     invoke-virtual {v1, v2}, Lorg/json/JSONObject;->getJSONObject(Ljava/lang/String;)Lorg/json/JSONObject;
 
     move-result-object v2
 
-    .line 150
+    .line 151
     invoke-virtual {v2, v0}, Lorg/json/JSONObject;->getJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;
 
     move-result-object v3
 
-    .line 151
+    .line 152
     new-instance v4, Lorg/json/JSONObject;
 
     invoke-direct {v4}, Lorg/json/JSONObject;-><init>()V
 
-    .line 152
+    .line 153
     new-instance v5, Lorg/json/JSONArray;
 
     invoke-direct {v5}, Lorg/json/JSONArray;-><init>()V
 
-    .line 153
+    .line 154
     const-string v6, "com.twitter.android"
 
     invoke-virtual {v5, v6}, Lorg/json/JSONArray;->put(Ljava/lang/Object;)Lorg/json/JSONArray;
 
-    .line 154
+    .line 155
     const-string v6, "com.x.android"
 
     invoke-virtual {v5, v6}, Lorg/json/JSONArray;->put(Ljava/lang/Object;)Lorg/json/JSONArray;
 
-    .line 155
+    .line 156
     const-string v6, "ai.x.grok"
 
     invoke-virtual {v5, v6}, Lorg/json/JSONArray;->put(Ljava/lang/Object;)Lorg/json/JSONArray;
 
-    .line 156
+    .line 157
     const-string v6, "package_name"
 
     invoke-virtual {v4, v6, v5}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    .line 157
+    .line 158
     const-string v5, "outbound"
 
     const-string v6, "proxy"
 
     invoke-virtual {v4, v5, v6}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    .line 159
+    .line 160
     nop
 
-    .line 160
+    .line 161
     const/4 v5, 0x0
 
     const/4 v6, 0x0
@@ -1138,12 +1143,12 @@
 
     if-ge v6, v7, :cond_78
 
-    .line 161
+    .line 162
     invoke-virtual {v3, v6}, Lorg/json/JSONArray;->getJSONObject(I)Lorg/json/JSONObject;
 
     move-result-object v7
 
-    .line 162
+    .line 163
     const-string v9, "hijack-dns"
 
     const-string v10, "action"
@@ -1162,7 +1167,7 @@
 
     goto :goto_79
 
-    .line 163
+    .line 164
     :cond_54
     const-string v9, "port"
 
@@ -1170,13 +1175,13 @@
 
     move-result-object v7
 
-    .line 164
+    .line 165
     if-eqz v7, :cond_75
 
-    .line 165
+    .line 166
     nop
 
-    .line 166
+    .line 167
     const/4 v9, 0x0
 
     const/4 v10, 0x0
@@ -1203,7 +1208,7 @@
 
     goto :goto_5f
 
-    .line 167
+    .line 168
     :cond_71
     if-eqz v10, :cond_75
 
@@ -1211,7 +1216,7 @@
 
     goto :goto_79
 
-    .line 160
+    .line 161
     :cond_75
     add-int/lit8 v6, v6, 0x1
 
@@ -1220,13 +1225,13 @@
     :cond_78
     const/4 v6, 0x0
 
-    .line 170
+    .line 171
     :goto_79
     new-instance v7, Lorg/json/JSONArray;
 
     invoke-direct {v7}, Lorg/json/JSONArray;-><init>()V
 
-    .line 171
+    .line 172
     const/4 v9, 0x0
 
     :goto_7f
@@ -1242,11 +1247,11 @@
 
     goto :goto_7f
 
-    .line 172
+    .line 173
     :cond_8b
     invoke-virtual {v7, v4}, Lorg/json/JSONArray;->put(Ljava/lang/Object;)Lorg/json/JSONArray;
 
-    .line 173
+    .line 174
     nop
 
     :goto_8f
@@ -1266,39 +1271,39 @@
 
     goto :goto_8f
 
-    .line 174
+    .line 175
     :cond_9f
     invoke-virtual {v2, v0, v7}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    .line 176
+    .line 177
     const-string v2, "dns"
 
     invoke-virtual {v1, v2}, Lorg/json/JSONObject;->optJSONObject(Ljava/lang/String;)Lorg/json/JSONObject;
 
     move-result-object v2
 
-    .line 177
+    .line 178
     if-eqz v2, :cond_10c
 
-    .line 178
+    .line 179
     invoke-virtual {v2, v0}, Lorg/json/JSONObject;->optJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;
 
     move-result-object v3
 
-    .line 179
+    .line 180
     if-eqz v3, :cond_10c
 
-    .line 180
+    .line 181
     new-instance v4, Lorg/json/JSONObject;
 
     invoke-direct {v4}, Lorg/json/JSONObject;-><init>()V
 
-    .line 181
+    .line 182
     new-instance v6, Lorg/json/JSONArray;
 
     invoke-direct {v6}, Lorg/json/JSONArray;-><init>()V
 
-    .line 182
+    .line 183
     const/4 v7, 0x6
 
     new-array v9, v7, [Ljava/lang/String;
@@ -1342,36 +1347,36 @@
 
     aget-object v10, v9, v8
 
-    .line 183
+    .line 184
     invoke-virtual {v6, v10}, Lorg/json/JSONArray;->put(Ljava/lang/Object;)Lorg/json/JSONArray;
 
-    .line 182
+    .line 183
     add-int/lit8 v8, v8, 0x1
 
     goto :goto_da
 
-    .line 185
+    .line 186
     :cond_e4
     const-string v7, "domain_suffix"
 
     invoke-virtual {v4, v7, v6}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    .line 186
+    .line 187
     const-string v6, "server"
 
     const-string v7, "dns-fake"
 
     invoke-virtual {v4, v6, v7}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    .line 187
+    .line 188
     new-instance v6, Lorg/json/JSONArray;
 
     invoke-direct {v6}, Lorg/json/JSONArray;-><init>()V
 
-    .line 188
+    .line 189
     invoke-virtual {v6, v4}, Lorg/json/JSONArray;->put(Ljava/lang/Object;)Lorg/json/JSONArray;
 
-    .line 189
+    .line 190
     nop
 
     :goto_f9
@@ -1391,11 +1396,11 @@
 
     goto :goto_f9
 
-    .line 190
+    .line 191
     :cond_109
     invoke-virtual {v2, v0, v6}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    .line 193
+    .line 194
     :cond_10c
     invoke-virtual {v1}, Lorg/json/JSONObject;->toString()Ljava/lang/String;
 
@@ -1405,11 +1410,11 @@
 
     return-object p0
 
-    .line 194
+    .line 195
     :catch_111
     move-exception v0
 
-    .line 195
+    .line 196
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -1430,14 +1435,14 @@
 
     invoke-static {v0}, Lio/nekohasekai/sagernet/ui/AiRoutingPriority;->record(Ljava/lang/String;)V
 
-    .line 196
+    .line 197
     return-object p0
 .end method
 
 .method private static record(Ljava/lang/String;)V
     .registers 5
 
-    .line 242
+    .line 243
     :try_start_0
     const-string v0, "io.nekohasekai.sagernet.ktx.UtilsKt"
 
@@ -1451,7 +1456,7 @@
 
     new-array v3, v2, [Ljava/lang/Class;
 
-    .line 243
+    .line 244
     invoke-virtual {v0, v1, v3}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 
     move-result-object v0
@@ -1466,12 +1471,12 @@
 
     check-cast v0, Landroid/content/Context;
 
-    .line 244
+    .line 245
     invoke-virtual {v0}, Landroid/content/Context;->getCacheDir()Ljava/io/File;
 
     move-result-object v0
 
-    .line 245
+    .line 246
     new-instance v1, Ljava/io/File;
 
     const-string v2, "diagnostic-recording"
@@ -1486,7 +1491,7 @@
 
     return-void
 
-    .line 246
+    .line 247
     :cond_2a
     new-instance v1, Ljava/io/FileOutputStream;
 
@@ -1502,7 +1507,7 @@
     :try_end_37
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_37} :catch_6f
 
-    .line 247
+    .line 248
     :try_start_37
     new-instance v0, Ljava/lang/StringBuilder;
 
@@ -1546,16 +1551,16 @@
     :try_end_61
     .catchall {:try_start_37 .. :try_end_61} :catchall_65
 
-    .line 248
+    .line 249
     :try_start_61
     invoke-virtual {v1}, Ljava/io/FileOutputStream;->close()V
     :try_end_64
     .catch Ljava/lang/Exception; {:try_start_61 .. :try_end_64} :catch_6f
 
-    .line 251
+    .line 252
     goto :goto_77
 
-    .line 246
+    .line 247
     :catchall_65
     move-exception p0
 
@@ -1577,18 +1582,18 @@
     :try_end_6f
     .catch Ljava/lang/Exception; {:try_start_6b .. :try_end_6f} :catch_6f
 
-    .line 249
+    .line 250
     :catch_6f
     move-exception p0
 
-    .line 250
+    .line 251
     const-string v0, "AiRouting"
 
     const-string v1, "Cannot record AI routing status"
 
     invoke-static {v0, v1, p0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 252
+    .line 253
     :goto_77
     return-void
 .end method
@@ -1596,7 +1601,7 @@
 .method private static routeDnsThroughProxy(Ljava/lang/String;)Ljava/lang/String;
     .registers 10
 
-    .line 204
+    .line 205
     const-string v0, "servers"
 
     :try_start_2
@@ -1604,25 +1609,25 @@
 
     invoke-direct {v1, p0}, Lorg/json/JSONObject;-><init>(Ljava/lang/String;)V
 
-    .line 205
+    .line 206
     const-string v2, "dns"
 
     invoke-virtual {v1, v2}, Lorg/json/JSONObject;->optJSONObject(Ljava/lang/String;)Lorg/json/JSONObject;
 
     move-result-object v2
 
-    .line 206
+    .line 207
     if-nez v2, :cond_10
 
     return-object p0
 
-    .line 207
+    .line 208
     :cond_10
     invoke-virtual {v2, v0}, Lorg/json/JSONObject;->optJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;
 
     move-result-object v3
 
-    .line 208
+    .line 209
     if-nez v3, :cond_1e
 
     new-instance v3, Lorg/json/JSONArray;
@@ -1631,11 +1636,11 @@
 
     invoke-virtual {v2, v0, v3}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    .line 209
+    .line 210
     :cond_1e
     nop
 
-    .line 210
+    .line 211
     const/4 v0, 0x0
 
     const/4 v4, 0x0
@@ -1653,7 +1658,7 @@
 
     if-ge v4, v5, :cond_3e
 
-    .line 211
+    .line 212
     :try_start_2b
     invoke-virtual {v3, v4}, Lorg/json/JSONArray;->getJSONObject(I)Lorg/json/JSONObject;
 
@@ -1675,7 +1680,7 @@
 
     goto :goto_3f
 
-    .line 210
+    .line 211
     :cond_3b
     add-int/lit8 v4, v4, 0x1
 
@@ -1684,50 +1689,50 @@
     :cond_3e
     const/4 v4, 0x0
 
-    .line 213
+    .line 214
     :goto_3f
     const-string v5, "dns-direct"
 
     if-nez v4, :cond_61
 
-    .line 214
+    .line 215
     :try_start_43
     new-instance v4, Lorg/json/JSONObject;
 
     invoke-direct {v4}, Lorg/json/JSONObject;-><init>()V
 
-    .line 215
+    .line 216
     invoke-virtual {v4, v6, v7}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    .line 216
+    .line 217
     const-string v6, "address"
 
     const-string v8, "https://1.1.1.1/dns-query"
 
     invoke-virtual {v4, v6, v8}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    .line 217
+    .line 218
     const-string v6, "address_resolver"
 
     invoke-virtual {v4, v6, v5}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    .line 218
+    .line 219
     const-string v6, "detour"
 
     const-string v8, "proxy"
 
     invoke-virtual {v4, v6, v8}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    .line 219
+    .line 220
     invoke-virtual {v3, v4}, Lorg/json/JSONArray;->put(Ljava/lang/Object;)Lorg/json/JSONArray;
 
-    .line 222
+    .line 223
     :cond_61
     const-string v3, "final"
 
     invoke-virtual {v2, v3, v7}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    .line 225
+    .line 226
     const-string v2, "route"
 
     invoke-virtual {v1, v2}, Lorg/json/JSONObject;->getJSONObject(Ljava/lang/String;)Lorg/json/JSONObject;
@@ -1740,7 +1745,7 @@
 
     move-result-object v2
 
-    .line 226
+    .line 227
     nop
 
     :goto_73
@@ -1750,12 +1755,12 @@
 
     if-ge v0, v3, :cond_a5
 
-    .line 227
+    .line 228
     invoke-virtual {v2, v0}, Lorg/json/JSONArray;->getJSONObject(I)Lorg/json/JSONObject;
 
     move-result-object v3
 
-    .line 228
+    .line 229
     const-string v4, "action"
 
     const-string v6, "type"
@@ -1770,7 +1775,7 @@
 
     move-result-object v4
 
-    .line 229
+    .line 230
     const-string v6, "resolve"
 
     invoke-virtual {v6, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -1794,17 +1799,17 @@
 
     if-eqz v4, :cond_a2
 
-    .line 230
+    .line 231
     :cond_9f
     invoke-virtual {v3, v6, v7}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    .line 226
+    .line 227
     :cond_a2
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_73
 
-    .line 233
+    .line 234
     :cond_a5
     invoke-virtual {v1}, Lorg/json/JSONObject;->toString()Ljava/lang/String;
 
@@ -1814,11 +1819,11 @@
 
     return-object p0
 
-    .line 234
+    .line 235
     :catch_aa
     move-exception v0
 
-    .line 235
+    .line 236
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -1839,6 +1844,6 @@
 
     invoke-static {v0}, Lio/nekohasekai/sagernet/ui/AiRoutingPriority;->record(Ljava/lang/String;)V
 
-    .line 236
+    .line 237
     return-object p0
 .end method

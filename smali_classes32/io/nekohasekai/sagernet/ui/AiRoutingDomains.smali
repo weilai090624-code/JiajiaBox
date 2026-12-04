@@ -11,9 +11,9 @@
 .method static constructor <clinit>()V
     .registers 3
 
+    .line 21
     const/16 v0, 0xd2
 
-    .line 4
     new-array v0, v0, [Ljava/lang/String;
 
     const-string v1, "domain:openai.com"
@@ -1284,7 +1284,7 @@
 .method public constructor <init>()V
     .registers 1
 
-    .line 3
+    .line 20
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -1293,12 +1293,12 @@
 .method public static rules()Ljava/lang/String;
     .registers 6
 
-    .line 218
+    .line 235
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 219
+    .line 236
     sget-object v1, Lio/nekohasekai/sagernet/ui/AiRoutingDomains;->RULES:[Ljava/lang/String;
 
     array-length v2, v1
@@ -1310,7 +1310,7 @@
 
     aget-object v4, v1, v3
 
-    .line 220
+    .line 237
     invoke-virtual {v0}, Ljava/lang/StringBuilder;->length()I
 
     move-result v5
@@ -1321,15 +1321,16 @@
 
     invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 221
+    .line 238
     :cond_18
     invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
+    .line 236
     add-int/lit8 v3, v3, 0x1
 
     goto :goto_9
 
-    .line 223
+    .line 240
     :cond_1e
     invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 

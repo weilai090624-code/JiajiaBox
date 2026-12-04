@@ -3,12 +3,12 @@
 .source "NodeSortHelper.java"
 
 # interfaces
-.implements Ljava/util/Comparator;
+.implements Ljava/lang/Runnable;
 
 
 # annotations
-.annotation system Ldalvik/annotation/EnclosingClass;
-    value = Lio/nekohasekai/sagernet/ui/NodeSortHelper;
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = Lio/nekohasekai/sagernet/ui/NodeSortHelper;->onRowUpdated(Ljava/lang/Object;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -21,7 +21,7 @@
 .method constructor <init>()V
     .registers 1
 
-    .line 177
+    .line 182
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -29,23 +29,50 @@
 
 
 # virtual methods
-.method public compare(Ljava/lang/Object;Ljava/lang/Object;)I
-    .registers 5
+.method public run()V
+    .registers 4
 
-    .line 180
-    # invokes: Lio/nekohasekai/sagernet/ui/NodeSortHelper;->idOf(Ljava/lang/Object;)J
-    invoke-static {p1}, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->access$100(Ljava/lang/Object;)J
+    .line 186
+    const-class v0, Lio/nekohasekai/sagernet/ui/NodeSortHelper;
 
-    move-result-wide v0
+    monitor-enter v0
 
-    # invokes: Lio/nekohasekai/sagernet/ui/NodeSortHelper;->idOf(Ljava/lang/Object;)J
-    invoke-static {p2}, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->access$100(Ljava/lang/Object;)J
+    .line 187
+    const/4 v1, 0x0
 
-    move-result-wide p1
+    :try_start_4
+    # setter for: Lio/nekohasekai/sagernet/ui/NodeSortHelper;->pending:Ljava/lang/Runnable;
+    invoke-static {v1}, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->access$302(Ljava/lang/Runnable;)Ljava/lang/Runnable;
 
-    invoke-static {v0, v1, p1, p2}, Ljava/lang/Long;->compare(JJ)I
+    .line 188
+    # getter for: Lio/nekohasekai/sagernet/ui/NodeSortHelper;->pendingAdapter:Ljava/lang/Object;
+    invoke-static {}, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->access$400()Ljava/lang/Object;
 
-    move-result p1
+    move-result-object v2
 
-    return p1
+    .line 189
+    # setter for: Lio/nekohasekai/sagernet/ui/NodeSortHelper;->pendingAdapter:Ljava/lang/Object;
+    invoke-static {v1}, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->access$402(Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 190
+    monitor-exit v0
+    :try_end_f
+    .catchall {:try_start_4 .. :try_end_f} :catchall_13
+
+    .line 191
+    invoke-static {v2}, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->applyTo(Ljava/lang/Object;)Z
+
+    .line 192
+    return-void
+
+    .line 190
+    :catchall_13
+    move-exception v1
+
+    :try_start_14
+    monitor-exit v0
+    :try_end_15
+    .catchall {:try_start_14 .. :try_end_15} :catchall_13
+
+    throw v1
 .end method

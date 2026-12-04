@@ -1,25 +1,30 @@
 # 源码与成品上传信息
 
-当前发布版本：`0.0.5 beta`，内部版本号 `655`，Android 包名 `com.linjiajia.top`，架构 `arm64-v8a`。本次发布 655，修复 anytls 自签证书导致的节点不可用。
+当前发布版本：`0.0.5 beta`，内部版本号 `659`，Android 包名 `com.linjiajia.top`，架构 `arm64-v8a`。本次发布 659，Google 全系域名固定走代理、移除「Play 商店规则」与分应用代理，并修复节点排序。
 
 | 项目 | 值 |
 | --- | --- |
 | GitHub 仓库 | https://github.com/weilai090624-code/JiajiaBox |
 | Git HTTPS 地址 | https://github.com/weilai090624-code/JiajiaBox.git |
 | 源码分支 | `main` |
-| 对应版本标签 | `v0.0.5-beta.655` |
-| 预发布页面 | https://github.com/weilai090624-code/JiajiaBox/releases/tag/v0.0.5-beta.653 |
-| APK | `JiajiaBox-0.0.5-beta-535-globe-nocn.apk` |
-| APK SHA-256 | `384c9100162878834b5ee7dab6423186efbf1e09e8ca88e9e91d976363e5d389` |
-| 对应源码归档 | `JiajiaBox-v0.0.5-beta.535-source.tar.gz` |
+| 对应版本标签 | `v0.0.5-beta.659` |
+| 预发布页面 | https://github.com/weilai090624-code/JiajiaBox/releases/tag/v0.0.5-beta.659 |
+| APK | `JiajiaBox-0.0.5-beta-659-no-playstore-rule.apk` |
+| APK SHA-256 | `c51119476f15fbe455fd304c2c078cf300986a35011c2e97fae449de0b5981a5` |
+| 对应源码归档 | `JiajiaBox-v0.0.5-beta.659-source.tar.gz` |
 | 校验清单 | `SHA256SUMS.txt`（含 APK 与源码归档） |
 
 本机项目路径：`/root/JiajiaBox-push`。成品位于 `/sdcard/Download/JiajiaBox Claude code/builds/next/`；发布素材位于 `build/release-upload-535/`。`build/`、缓存、APK、DEX 与 `.so` 产物由 `.gitignore` 排除，APK 作为 Releases 附件发布。
 
 本版主要变化：
 
-- 修复 anytls 节点显示不可用：部分机场用自签证书伪装域名，mihomo 靠 `fingerprint` 跳过证书链校验，NekoBox 不解析该字段导致 `x509: certificate signed by unknown authority`；改为 anytls 出站不校验证书；
-- 延续 653 的节点排序、单节点测速、DNS 污染修复、X/Grok 强制走代理等改动。
+- Google 全系域名默认走代理：内置 `geosite.db` 的 `google` 分类声明为规则集并前置于 CN 分流，
+  直连规则里的 Google 域名一律剔除，避免 `googleapis.cn` 等被解析成国内地址后走直连；
+- 不再自动创建「Play 商店规则（`googleapis.cn` 直连）」，已有安装升级后会自动清除该规则；
+- 移除分应用代理（Apps VPN mode）：设置入口隐藏，VPN 恒为全设备模式；
+- 修复节点排序：订阅顺序改按 `userOrder`，延迟排序只把真正测出延迟的节点排前、未测的置后，
+  单节点测速刷新延迟后自动重排；
+- 延续 655 的 anytls 证书处理，以及 653 的单节点测速、DNS 污染修复、X/Grok 强制走代理等改动。
 
 发布顺序：先提供本地 APK，由用户实测；用户明确同意后，再推送对应源码和成品。应用行为或 APK 有新改动时重新执行此流程。
 

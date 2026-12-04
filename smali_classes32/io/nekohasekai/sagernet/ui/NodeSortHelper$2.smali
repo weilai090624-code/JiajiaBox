@@ -7,8 +7,8 @@
 
 
 # annotations
-.annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lio/nekohasekai/sagernet/ui/NodeSortHelper;->applyTo(Ljava/lang/Object;)Z
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lio/nekohasekai/sagernet/ui/NodeSortHelper;
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -21,7 +21,7 @@
 .method constructor <init>()V
     .registers 1
 
-    .line 115
+    .line 151
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -32,18 +32,61 @@
 .method public compare(Ljava/lang/Object;Ljava/lang/Object;)I
     .registers 5
 
-    .line 118
-    # invokes: Lio/nekohasekai/sagernet/ui/NodeSortHelper;->idOf(Ljava/lang/Object;)J
-    invoke-static {p1}, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->access$100(Ljava/lang/Object;)J
+    .line 154
+    # invokes: Lio/nekohasekai/sagernet/ui/NodeSortHelper;->measured(Ljava/lang/Object;)Z
+    invoke-static {p1}, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->access$100(Ljava/lang/Object;)Z
 
-    move-result-wide v0
+    move-result v0
 
-    # invokes: Lio/nekohasekai/sagernet/ui/NodeSortHelper;->idOf(Ljava/lang/Object;)J
-    invoke-static {p2}, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->access$100(Ljava/lang/Object;)J
+    .line 155
+    # invokes: Lio/nekohasekai/sagernet/ui/NodeSortHelper;->measured(Ljava/lang/Object;)Z
+    invoke-static {p2}, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->access$100(Ljava/lang/Object;)Z
 
-    move-result-wide p1
+    move-result v1
 
-    invoke-static {v0, v1, p1, p2}, Ljava/lang/Long;->compare(JJ)I
+    .line 156
+    if-eq v0, v1, :cond_10
+
+    if-eqz v0, :cond_e
+
+    const/4 p1, -0x1
+
+    goto :goto_f
+
+    :cond_e
+    const/4 p1, 0x1
+
+    :goto_f
+    return p1
+
+    .line 157
+    :cond_10
+    if-eqz v0, :cond_21
+
+    .line 158
+    # invokes: Lio/nekohasekai/sagernet/ui/NodeSortHelper;->pingOf(Ljava/lang/Object;)I
+    invoke-static {p1}, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->access$200(Ljava/lang/Object;)I
+
+    move-result v0
+
+    # invokes: Lio/nekohasekai/sagernet/ui/NodeSortHelper;->pingOf(Ljava/lang/Object;)I
+    invoke-static {p2}, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->access$200(Ljava/lang/Object;)I
+
+    move-result v1
+
+    invoke-static {v0, v1}, Ljava/lang/Integer;->compare(II)I
+
+    move-result v0
+
+    .line 159
+    if-eqz v0, :cond_21
+
+    return v0
+
+    .line 161
+    :cond_21
+    # invokes: Lio/nekohasekai/sagernet/ui/NodeSortHelper;->compareSubscription(Ljava/lang/Object;Ljava/lang/Object;)I
+    invoke-static {p1, p2}, Lio/nekohasekai/sagernet/ui/NodeSortHelper;->access$000(Ljava/lang/Object;Ljava/lang/Object;)I
 
     move-result p1
 

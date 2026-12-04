@@ -52,7 +52,32 @@ public final class RoutingFallback {
             return result;
         } catch(Exception e) { throw new IllegalStateException("无法检查单独分流节点",e); }
     }
+    /**
+     * 老版本首次启动会写入「中国 Play 商店规则」（googleapis.cn 直连），
+     * 现在 Google 全系域名固定走代理，这条规则只会把 googleapis.cn 抢成直连，直接删掉。
+     * 只删名字和域名都完全对得上那条，不碰用户自己建的规则。
+     */
+    private static void dropPlayStoreRule() {
+        try {
+            Object savedDao = dao("getRulesDao");
+            List<?> saved = (List<?>) call(savedDao, "allRules", new Class<?>[0]);
+            for (Object rule : saved) {
+                String name = (String) call(rule, "getName", new Class<?>[0]);
+                String domains = (String) call(rule, "getDomains", new Class<?>[0]);
+                if (name == null || domains == null) continue;
+                boolean playStore = name.contains("Play 商店规则") || name.contains("Play store rule");
+                if (!playStore) continue;
+                if (!"googleapis.cn".equals(domains.trim())) continue;
+                long id = (Long) call(rule, "getId", new Class<?>[0]);
+                call(savedDao, "deleteById", new Class<?>[]{long.class}, id);
+                android.util.Log.w("RoutingFallback", "dropped legacy play store rule: " + name);
+            }
+        } catch (Exception error) {
+            android.util.Log.w("RoutingFallback", "cannot drop legacy play store rule: " + error);
+        }
+    }
     public static void sanitizeSaved() {
+        dropPlayStoreRule();
         try { sanitize((List<?>)call(dao("getRulesDao"),"allRules",new Class<?>[0])); }
         catch(Exception e) { throw new IllegalStateException("无法检查单独分流节点",e); }
     }

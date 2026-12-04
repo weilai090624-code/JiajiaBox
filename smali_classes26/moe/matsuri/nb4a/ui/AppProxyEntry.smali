@@ -5,10 +5,14 @@
 
 # direct methods
 .method public constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;)V
-    .registers 3
+    .registers 4
 
     .line 10
     invoke-direct {p0, p1, p2}, Landroidx/preference/SwitchPreference;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;)V
+
+    const/4 v0, 0x0
+
+    invoke-virtual {p0, v0}, Landroidx/preference/Preference;->setVisible(Z)V
 
     return-void
 .end method
