@@ -1,23 +1,27 @@
 # 源码与成品上传信息
 
-当前发布版本：`0.0.5 beta`，内部版本号 `667`，Android 包名 `com.linjiajia.top`，架构 `arm64-v8a`。本次发布 667，修复节点排序（订阅顺序不再被测速改写），Google 全系域名固定走代理，移除「Play 商店规则」与分应用代理。
+当前发布版本：`0.0.5 beta`，内部版本号 `668`，Android 包名 `com.linjiajia.top`，架构 `arm64-v8a`。本次发布 668，修复「节点能连但网站打不开」：代理侧 DoH 端点改用可达的 doh.pub；同时包含 667 的排序修复、Google 全系走代理、移除 Play 商店规则与分应用代理。
 
 | 项目 | 值 |
 | --- | --- |
 | GitHub 仓库 | https://github.com/weilai090624-code/JiajiaBox |
 | Git HTTPS 地址 | https://github.com/weilai090624-code/JiajiaBox.git |
 | 源码分支 | `main` |
-| 对应版本标签 | `v0.0.5-beta.667` |
-| 预发布页面 | https://github.com/weilai090624-code/JiajiaBox/releases/tag/v0.0.5-beta.667 |
-| APK | `JiajiaBox-0.0.5-beta-667-sort-final.apk` |
-| APK SHA-256 | `cd1351d19fb3197ee7ff10961c5c77ad20b1c0b5b0589299dda16101ed0a7ac8` |
-| 对应源码归档 | `JiajiaBox-v0.0.5-beta.667-source.tar.gz` |
+| 对应版本标签 | `v0.0.5-beta.668` |
+| 预发布页面 | https://github.com/weilai090624-code/JiajiaBox/releases/tag/v0.0.5-beta.668 |
+| APK | `JiajiaBox-0.0.5-beta-668-doh-endpoint.apk` |
+| APK SHA-256 | `29ae2056c16011bbae2ea5357968dfcb80afc15497811e7da5dcc29a46063872` |
+| 对应源码归档 | `JiajiaBox-v0.0.5-beta.668-source.tar.gz` |
 | 校验清单 | `SHA256SUMS.txt`（含 APK 与源码归档） |
 
 本机项目路径：`/root/JiajiaBox-push`。成品位于 `/sdcard/Download/JiajiaBox Claude code/builds/next/`；发布素材位于 `build/release-upload-535/`。`build/`、缓存、APK、DEX 与 `.so` 产物由 `.gitignore` 排除，APK 作为 Releases 附件发布。
 
 本版主要变化：
 
+- **修复「节点能连上但网站打不开」**：App 把所有域名解析交给走节点的 DoH，端点原来写死
+  `https://1.1.1.1/dns-query`；部分机场出口屏蔽 Cloudflare / Google 的 DoH，选到这类节点就
+  一律解析失败。改为 `https://doh.pub/dns-query`，并把配置里指向 1.1.1.1 / 8.8.8.8 / dns.google
+  的 `dns-proxy`、`dns-remote` 一并改掉；设置里自定义过「远程 DNS」的仍按自定义地址走。
 - **修复节点排序**：
   - 全测结束后不再把「按延迟排好的顺序」写回 `userOrder` 并落库 —— 之前每跑一次全测，
     订阅顺序就被永久改写成延迟顺序，切换排序看着像没反应；
