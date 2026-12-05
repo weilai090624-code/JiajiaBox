@@ -1309,80 +1309,35 @@
 .method static lambda$install$0(Landroid/view/View;Landroid/view/MotionEvent;)Z
     .registers 5
 
-    .line 213
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getActionMasked()I
 
-    move-result p1
+    move-result v0
 
-    const/4 v0, 0x0
+    const/4 v1, 0x0
 
-    if-nez p1, :cond_19
+    if-nez v0, :cond_up
 
-    invoke-static {p0}, Lio/nekohasekai/sagernet/ui/AppMotion;->tap(Landroid/view/View;)V
+    const/4 v2, 0x1
 
-    .line 215
-    invoke-virtual {p0}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
+    invoke-static {p0, v2}, Lio/nekohasekai/sagernet/ui/AppMotion;->press(Landroid/view/View;Z)V
 
-    move-result-object p0
+    return v1
 
-    const p1, 0x3f7851ec    # 0.97f
+    :cond_up
+    const/4 v2, 0x1
 
-    invoke-virtual {p0, p1}, Landroid/view/ViewPropertyAnimator;->scaleX(F)Landroid/view/ViewPropertyAnimator;
+    if-eq v0, v2, :cond_release
 
-    move-result-object p0
+    const/4 v2, 0x3
 
-    invoke-virtual {p0, p1}, Landroid/view/ViewPropertyAnimator;->scaleY(F)Landroid/view/ViewPropertyAnimator;
+    if-eq v0, v2, :cond_release
 
-    move-result-object p0
+    return v1
 
-    const-wide/16 v1, 0x78
+    :cond_release
+    invoke-static {p0, v1}, Lio/nekohasekai/sagernet/ui/AppMotion;->press(Landroid/view/View;Z)V
 
-    goto :goto_30
-
-    :cond_19
-    const/4 v1, 0x1
-
-    if-eq p1, v1, :cond_20
-
-    const/4 v1, 0x3
-
-    if-eq p1, v1, :cond_20
-
-    return v0
-
-    .line 220
-    :cond_20
-    invoke-virtual {p0}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
-
-    move-result-object p0
-
-    const/high16 p1, 0x3f800000    # 1.0f
-
-    invoke-virtual {p0, p1}, Landroid/view/ViewPropertyAnimator;->scaleX(F)Landroid/view/ViewPropertyAnimator;
-
-    move-result-object p0
-
-    invoke-virtual {p0, p1}, Landroid/view/ViewPropertyAnimator;->scaleY(F)Landroid/view/ViewPropertyAnimator;
-
-    move-result-object p0
-
-    const-wide/16 v1, 0xf0
-
-    .line 223
-    :goto_30
-    invoke-virtual {p0, v1, v2}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
-
-    move-result-object p0
-
-    sget-object p1, Lio/nekohasekai/sagernet/ui/AppMotion;->CURVE:Landroid/view/animation/Interpolator;
-
-    invoke-virtual {p0, p1}, Landroid/view/ViewPropertyAnimator;->setInterpolator(Landroid/animation/TimeInterpolator;)Landroid/view/ViewPropertyAnimator;
-
-    move-result-object p0
-
-    invoke-virtual {p0}, Landroid/view/ViewPropertyAnimator;->start()V
-
-    return v0
+    return v1
 .end method
 
 .method static muted(Landroid/content/Context;)I

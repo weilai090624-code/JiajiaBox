@@ -35,6 +35,10 @@
 
 .field fraction:F
 
+.field frameNanos:J
+
+.field frameVelocity:F
+
 .field final from:Landroid/graphics/Rect;
 
 .field final layout:Landroid/graphics/Rect;
@@ -80,6 +84,8 @@
 
 .field final shield:Landroid/view/View;
 
+.field final spring:Landroidx/dynamicanimation/animation/SpringAnimation;
+
 .field final startPageAlpha:F
 
 .field stopped:Z
@@ -111,30 +117,22 @@
         }
     .end annotation
 
-    .line 84
+    .line 92
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 69
+    .line 75
     new-instance v0, Landroid/graphics/Rect;
 
     invoke-direct {v0}, Landroid/graphics/Rect;-><init>()V
 
     iput-object v0, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->clip:Landroid/graphics/Rect;
 
-    .line 76
-    const/4 v0, 0x2
-
-    new-array v0, v0, [F
-
-    fill-array-data v0, :array_126
-
-    invoke-static {v0}, Landroid/animation/ValueAnimator;->ofFloat([F)Landroid/animation/ValueAnimator;
-
-    move-result-object v0
+    .line 82
+    const/4 v0, 0x0
 
     iput-object v0, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->animator:Landroid/animation/ValueAnimator;
 
-    .line 85
+    .line 93
     iput-object p1, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->capsule:Lio/nekohasekai/sagernet/ui/JJGlassCapsule;
 
     iput-object p2, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->overlay:Landroid/view/ViewGroup;
@@ -147,7 +145,7 @@
 
     iput-object p6, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->target:Landroid/graphics/Rect;
 
-    .line 86
+    .line 94
     iput-object p7, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->layout:Landroid/graphics/Rect;
 
     iput-object p8, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->menuBounds:Landroid/graphics/Rect;
@@ -156,7 +154,7 @@
 
     iput p10, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->startPageAlpha:F
 
-    .line 87
+    .line 95
     iput p11, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->menuWidth:I
 
     iput-object p12, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->onEnd:Lkotlin/jvm/functions/Function0;
@@ -167,7 +165,7 @@
 
     iput-object p2, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->current:Landroid/graphics/Rect;
 
-    .line 88
+    .line 96
     new-instance p2, Landroid/view/View;
 
     invoke-virtual {p1}, Lio/nekohasekai/sagernet/ui/JJGlassCapsule;->getContext()Landroid/content/Context;
@@ -184,39 +182,39 @@
 
     invoke-virtual {p2, p3}, Landroid/view/View;->setClickable(Z)V
 
-    .line 89
-    if-eqz p9, :cond_4b
+    .line 97
+    if-eqz p9, :cond_42
 
     const-wide/16 p2, 0x276
 
-    goto :goto_4d
+    goto :goto_44
 
-    :cond_4b
+    :cond_42
     const-wide/16 p2, 0x1e0
 
-    .line 90
-    :goto_4d
-    const/4 p4, 0x0
+    .line 98
+    :goto_44
+    const/high16 p4, 0x3f800000    # 1.0f
 
-    const/high16 p7, 0x3f800000    # 1.0f
+    const/4 p7, 0x0
 
-    if-nez p13, :cond_53
+    if-nez p13, :cond_4a
 
-    goto :goto_72
+    goto :goto_67
 
-    :cond_53
+    :cond_4a
     long-to-float p2, p2
 
-    if-eqz p9, :cond_59
+    if-eqz p9, :cond_50
 
     const/high16 p3, 0x3f800000    # 1.0f
 
-    goto :goto_5a
+    goto :goto_51
 
-    :cond_59
+    :cond_50
     const/4 p3, 0x0
 
-    :goto_5a
+    :goto_51
     sub-float/2addr p3, p10
 
     invoke-static {p3}, Ljava/lang/Math;->abs(F)F
@@ -241,69 +239,65 @@
 
     invoke-static {p3, p2}, Ljava/lang/Math;->max(II)I
 
-    move-result p2
+    .line 99
+    :goto_67
+    if-nez p13, :cond_6b
 
-    int-to-long p2, p2
+    const/4 p2, 0x0
 
-    .line 91
-    :goto_72
-    if-nez p13, :cond_76
+    goto :goto_6d
 
-    const/4 p8, 0x0
+    :cond_6b
+    iget p2, p13, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->fraction:F
 
-    goto :goto_78
+    .line 100
+    :goto_6d
+    new-instance p3, Lio/nekohasekai/sagernet/ui/DrawerMotion$Track;
 
-    :cond_76
-    iget p8, p13, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->fraction:F
+    iget p8, p5, Landroid/graphics/Rect;->left:I
 
-    .line 92
-    :goto_78
-    new-instance p11, Lio/nekohasekai/sagernet/ui/DrawerMotion$Track;
+    int-to-float p8, p8
 
-    iget p12, p5, Landroid/graphics/Rect;->left:I
+    iget p11, p6, Landroid/graphics/Rect;->left:I
 
-    int-to-float p12, p12
+    int-to-float p11, p11
 
-    iget v0, p6, Landroid/graphics/Rect;->left:I
+    invoke-direct {p3, p8, p11}, Lio/nekohasekai/sagernet/ui/DrawerMotion$Track;-><init>(FF)V
 
-    int-to-float v0, v0
+    iput-object p3, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->left:Lio/nekohasekai/sagernet/ui/DrawerMotion$Track;
 
-    invoke-direct {p11, p12, v0}, Lio/nekohasekai/sagernet/ui/DrawerMotion$Track;-><init>(FF)V
+    .line 101
+    new-instance p3, Lio/nekohasekai/sagernet/ui/DrawerMotion$Track;
 
-    iput-object p11, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->left:Lio/nekohasekai/sagernet/ui/DrawerMotion$Track;
+    iget p8, p5, Landroid/graphics/Rect;->top:I
 
-    .line 93
-    new-instance p11, Lio/nekohasekai/sagernet/ui/DrawerMotion$Track;
+    int-to-float p8, p8
 
-    iget p12, p5, Landroid/graphics/Rect;->top:I
+    iget p11, p6, Landroid/graphics/Rect;->top:I
 
-    int-to-float p12, p12
+    int-to-float p11, p11
 
-    iget v0, p6, Landroid/graphics/Rect;->top:I
+    invoke-direct {p3, p8, p11}, Lio/nekohasekai/sagernet/ui/DrawerMotion$Track;-><init>(FF)V
 
-    int-to-float v0, v0
+    iput-object p3, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->top:Lio/nekohasekai/sagernet/ui/DrawerMotion$Track;
 
-    invoke-direct {p11, p12, v0}, Lio/nekohasekai/sagernet/ui/DrawerMotion$Track;-><init>(FF)V
+    .line 102
+    new-instance p3, Lio/nekohasekai/sagernet/ui/DrawerMotion$Track;
 
-    iput-object p11, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->top:Lio/nekohasekai/sagernet/ui/DrawerMotion$Track;
+    iget p8, p5, Landroid/graphics/Rect;->right:I
 
-    .line 94
-    new-instance p11, Lio/nekohasekai/sagernet/ui/DrawerMotion$Track;
+    int-to-float p8, p8
 
-    iget p12, p5, Landroid/graphics/Rect;->right:I
+    iget p11, p6, Landroid/graphics/Rect;->right:I
 
-    int-to-float p12, p12
+    int-to-float p11, p11
 
-    iget v0, p6, Landroid/graphics/Rect;->right:I
+    invoke-direct {p3, p8, p11}, Lio/nekohasekai/sagernet/ui/DrawerMotion$Track;-><init>(FF)V
 
-    int-to-float v0, v0
+    iput-object p3, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->right:Lio/nekohasekai/sagernet/ui/DrawerMotion$Track;
 
-    invoke-direct {p11, p12, v0}, Lio/nekohasekai/sagernet/ui/DrawerMotion$Track;-><init>(FF)V
-
-    iput-object p11, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->right:Lio/nekohasekai/sagernet/ui/DrawerMotion$Track;
-
-    .line 95
-    new-instance p11, Lio/nekohasekai/sagernet/ui/DrawerMotion$Track;
+    .line 103
+    new-instance p3, Lio/nekohasekai/sagernet/ui/DrawerMotion$Track;
 
     iget p5, p5, Landroid/graphics/Rect;->bottom:I
 
@@ -313,26 +307,28 @@
 
     int-to-float p6, p6
 
-    invoke-direct {p11, p5, p6}, Lio/nekohasekai/sagernet/ui/DrawerMotion$Track;-><init>(FF)V
+    invoke-direct {p3, p5, p6}, Lio/nekohasekai/sagernet/ui/DrawerMotion$Track;-><init>(FF)V
 
-    iput-object p11, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->bottom:Lio/nekohasekai/sagernet/ui/DrawerMotion$Track;
+    iput-object p3, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->bottom:Lio/nekohasekai/sagernet/ui/DrawerMotion$Track;
 
-    .line 96
-    new-instance p5, Lio/nekohasekai/sagernet/ui/DrawerMotion$Track;
+    .line 104
+    new-instance p3, Lio/nekohasekai/sagernet/ui/DrawerMotion$Track;
 
-    if-eqz p9, :cond_b1
+    if-eqz p9, :cond_a8
 
-    goto :goto_b2
+    const/high16 p5, 0x3f800000    # 1.0f
 
-    :cond_b1
-    const/4 p7, 0x0
+    goto :goto_a9
 
-    :goto_b2
-    invoke-direct {p5, p10, p7}, Lio/nekohasekai/sagernet/ui/DrawerMotion$Track;-><init>(FF)V
+    :cond_a8
+    const/4 p5, 0x0
 
-    iput-object p5, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->opacity:Lio/nekohasekai/sagernet/ui/DrawerMotion$Track;
+    :goto_a9
+    invoke-direct {p3, p10, p5}, Lio/nekohasekai/sagernet/ui/DrawerMotion$Track;-><init>(FF)V
 
-    .line 97
+    iput-object p3, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->opacity:Lio/nekohasekai/sagernet/ui/DrawerMotion$Track;
+
+    .line 105
     invoke-virtual {p1}, Lio/nekohasekai/sagernet/ui/JJGlassCapsule;->getContext()Landroid/content/Context;
 
     move-result-object p1
@@ -347,132 +343,164 @@
 
     iget p1, p1, Landroid/util/DisplayMetrics;->density:F
 
-    .line 98
-    new-instance p5, Lio/nekohasekai/sagernet/ui/DrawerMotion$Track;
+    .line 106
+    new-instance p3, Lio/nekohasekai/sagernet/ui/DrawerMotion$Track;
 
-    if-nez p13, :cond_d2
+    if-nez p13, :cond_c9
 
-    if-eqz p9, :cond_d0
+    if-eqz p9, :cond_c7
 
-    const/high16 p6, 0x41200000    # 10.0f
+    const/high16 p5, 0x41200000    # 10.0f
+
+    mul-float p5, p5, p1
+
+    goto :goto_cf
+
+    :cond_c7
+    const/4 p5, 0x0
+
+    goto :goto_cf
+
+    :cond_c9
+    iget-object p5, p13, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->pageOffset:Lio/nekohasekai/sagernet/ui/DrawerMotion$Track;
+
+    invoke-virtual {p5, p2}, Lio/nekohasekai/sagernet/ui/DrawerMotion$Track;->value(F)F
+
+    move-result p5
+
+    :goto_cf
+    if-eqz p9, :cond_d3
+
+    const/4 p6, 0x0
+
+    goto :goto_d7
+
+    :cond_d3
+    const/high16 p6, 0x40c00000    # 6.0f
 
     mul-float p6, p6, p1
 
-    goto :goto_d8
+    :goto_d7
+    invoke-direct {p3, p5, p6}, Lio/nekohasekai/sagernet/ui/DrawerMotion$Track;-><init>(FF)V
 
-    :cond_d0
-    const/4 p6, 0x0
+    iput-object p3, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->pageOffset:Lio/nekohasekai/sagernet/ui/DrawerMotion$Track;
 
-    goto :goto_d8
+    .line 107
+    new-instance p3, Lio/nekohasekai/sagernet/ui/DrawerMotion$Track;
 
-    :cond_d2
-    iget-object p6, p13, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->pageOffset:Lio/nekohasekai/sagernet/ui/DrawerMotion$Track;
+    const/high16 p5, -0x3f800000    # -4.0f
 
-    invoke-virtual {p6, p8}, Lio/nekohasekai/sagernet/ui/DrawerMotion$Track;->value(F)F
+    if-nez p13, :cond_e9
 
-    move-result p6
+    if-eqz p9, :cond_e6
 
-    :goto_d8
-    if-eqz p9, :cond_dc
+    const/4 p2, 0x0
 
-    const/4 p7, 0x0
+    goto :goto_ef
 
-    goto :goto_e0
+    :cond_e6
+    mul-float p2, p1, p5
 
-    :cond_dc
-    const/high16 p7, 0x40c00000    # 6.0f
+    goto :goto_ef
 
-    mul-float p7, p7, p1
+    :cond_e9
+    iget-object p6, p13, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->menuOffset:Lio/nekohasekai/sagernet/ui/DrawerMotion$Track;
 
-    :goto_e0
-    invoke-direct {p5, p6, p7}, Lio/nekohasekai/sagernet/ui/DrawerMotion$Track;-><init>(FF)V
+    invoke-virtual {p6, p2}, Lio/nekohasekai/sagernet/ui/DrawerMotion$Track;->value(F)F
 
-    iput-object p5, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->pageOffset:Lio/nekohasekai/sagernet/ui/DrawerMotion$Track;
+    move-result p2
 
-    .line 99
-    new-instance p5, Lio/nekohasekai/sagernet/ui/DrawerMotion$Track;
+    :goto_ef
+    if-eqz p9, :cond_f4
 
-    const/high16 p6, -0x3f800000    # -4.0f
+    mul-float p1, p1, p5
 
-    if-nez p13, :cond_f2
+    goto :goto_f5
 
-    if-eqz p9, :cond_ef
+    :cond_f4
+    const/4 p1, 0x0
 
-    const/4 p7, 0x0
+    :goto_f5
+    invoke-direct {p3, p2, p1}, Lio/nekohasekai/sagernet/ui/DrawerMotion$Track;-><init>(FF)V
 
-    goto :goto_f8
+    iput-object p3, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->menuOffset:Lio/nekohasekai/sagernet/ui/DrawerMotion$Track;
 
-    :cond_ef
-    mul-float p7, p1, p6
+    .line 110
+    if-nez p13, :cond_fd
 
-    goto :goto_f8
+    goto :goto_101
 
-    :cond_f2
-    iget-object p7, p13, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->menuOffset:Lio/nekohasekai/sagernet/ui/DrawerMotion$Track;
-
-    invoke-virtual {p7, p8}, Lio/nekohasekai/sagernet/ui/DrawerMotion$Track;->value(F)F
+    :cond_fd
+    invoke-virtual {p13, p9}, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->exitVelocity(Z)F
 
     move-result p7
 
-    :goto_f8
-    if-eqz p9, :cond_fc
+    .line 111
+    :goto_101
+    # getter for: Lio/nekohasekai/sagernet/ui/DrawerMorph;->FRACTION:Landroidx/dynamicanimation/animation/DynamicAnimation$FloatPropertyCompat;
+    invoke-static {}, Lio/nekohasekai/sagernet/ui/DrawerMorph;->access$000()Landroidx/dynamicanimation/animation/DynamicAnimation$FloatPropertyCompat;
 
-    mul-float p4, p1, p6
+    move-result-object p1
 
-    :cond_fc
-    invoke-direct {p5, p7, p4}, Lio/nekohasekai/sagernet/ui/DrawerMotion$Track;-><init>(FF)V
+    invoke-static {p0, p1, p4, p7}, Lio/nekohasekai/sagernet/ui/AppMotion;->spring(Ljava/lang/Object;Landroidx/dynamicanimation/animation/DynamicAnimation$FloatPropertyCompat;FF)Landroidx/dynamicanimation/animation/SpringAnimation;
 
-    iput-object p5, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->menuOffset:Lio/nekohasekai/sagernet/ui/DrawerMotion$Track;
+    move-result-object p1
 
-    .line 101
-    iget-object p1, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->animator:Landroid/animation/ValueAnimator;
+    iput-object p1, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->spring:Landroidx/dynamicanimation/animation/SpringAnimation;
 
-    invoke-virtual {p1, p2, p3}, Landroid/animation/ValueAnimator;->setDuration(J)Landroid/animation/ValueAnimator;
-
-    iget-object p1, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->animator:Landroid/animation/ValueAnimator;
-
-    new-instance p2, Landroid/view/animation/LinearInterpolator;
-
-    invoke-direct {p2}, Landroid/view/animation/LinearInterpolator;-><init>()V
-
-    invoke-virtual {p1, p2}, Landroid/animation/ValueAnimator;->setInterpolator(Landroid/animation/TimeInterpolator;)V
-
-    .line 102
-    iget-object p1, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->animator:Landroid/animation/ValueAnimator;
+    .line 112
+    iget-object p1, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->spring:Landroidx/dynamicanimation/animation/SpringAnimation;
 
     new-instance p2, Lio/nekohasekai/sagernet/ui/DrawerMorph$State$$ExternalSyntheticLambda2;
 
     invoke-direct {p2, p0}, Lio/nekohasekai/sagernet/ui/DrawerMorph$State$$ExternalSyntheticLambda2;-><init>(Lio/nekohasekai/sagernet/ui/DrawerMorph$State;)V
 
-    invoke-virtual {p1, p2}, Landroid/animation/ValueAnimator;->addUpdateListener(Landroid/animation/ValueAnimator$AnimatorUpdateListener;)V
+    invoke-virtual {p1, p2}, Landroidx/dynamicanimation/animation/SpringAnimation;->addEndListener(Landroidx/dynamicanimation/animation/DynamicAnimation$OnAnimationEndListener;)V
 
-    .line 103
-    iget-object p1, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->animator:Landroid/animation/ValueAnimator;
-
-    new-instance p2, Lio/nekohasekai/sagernet/ui/DrawerMorph$State$1;
-
-    invoke-direct {p2, p0}, Lio/nekohasekai/sagernet/ui/DrawerMorph$State$1;-><init>(Lio/nekohasekai/sagernet/ui/DrawerMorph$State;)V
-
-    invoke-virtual {p1, p2}, Landroid/animation/ValueAnimator;->addListener(Landroid/animation/Animator$AnimatorListener;)V
-
-    .line 107
+    .line 115
     return-void
-
-    nop
-
-    :array_126
-    .array-data 4
-        0x0
-        0x3f800000    # 1.0f
-    .end array-data
 .end method
 
 
 # virtual methods
+.method exitVelocity(Z)F
+    .registers 4
+
+    .line 195
+    iget v0, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->frameVelocity:F
+
+    .line 196
+    xor-int/lit8 p1, p1, 0x1
+
+    iget-boolean v1, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->expanding:Z
+
+    if-ne p1, v1, :cond_a
+
+    const/4 p1, 0x0
+
+    return p1
+
+    .line 197
+    :cond_a
+    const/high16 p1, 0x41000000    # 8.0f
+
+    invoke-static {p1, v0}, Ljava/lang/Math;->min(FF)F
+
+    move-result p1
+
+    const/high16 v0, -0x3f000000    # -8.0f
+
+    invoke-static {v0, p1}, Ljava/lang/Math;->max(FF)F
+
+    move-result p1
+
+    return p1
+.end method
+
 .method finish()V
     .registers 6
 
-    .line 161
+    .line 172
     iget-boolean v0, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->finished:Z
 
     if-nez v0, :cond_a0
@@ -492,14 +520,14 @@
 
     invoke-virtual {p0, v0}, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->frame(F)V
 
-    .line 162
+    .line 173
     iget-object v0, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->capsule:Lio/nekohasekai/sagernet/ui/JJGlassCapsule;
 
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Lio/nekohasekai/sagernet/ui/JJGlassCapsule;->setSamplingPaused(Z)V
 
-    .line 163
+    .line 174
     invoke-virtual {p0}, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->removePreDraw()V
 
     iget-object v0, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->capsule:Lio/nekohasekai/sagernet/ui/JJGlassCapsule;
@@ -512,7 +540,7 @@
 
     invoke-virtual {v0, v2}, Landroid/view/ViewGroup;->removeView(Landroid/view/View;)V
 
-    .line 164
+    .line 175
     iget-object v0, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->capsule:Lio/nekohasekai/sagernet/ui/JJGlassCapsule;
 
     const v2, 0x7f0a0f48
@@ -525,11 +553,11 @@
 
     invoke-virtual {v0, v3}, Lio/nekohasekai/sagernet/ui/JJGlassCapsule;->setMorphClip(Landroid/graphics/Rect;)V
 
-    .line 165
+    .line 176
     iget-object v0, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->page:Landroid/view/View;
 
     # invokes: Lio/nekohasekai/sagernet/ui/DrawerMorph;->resetTransform(Landroid/view/View;)V
-    invoke-static {v0}, Lio/nekohasekai/sagernet/ui/DrawerMorph;->access$300(Landroid/view/View;)V
+    invoke-static {v0}, Lio/nekohasekai/sagernet/ui/DrawerMorph;->access$400(Landroid/view/View;)V
 
     iget-object v0, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->menu:Landroid/view/View;
 
@@ -540,9 +568,9 @@
     iget-object v0, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->menu:Landroid/view/View;
 
     # invokes: Lio/nekohasekai/sagernet/ui/DrawerMorph;->resetTransform(Landroid/view/View;)V
-    invoke-static {v0}, Lio/nekohasekai/sagernet/ui/DrawerMorph;->access$300(Landroid/view/View;)V
+    invoke-static {v0}, Lio/nekohasekai/sagernet/ui/DrawerMorph;->access$400(Landroid/view/View;)V
 
-    .line 166
+    .line 177
     :cond_46
     iget-object v0, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->capsule:Lio/nekohasekai/sagernet/ui/JJGlassCapsule;
 
@@ -552,7 +580,7 @@
 
     check-cast v0, Landroid/widget/FrameLayout$LayoutParams;
 
-    .line 167
+    .line 178
     iget-object v2, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->target:Landroid/graphics/Rect;
 
     iget v2, v2, Landroid/graphics/Rect;->left:I
@@ -564,9 +592,9 @@
     iget-object v4, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->capsule:Lio/nekohasekai/sagernet/ui/JJGlassCapsule;
 
     # invokes: Lio/nekohasekai/sagernet/ui/DrawerMorph;->setPhysicalMargins(Landroid/widget/FrameLayout$LayoutParams;IILandroid/view/View;)V
-    invoke-static {v0, v2, v3, v4}, Lio/nekohasekai/sagernet/ui/DrawerMorph;->access$000(Landroid/widget/FrameLayout$LayoutParams;IILandroid/view/View;)V
+    invoke-static {v0, v2, v3, v4}, Lio/nekohasekai/sagernet/ui/DrawerMorph;->access$100(Landroid/widget/FrameLayout$LayoutParams;IILandroid/view/View;)V
 
-    .line 168
+    .line 179
     iget-object v2, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->target:Landroid/graphics/Rect;
 
     invoke-virtual {v2}, Landroid/graphics/Rect;->width()I
@@ -587,7 +615,7 @@
 
     invoke-virtual {v2, v0}, Lio/nekohasekai/sagernet/ui/JJGlassCapsule;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 169
+    .line 180
     iget-object v0, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->page:Landroid/view/View;
 
     iget-boolean v2, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->expanding:Z
@@ -621,7 +649,7 @@
     :cond_8b
     invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
 
-    .line 171
+    .line 182
     :cond_8e
     :try_start_8e
     iget-object v0, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->onEnd:Lkotlin/jvm/functions/Function0;
@@ -637,10 +665,10 @@
     :cond_97
     invoke-virtual {p0}, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->releaseMotion()V
 
-    .line 172
+    .line 183
     return-void
 
-    .line 171
+    .line 182
     :catchall_9b
     move-exception v0
 
@@ -648,7 +676,7 @@
 
     throw v0
 
-    .line 161
+    .line 172
     :cond_a0
     :goto_a0
     return-void
@@ -657,20 +685,76 @@
 .method frame(F)V
     .registers 10
 
-    .line 144
+    .line 152
+    invoke-static {}, Ljava/lang/System;->nanoTime()J
+
+    move-result-wide v0
+
+    .line 153
+    iget-wide v2, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->frameNanos:J
+
+    const-wide/16 v4, 0x0
+
+    cmp-long v6, v2, v4
+
+    if-eqz v6, :cond_29
+
+    iget-wide v2, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->frameNanos:J
+
+    cmp-long v4, v0, v2
+
+    if-lez v4, :cond_29
+
+    iget-wide v2, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->frameNanos:J
+
+    sub-long v2, v0, v2
+
+    long-to-float v2, v2
+
+    const v3, 0x4e6e6b28    # 1.0E9f
+
+    div-float/2addr v2, v3
+
+    const v3, 0x3a03126f    # 5.0E-4f
+
+    cmpl-float v3, v2, v3
+
+    if-lez v3, :cond_29
+
+    iget v3, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->fraction:F
+
+    sub-float v3, p1, v3
+
+    div-float/2addr v3, v2
+
+    iput v3, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->frameVelocity:F
+
+    .line 154
+    :cond_29
+    iput-wide v0, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->frameNanos:J
+
+    .line 155
     iput p1, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->fraction:F
 
-    .line 145
-    invoke-static {p1}, Lio/nekohasekai/sagernet/ui/AppMotion;->ease(F)F
+    .line 156
+    nop
 
-    move-result v0
+    .line 157
+    iget-object v0, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->current:Landroid/graphics/Rect;
 
-    .line 146
-    iget-object v1, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->current:Landroid/graphics/Rect;
+    iget-object v1, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->left:Lio/nekohasekai/sagernet/ui/DrawerMotion$Track;
 
-    iget-object v2, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->left:Lio/nekohasekai/sagernet/ui/DrawerMotion$Track;
+    invoke-virtual {v1, p1}, Lio/nekohasekai/sagernet/ui/DrawerMotion$Track;->at(F)F
 
-    invoke-virtual {v2, v0}, Lio/nekohasekai/sagernet/ui/DrawerMotion$Track;->at(F)F
+    move-result v1
+
+    invoke-static {v1}, Ljava/lang/Math;->round(F)I
+
+    move-result v1
+
+    iget-object v2, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->top:Lio/nekohasekai/sagernet/ui/DrawerMotion$Track;
+
+    invoke-virtual {v2, p1}, Lio/nekohasekai/sagernet/ui/DrawerMotion$Track;->at(F)F
 
     move-result v2
 
@@ -678,9 +762,10 @@
 
     move-result v2
 
-    iget-object v3, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->top:Lio/nekohasekai/sagernet/ui/DrawerMotion$Track;
+    iget-object v3, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->right:Lio/nekohasekai/sagernet/ui/DrawerMotion$Track;
 
-    invoke-virtual {v3, v0}, Lio/nekohasekai/sagernet/ui/DrawerMotion$Track;->at(F)F
+    .line 158
+    invoke-virtual {v3, p1}, Lio/nekohasekai/sagernet/ui/DrawerMotion$Track;->at(F)F
 
     move-result v3
 
@@ -688,10 +773,9 @@
 
     move-result v3
 
-    iget-object v4, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->right:Lio/nekohasekai/sagernet/ui/DrawerMotion$Track;
+    iget-object v4, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->bottom:Lio/nekohasekai/sagernet/ui/DrawerMotion$Track;
 
-    .line 147
-    invoke-virtual {v4, v0}, Lio/nekohasekai/sagernet/ui/DrawerMotion$Track;->at(F)F
+    invoke-virtual {v4, p1}, Lio/nekohasekai/sagernet/ui/DrawerMotion$Track;->at(F)F
 
     move-result v4
 
@@ -699,231 +783,214 @@
 
     move-result v4
 
-    iget-object v5, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->bottom:Lio/nekohasekai/sagernet/ui/DrawerMotion$Track;
+    .line 157
+    invoke-virtual {v0, v1, v2, v3, v4}, Landroid/graphics/Rect;->set(IIII)V
 
-    invoke-virtual {v5, v0}, Lio/nekohasekai/sagernet/ui/DrawerMotion$Track;->at(F)F
+    .line 159
+    iget-object v0, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->clip:Landroid/graphics/Rect;
 
-    move-result v5
-
-    invoke-static {v5}, Ljava/lang/Math;->round(F)I
-
-    move-result v5
-
-    .line 146
-    invoke-virtual {v1, v2, v3, v4, v5}, Landroid/graphics/Rect;->set(IIII)V
-
-    .line 148
-    iget-object v1, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->clip:Landroid/graphics/Rect;
-
-    iget-object v2, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->current:Landroid/graphics/Rect;
-
-    invoke-virtual {v1, v2}, Landroid/graphics/Rect;->set(Landroid/graphics/Rect;)V
-
-    iget-object v1, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->clip:Landroid/graphics/Rect;
-
-    iget-object v2, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->layout:Landroid/graphics/Rect;
-
-    iget v2, v2, Landroid/graphics/Rect;->left:I
-
-    neg-int v2, v2
-
-    iget-object v3, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->layout:Landroid/graphics/Rect;
-
-    iget v3, v3, Landroid/graphics/Rect;->top:I
-
-    neg-int v3, v3
-
-    invoke-virtual {v1, v2, v3}, Landroid/graphics/Rect;->offset(II)V
-
-    iget-object v1, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->capsule:Lio/nekohasekai/sagernet/ui/JJGlassCapsule;
-
-    iget-object v2, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->clip:Landroid/graphics/Rect;
-
-    invoke-virtual {v1, v2}, Lio/nekohasekai/sagernet/ui/JJGlassCapsule;->setMorphClip(Landroid/graphics/Rect;)V
-
-    .line 149
     iget-object v1, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->current:Landroid/graphics/Rect;
+
+    invoke-virtual {v0, v1}, Landroid/graphics/Rect;->set(Landroid/graphics/Rect;)V
+
+    iget-object v0, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->clip:Landroid/graphics/Rect;
+
+    iget-object v1, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->layout:Landroid/graphics/Rect;
 
     iget v1, v1, Landroid/graphics/Rect;->left:I
 
+    neg-int v1, v1
+
     iget-object v2, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->layout:Landroid/graphics/Rect;
 
-    iget v2, v2, Landroid/graphics/Rect;->left:I
+    iget v2, v2, Landroid/graphics/Rect;->top:I
+
+    neg-int v2, v2
+
+    invoke-virtual {v0, v1, v2}, Landroid/graphics/Rect;->offset(II)V
+
+    iget-object v0, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->capsule:Lio/nekohasekai/sagernet/ui/JJGlassCapsule;
+
+    iget-object v1, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->clip:Landroid/graphics/Rect;
+
+    invoke-virtual {v0, v1}, Lio/nekohasekai/sagernet/ui/JJGlassCapsule;->setMorphClip(Landroid/graphics/Rect;)V
+
+    .line 160
+    iget-object v0, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->current:Landroid/graphics/Rect;
+
+    iget v0, v0, Landroid/graphics/Rect;->left:I
+
+    iget-object v1, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->layout:Landroid/graphics/Rect;
+
+    iget v1, v1, Landroid/graphics/Rect;->left:I
+
+    sub-int/2addr v0, v1
+
+    int-to-float v0, v0
+
+    iget-object v1, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->current:Landroid/graphics/Rect;
+
+    iget v1, v1, Landroid/graphics/Rect;->top:I
+
+    iget-object v2, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->layout:Landroid/graphics/Rect;
+
+    iget v2, v2, Landroid/graphics/Rect;->top:I
 
     sub-int/2addr v1, v2
 
     int-to-float v1, v1
 
-    iget-object v2, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->current:Landroid/graphics/Rect;
+    .line 162
+    iget-boolean v2, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->expanding:Z
 
-    iget v2, v2, Landroid/graphics/Rect;->top:I
+    const/high16 v3, 0x3f800000    # 1.0f
 
-    iget-object v3, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->layout:Landroid/graphics/Rect;
+    const/4 v4, 0x0
 
-    iget v3, v3, Landroid/graphics/Rect;->top:I
+    if-eqz v2, :cond_a5
 
-    sub-int/2addr v2, v3
+    const v2, 0x3e99999a    # 0.3f
 
-    int-to-float v2, v2
+    sub-float v2, p1, v2
 
-    .line 151
-    iget-boolean v3, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->expanding:Z
+    const v5, 0x3f333333    # 0.7f
 
-    const/high16 v4, 0x3f800000    # 1.0f
+    div-float/2addr v2, v5
 
-    const/4 v5, 0x0
+    invoke-static {v4, v2}, Ljava/lang/Math;->max(FF)F
 
-    if-eqz v3, :cond_7c
+    move-result v2
 
-    const v3, 0x3e99999a    # 0.3f
+    invoke-static {v2}, Lio/nekohasekai/sagernet/ui/AppMotion;->ease(F)F
 
-    sub-float/2addr p1, v3
+    move-result v2
 
-    const v3, 0x3f333333    # 0.7f
+    goto :goto_b4
 
-    div-float/2addr p1, v3
+    .line 163
+    :cond_a5
+    const v2, 0x3ee66666    # 0.45f
 
-    invoke-static {v5, p1}, Ljava/lang/Math;->max(FF)F
+    div-float v2, p1, v2
 
-    move-result p1
+    sub-float v2, v3, v2
 
-    invoke-static {p1}, Lio/nekohasekai/sagernet/ui/AppMotion;->ease(F)F
+    invoke-static {v4, v2}, Ljava/lang/Math;->max(FF)F
 
-    move-result p1
+    move-result v2
 
-    goto :goto_8a
+    invoke-static {v2}, Lio/nekohasekai/sagernet/ui/AppMotion;->ease(F)F
 
-    .line 152
-    :cond_7c
-    const v3, 0x3ee66666    # 0.45f
+    move-result v2
 
-    div-float/2addr p1, v3
+    .line 164
+    :goto_b4
+    iget-object v4, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->capsule:Lio/nekohasekai/sagernet/ui/JJGlassCapsule;
 
-    sub-float p1, v4, p1
+    invoke-virtual {v4}, Lio/nekohasekai/sagernet/ui/JJGlassCapsule;->getResources()Landroid/content/res/Resources;
 
-    invoke-static {v5, p1}, Ljava/lang/Math;->max(FF)F
+    move-result-object v4
 
-    move-result p1
+    invoke-virtual {v4}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
 
-    invoke-static {p1}, Lio/nekohasekai/sagernet/ui/AppMotion;->ease(F)F
+    move-result-object v4
 
-    move-result p1
+    iget v4, v4, Landroid/util/DisplayMetrics;->density:F
 
-    .line 153
-    :goto_8a
-    iget-object v3, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->capsule:Lio/nekohasekai/sagernet/ui/JJGlassCapsule;
-
-    invoke-virtual {v3}, Lio/nekohasekai/sagernet/ui/JJGlassCapsule;->getResources()Landroid/content/res/Resources;
-
-    move-result-object v3
-
-    invoke-virtual {v3}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
-
-    move-result-object v3
-
-    iget v3, v3, Landroid/util/DisplayMetrics;->density:F
-
-    .line 154
+    .line 165
     iget-object v5, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->page:Landroid/view/View;
 
-    invoke-virtual {v5, v1}, Landroid/view/View;->setTranslationX(F)V
+    invoke-virtual {v5, v0}, Landroid/view/View;->setTranslationX(F)V
 
-    .line 155
+    .line 166
     iget-object v5, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->page:Landroid/view/View;
 
     iget-object v6, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->pageOffset:Lio/nekohasekai/sagernet/ui/DrawerMotion$Track;
 
-    invoke-virtual {v6, v0}, Lio/nekohasekai/sagernet/ui/DrawerMotion$Track;->at(F)F
+    invoke-virtual {v6, p1}, Lio/nekohasekai/sagernet/ui/DrawerMotion$Track;->at(F)F
 
     move-result v6
 
-    add-float/2addr v6, v2
+    add-float/2addr v6, v1
 
-    sub-float/2addr v4, p1
+    sub-float/2addr v3, v2
 
     const/high16 v7, 0x41a00000    # 20.0f
 
-    mul-float v7, v7, v4
-
     mul-float v7, v7, v3
+
+    mul-float v7, v7, v4
 
     add-float/2addr v6, v7
 
     invoke-virtual {v5, v6}, Landroid/view/View;->setTranslationY(F)V
 
-    .line 156
-    iget-object v3, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->page:Landroid/view/View;
+    .line 167
+    iget-object v4, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->page:Landroid/view/View;
 
-    invoke-virtual {v3, p1}, Landroid/view/View;->setAlpha(F)V
+    invoke-virtual {v4, v2}, Landroid/view/View;->setAlpha(F)V
 
-    .line 157
-    iget-object p1, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->menu:Landroid/view/View;
+    .line 168
+    iget-object v2, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->menu:Landroid/view/View;
 
-    if-eqz p1, :cond_ce
+    if-eqz v2, :cond_f8
 
-    iget-object p1, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->menu:Landroid/view/View;
+    iget-object v2, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->menu:Landroid/view/View;
 
-    invoke-virtual {p1, v1}, Landroid/view/View;->setTranslationX(F)V
+    invoke-virtual {v2, v0}, Landroid/view/View;->setTranslationX(F)V
 
-    iget-object p1, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->menu:Landroid/view/View;
+    iget-object v0, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->menu:Landroid/view/View;
 
-    iget-object v1, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->menuOffset:Lio/nekohasekai/sagernet/ui/DrawerMotion$Track;
+    iget-object v2, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->menuOffset:Lio/nekohasekai/sagernet/ui/DrawerMotion$Track;
 
-    invoke-virtual {v1, v0}, Lio/nekohasekai/sagernet/ui/DrawerMotion$Track;->at(F)F
-
-    move-result v0
-
-    add-float/2addr v2, v0
-
-    invoke-virtual {p1, v2}, Landroid/view/View;->setTranslationY(F)V
-
-    iget-object p1, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->menu:Landroid/view/View;
-
-    invoke-virtual {p1, v4}, Landroid/view/View;->setAlpha(F)V
-
-    .line 158
-    :cond_ce
-    return-void
-.end method
-
-.method synthetic lambda$new$0$io-nekohasekai-sagernet-ui-DrawerMorph$State(Landroid/animation/ValueAnimator;)V
-    .registers 3
-
-    .line 102
-    iget-boolean v0, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->stopped:Z
-
-    if-nez v0, :cond_11
-
-    invoke-virtual {p1}, Landroid/animation/ValueAnimator;->getAnimatedValue()Ljava/lang/Object;
-
-    move-result-object p1
-
-    check-cast p1, Ljava/lang/Float;
-
-    invoke-virtual {p1}, Ljava/lang/Float;->floatValue()F
+    invoke-virtual {v2, p1}, Lio/nekohasekai/sagernet/ui/DrawerMotion$Track;->at(F)F
 
     move-result p1
 
-    invoke-virtual {p0, p1}, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->frame(F)V
+    add-float/2addr v1, p1
 
-    :cond_11
+    invoke-virtual {v0, v1}, Landroid/view/View;->setTranslationY(F)V
+
+    iget-object p1, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->menu:Landroid/view/View;
+
+    invoke-virtual {p1, v3}, Landroid/view/View;->setAlpha(F)V
+
+    .line 169
+    :cond_f8
+    return-void
+.end method
+
+.method synthetic lambda$new$0$io-nekohasekai-sagernet-ui-DrawerMorph$State(Landroidx/dynamicanimation/animation/DynamicAnimation;ZFF)V
+    .registers 5
+
+    .line 113
+    if-nez p2, :cond_9
+
+    iget-boolean p1, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->stopped:Z
+
+    if-nez p1, :cond_9
+
+    invoke-virtual {p0}, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->finish()V
+
+    .line 114
+    :cond_9
     return-void
 .end method
 
 .method synthetic lambda$onPreDraw$1$io-nekohasekai-sagernet-ui-DrawerMorph$State()V
     .registers 2
 
-    .line 136
+    .line 144
     iget-object v0, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->page:Landroid/view/View;
 
     # invokes: Lio/nekohasekai/sagernet/ui/DrawerMorph;->dropPaletteCache(Landroid/view/View;)V
-    invoke-static {v0}, Lio/nekohasekai/sagernet/ui/DrawerMorph;->access$200(Landroid/view/View;)V
+    invoke-static {v0}, Lio/nekohasekai/sagernet/ui/DrawerMorph;->access$300(Landroid/view/View;)V
 
     iget-object v0, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->page:Landroid/view/View;
 
     invoke-static {v0}, Lio/nekohasekai/sagernet/ui/RosePalette;->prepare(Landroid/view/View;)V
 
-    .line 137
+    .line 145
     iget-object v0, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->menu:Landroid/view/View;
 
     if-eqz v0, :cond_18
@@ -931,13 +998,13 @@
     iget-object v0, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->menu:Landroid/view/View;
 
     # invokes: Lio/nekohasekai/sagernet/ui/DrawerMorph;->dropPaletteCache(Landroid/view/View;)V
-    invoke-static {v0}, Lio/nekohasekai/sagernet/ui/DrawerMorph;->access$200(Landroid/view/View;)V
+    invoke-static {v0}, Lio/nekohasekai/sagernet/ui/DrawerMorph;->access$300(Landroid/view/View;)V
 
     iget-object v0, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->menu:Landroid/view/View;
 
     invoke-static {v0}, Lio/nekohasekai/sagernet/ui/RosePalette;->prepare(Landroid/view/View;)V
 
-    .line 138
+    .line 146
     :cond_18
     return-void
 .end method
@@ -945,7 +1012,7 @@
 .method synthetic lambda$onPreDraw$2$io-nekohasekai-sagernet-ui-DrawerMorph$State()V
     .registers 5
 
-    .line 135
+    .line 143
     iget-object v0, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->page:Landroid/view/View;
 
     new-instance v1, Lio/nekohasekai/sagernet/ui/DrawerMorph$State$$ExternalSyntheticLambda0;
@@ -956,17 +1023,17 @@
 
     invoke-virtual {v0, v1, v2, v3}, Landroid/view/View;->postDelayed(Ljava/lang/Runnable;J)Z
 
-    .line 139
+    .line 147
     return-void
 .end method
 
 .method public onPreDraw()Z
     .registers 4
 
-    .line 127
+    .line 135
     invoke-virtual {p0}, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->removePreDraw()V
 
-    .line 128
+    .line 136
     iget-boolean v0, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->stopped:Z
 
     const/4 v1, 0x1
@@ -976,7 +1043,7 @@
     iget-object v0, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->capsule:Lio/nekohasekai/sagernet/ui/JJGlassCapsule;
 
     # invokes: Lio/nekohasekai/sagernet/ui/DrawerMorph;->state(Landroid/view/View;)Lio/nekohasekai/sagernet/ui/DrawerMorph$State;
-    invoke-static {v0}, Lio/nekohasekai/sagernet/ui/DrawerMorph;->access$100(Landroid/view/View;)Lio/nekohasekai/sagernet/ui/DrawerMorph$State;
+    invoke-static {v0}, Lio/nekohasekai/sagernet/ui/DrawerMorph;->access$200(Landroid/view/View;)Lio/nekohasekai/sagernet/ui/DrawerMorph$State;
 
     move-result-object v0
 
@@ -984,7 +1051,7 @@
 
     goto :goto_49
 
-    .line 130
+    .line 138
     :cond_11
     iget-object v0, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->page:Landroid/view/View;
 
@@ -1002,17 +1069,17 @@
 
     iput-object v0, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->menuLayer:Lio/nekohasekai/sagernet/ui/DrawerLayers$Lease;
 
-    .line 132
+    .line 140
     iget-object v0, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->page:Landroid/view/View;
 
     # invokes: Lio/nekohasekai/sagernet/ui/DrawerMorph;->dropPaletteCache(Landroid/view/View;)V
-    invoke-static {v0}, Lio/nekohasekai/sagernet/ui/DrawerMorph;->access$200(Landroid/view/View;)V
+    invoke-static {v0}, Lio/nekohasekai/sagernet/ui/DrawerMorph;->access$300(Landroid/view/View;)V
 
     iget-object v0, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->page:Landroid/view/View;
 
     invoke-static {v0}, Lio/nekohasekai/sagernet/ui/RosePalette;->prepare(Landroid/view/View;)V
 
-    .line 133
+    .line 141
     iget-object v0, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->menu:Landroid/view/View;
 
     if-eqz v0, :cond_39
@@ -1020,13 +1087,13 @@
     iget-object v0, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->menu:Landroid/view/View;
 
     # invokes: Lio/nekohasekai/sagernet/ui/DrawerMorph;->dropPaletteCache(Landroid/view/View;)V
-    invoke-static {v0}, Lio/nekohasekai/sagernet/ui/DrawerMorph;->access$200(Landroid/view/View;)V
+    invoke-static {v0}, Lio/nekohasekai/sagernet/ui/DrawerMorph;->access$300(Landroid/view/View;)V
 
     iget-object v0, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->menu:Landroid/view/View;
 
     invoke-static {v0}, Lio/nekohasekai/sagernet/ui/RosePalette;->prepare(Landroid/view/View;)V
 
-    .line 134
+    .line 142
     :cond_39
     iget-object v0, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->page:Landroid/view/View;
 
@@ -1036,14 +1103,14 @@
 
     invoke-virtual {v0, v2}, Landroid/view/View;->postOnAnimation(Ljava/lang/Runnable;)V
 
-    .line 140
-    iget-object v0, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->animator:Landroid/animation/ValueAnimator;
+    .line 148
+    iget-object v0, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->spring:Landroidx/dynamicanimation/animation/SpringAnimation;
 
-    invoke-virtual {v0}, Landroid/animation/ValueAnimator;->start()V
+    invoke-virtual {v0}, Landroidx/dynamicanimation/animation/SpringAnimation;->start()V
 
     return v1
 
-    .line 128
+    .line 136
     :cond_49
     :goto_49
     return v1
@@ -1052,14 +1119,14 @@
 .method public onViewAttachedToWindow(Landroid/view/View;)V
     .registers 2
 
-    .line 189
+    .line 206
     return-void
 .end method
 
 .method public onViewDetachedFromWindow(Landroid/view/View;)V
     .registers 2
 
-    .line 190
+    .line 207
     const/4 p1, 0x1
 
     invoke-virtual {p0, p1}, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->stop(Z)V
@@ -1070,14 +1137,14 @@
 .method prepare()V
     .registers 6
 
-    .line 109
+    .line 117
     iget-object v0, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->capsule:Lio/nekohasekai/sagernet/ui/JJGlassCapsule;
 
     const/4 v1, 0x1
 
     invoke-virtual {v0, v1}, Lio/nekohasekai/sagernet/ui/JJGlassCapsule;->setSamplingPaused(Z)V
 
-    .line 110
+    .line 118
     iget-object v0, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->capsule:Lio/nekohasekai/sagernet/ui/JJGlassCapsule;
 
     invoke-static {v0}, Lio/nekohasekai/sagernet/ui/DrawerWorkGate;->begin(Landroid/view/View;)Lio/nekohasekai/sagernet/ui/DrawerWorkGate$Lease;
@@ -1086,7 +1153,7 @@
 
     iput-object v0, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->motionLease:Lio/nekohasekai/sagernet/ui/DrawerWorkGate$Lease;
 
-    .line 111
+    .line 119
     iget-object v0, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->capsule:Lio/nekohasekai/sagernet/ui/JJGlassCapsule;
 
     invoke-static {v0}, Lio/nekohasekai/sagernet/ui/DrawerOutline;->acquire(Lio/nekohasekai/sagernet/ui/JJGlassCapsule;)Lio/nekohasekai/sagernet/ui/DrawerOutline$Scope;
@@ -1095,7 +1162,7 @@
 
     iput-object v0, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->outline:Lio/nekohasekai/sagernet/ui/DrawerOutline$Scope;
 
-    .line 112
+    .line 120
     iget-object v0, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->page:Landroid/view/View;
 
     invoke-static {v0}, Lio/nekohasekai/sagernet/ui/RosePalette;->prepareForDisplay(Landroid/view/View;)V
@@ -1108,7 +1175,7 @@
 
     invoke-static {v0}, Lio/nekohasekai/sagernet/ui/RosePalette;->prepareForDisplay(Landroid/view/View;)V
 
-    .line 113
+    .line 121
     :cond_24
     iget-object v0, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->page:Landroid/view/View;
 
@@ -1130,7 +1197,7 @@
 
     invoke-virtual {v0, v3}, Landroid/view/View;->setVisibility(I)V
 
-    .line 114
+    .line 122
     iget-object v0, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->menu:Landroid/view/View;
 
     if-eqz v0, :cond_77
@@ -1151,7 +1218,7 @@
 
     invoke-virtual {v0, v3}, Landroid/view/View;->setVisibility(I)V
 
-    .line 115
+    .line 123
     iget-object v0, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->menu:Landroid/view/View;
 
     invoke-virtual {v0}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
@@ -1184,7 +1251,7 @@
 
     move-result v1
 
-    .line 116
+    .line 124
     iget v2, v0, Landroid/view/ViewGroup$LayoutParams;->width:I
 
     if-eq v2, v1, :cond_77
@@ -1195,7 +1262,7 @@
 
     invoke-virtual {v1, v0}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 117
+    .line 125
     :cond_77
     iget-object v0, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->capsule:Lio/nekohasekai/sagernet/ui/JJGlassCapsule;
 
@@ -1205,12 +1272,12 @@
 
     check-cast v0, Landroid/widget/FrameLayout$LayoutParams;
 
-    .line 118
+    .line 126
     const/16 v1, 0x33
 
     iput v1, v0, Landroid/widget/FrameLayout$LayoutParams;->gravity:I
 
-    .line 119
+    .line 127
     iget-object v1, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->layout:Landroid/graphics/Rect;
 
     iget v1, v1, Landroid/graphics/Rect;->left:I
@@ -1227,7 +1294,7 @@
 
     iput v3, v0, Landroid/widget/FrameLayout$LayoutParams;->rightMargin:I
 
-    .line 120
+    .line 128
     iget-object v1, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->layout:Landroid/graphics/Rect;
 
     iget v1, v1, Landroid/graphics/Rect;->left:I
@@ -1239,7 +1306,7 @@
     iget-object v3, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->capsule:Lio/nekohasekai/sagernet/ui/JJGlassCapsule;
 
     # invokes: Lio/nekohasekai/sagernet/ui/DrawerMorph;->setPhysicalMargins(Landroid/widget/FrameLayout$LayoutParams;IILandroid/view/View;)V
-    invoke-static {v0, v1, v2, v3}, Lio/nekohasekai/sagernet/ui/DrawerMorph;->access$000(Landroid/widget/FrameLayout$LayoutParams;IILandroid/view/View;)V
+    invoke-static {v0, v1, v2, v3}, Lio/nekohasekai/sagernet/ui/DrawerMorph;->access$100(Landroid/widget/FrameLayout$LayoutParams;IILandroid/view/View;)V
 
     iget-object v1, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->layout:Landroid/graphics/Rect;
 
@@ -1257,12 +1324,12 @@
 
     iput v1, v0, Landroid/widget/FrameLayout$LayoutParams;->height:I
 
-    .line 121
+    .line 129
     iget-object v1, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->capsule:Lio/nekohasekai/sagernet/ui/JJGlassCapsule;
 
     invoke-virtual {v1, v0}, Lio/nekohasekai/sagernet/ui/JJGlassCapsule;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 122
+    .line 130
     iget-object v0, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->overlay:Landroid/view/ViewGroup;
 
     iget-object v1, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->shield:Landroid/view/View;
@@ -1275,7 +1342,7 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 123
+    .line 131
     iget-object v0, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->capsule:Lio/nekohasekai/sagernet/ui/JJGlassCapsule;
 
     invoke-virtual {v0, p0}, Lio/nekohasekai/sagernet/ui/JJGlassCapsule;->addOnAttachStateChangeListener(Landroid/view/View$OnAttachStateChangeListener;)V
@@ -1284,7 +1351,7 @@
 
     invoke-virtual {p0, v0}, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->frame(F)V
 
-    .line 124
+    .line 132
     iget-object v0, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->capsule:Lio/nekohasekai/sagernet/ui/JJGlassCapsule;
 
     invoke-virtual {v0}, Lio/nekohasekai/sagernet/ui/JJGlassCapsule;->getViewTreeObserver()Landroid/view/ViewTreeObserver;
@@ -1297,14 +1364,14 @@
 
     invoke-virtual {v0, p0}, Landroid/view/ViewTreeObserver;->addOnPreDrawListener(Landroid/view/ViewTreeObserver$OnPreDrawListener;)V
 
-    .line 125
+    .line 133
     return-void
 .end method
 
 .method releaseMotion()V
     .registers 3
 
-    .line 184
+    .line 201
     iget-object v0, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->outline:Lio/nekohasekai/sagernet/ui/DrawerOutline$Scope;
 
     const/4 v1, 0x0
@@ -1317,7 +1384,7 @@
 
     iput-object v1, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->outline:Lio/nekohasekai/sagernet/ui/DrawerOutline$Scope;
 
-    .line 185
+    .line 202
     :cond_c
     iget-object v0, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->pageLayer:Lio/nekohasekai/sagernet/ui/DrawerLayers$Lease;
 
@@ -1329,7 +1396,7 @@
 
     iput-object v1, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->pageLayer:Lio/nekohasekai/sagernet/ui/DrawerLayers$Lease;
 
-    .line 186
+    .line 203
     :cond_17
     iget-object v0, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->menuLayer:Lio/nekohasekai/sagernet/ui/DrawerLayers$Lease;
 
@@ -1341,7 +1408,7 @@
 
     iput-object v1, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->menuLayer:Lio/nekohasekai/sagernet/ui/DrawerLayers$Lease;
 
-    .line 187
+    .line 204
     :cond_22
     iget-object v0, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->motionLease:Lio/nekohasekai/sagernet/ui/DrawerWorkGate$Lease;
 
@@ -1353,7 +1420,7 @@
 
     iput-object v1, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->motionLease:Lio/nekohasekai/sagernet/ui/DrawerWorkGate$Lease;
 
-    .line 188
+    .line 205
     :cond_2d
     return-void
 .end method
@@ -1361,7 +1428,7 @@
 .method removePreDraw()V
     .registers 2
 
-    .line 142
+    .line 150
     iget-object v0, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->observer:Landroid/view/ViewTreeObserver;
 
     if-eqz v0, :cond_11
@@ -1389,7 +1456,7 @@
 .method restoreMenuWidth()V
     .registers 4
 
-    .line 182
+    .line 199
     iget-object v0, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->menu:Landroid/view/View;
 
     invoke-virtual {v0}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
@@ -1417,14 +1484,14 @@
 .method stop(Z)V
     .registers 4
 
-    .line 174
+    .line 185
     iget-boolean v0, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->finished:Z
 
     if-eqz v0, :cond_5
 
     return-void
 
-    .line 175
+    .line 186
     :cond_5
     iget-object v0, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->capsule:Lio/nekohasekai/sagernet/ui/JJGlassCapsule;
 
@@ -1432,10 +1499,10 @@
 
     invoke-virtual {v0, v1}, Lio/nekohasekai/sagernet/ui/JJGlassCapsule;->setSamplingPaused(Z)V
 
-    .line 176
+    .line 187
     iget-boolean v0, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->stopped:Z
 
-    if-nez v0, :cond_29
+    if-nez v0, :cond_2d
 
     const/4 v0, 0x1
 
@@ -1447,22 +1514,27 @@
 
     invoke-virtual {v0, p0}, Lio/nekohasekai/sagernet/ui/JJGlassCapsule;->removeOnAttachStateChangeListener(Landroid/view/View$OnAttachStateChangeListener;)V
 
-    .line 177
+    .line 188
     iget-object v0, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->overlay:Landroid/view/ViewGroup;
 
     iget-object v1, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->shield:Landroid/view/View;
 
     invoke-virtual {v0, v1}, Landroid/view/ViewGroup;->removeView(Landroid/view/View;)V
 
-    iget-object v0, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->animator:Landroid/animation/ValueAnimator;
+    iget-object v0, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->spring:Landroidx/dynamicanimation/animation/SpringAnimation;
 
-    invoke-virtual {v0}, Landroid/animation/ValueAnimator;->cancel()V
+    if-eqz v0, :cond_2a
 
+    iget-object v0, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->spring:Landroidx/dynamicanimation/animation/SpringAnimation;
+
+    invoke-virtual {v0}, Landroidx/dynamicanimation/animation/SpringAnimation;->cancel()V
+
+    :cond_2a
     invoke-virtual {p0}, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->releaseMotion()V
 
-    .line 178
-    :cond_29
-    if-eqz p1, :cond_4a
+    .line 189
+    :cond_2d
+    if-eqz p1, :cond_4e
 
     iget-object p1, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->capsule:Lio/nekohasekai/sagernet/ui/JJGlassCapsule;
 
@@ -1479,21 +1551,21 @@
     iget-object p1, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->page:Landroid/view/View;
 
     # invokes: Lio/nekohasekai/sagernet/ui/DrawerMorph;->resetTransform(Landroid/view/View;)V
-    invoke-static {p1}, Lio/nekohasekai/sagernet/ui/DrawerMorph;->access$300(Landroid/view/View;)V
+    invoke-static {p1}, Lio/nekohasekai/sagernet/ui/DrawerMorph;->access$400(Landroid/view/View;)V
 
-    .line 179
+    .line 190
     iget-object p1, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->menu:Landroid/view/View;
 
-    if-eqz p1, :cond_4a
+    if-eqz p1, :cond_4e
 
     invoke-virtual {p0}, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->restoreMenuWidth()V
 
     iget-object p1, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->menu:Landroid/view/View;
 
     # invokes: Lio/nekohasekai/sagernet/ui/DrawerMorph;->resetTransform(Landroid/view/View;)V
-    invoke-static {p1}, Lio/nekohasekai/sagernet/ui/DrawerMorph;->access$300(Landroid/view/View;)V
+    invoke-static {p1}, Lio/nekohasekai/sagernet/ui/DrawerMorph;->access$400(Landroid/view/View;)V
 
-    .line 181
-    :cond_4a
+    .line 192
+    :cond_4e
     return-void
 .end method

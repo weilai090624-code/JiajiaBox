@@ -14,34 +14,68 @@
 # static fields
 .field private static final CLOSE_MS:J = 0x1e0L
 
+.field private static final FRACTION:Landroidx/dynamicanimation/animation/DynamicAnimation$FloatPropertyCompat;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Landroidx/dynamicanimation/animation/DynamicAnimation$FloatPropertyCompat<",
+            "Lio/nekohasekai/sagernet/ui/DrawerMorph$State;",
+            ">;"
+        }
+    .end annotation
+.end field
+
 .field private static final OPEN_MS:J = 0x276L
 
 .field private static final STATE_TAG:I = 0x7f0a0f48
 
 
 # direct methods
+.method static constructor <clinit>()V
+    .registers 2
+
+    .line 38
+    new-instance v0, Lio/nekohasekai/sagernet/ui/DrawerMorph$1;
+
+    const-string v1, "jjFraction"
+
+    invoke-direct {v0, v1}, Lio/nekohasekai/sagernet/ui/DrawerMorph$1;-><init>(Ljava/lang/String;)V
+
+    sput-object v0, Lio/nekohasekai/sagernet/ui/DrawerMorph;->FRACTION:Landroidx/dynamicanimation/animation/DynamicAnimation$FloatPropertyCompat;
+
+    return-void
+.end method
+
 .method public constructor <init>()V
     .registers 1
 
-    .line 33
+    .line 35
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
 .end method
 
-.method static synthetic access$000(Landroid/widget/FrameLayout$LayoutParams;IILandroid/view/View;)V
+.method static synthetic access$000()Landroidx/dynamicanimation/animation/DynamicAnimation$FloatPropertyCompat;
+    .registers 1
+
+    .line 35
+    sget-object v0, Lio/nekohasekai/sagernet/ui/DrawerMorph;->FRACTION:Landroidx/dynamicanimation/animation/DynamicAnimation$FloatPropertyCompat;
+
+    return-object v0
+.end method
+
+.method static synthetic access$100(Landroid/widget/FrameLayout$LayoutParams;IILandroid/view/View;)V
     .registers 4
 
-    .line 33
+    .line 35
     invoke-static {p0, p1, p2, p3}, Lio/nekohasekai/sagernet/ui/DrawerMorph;->setPhysicalMargins(Landroid/widget/FrameLayout$LayoutParams;IILandroid/view/View;)V
 
     return-void
 .end method
 
-.method static synthetic access$100(Landroid/view/View;)Lio/nekohasekai/sagernet/ui/DrawerMorph$State;
+.method static synthetic access$200(Landroid/view/View;)Lio/nekohasekai/sagernet/ui/DrawerMorph$State;
     .registers 1
 
-    .line 33
+    .line 35
     invoke-static {p0}, Lio/nekohasekai/sagernet/ui/DrawerMorph;->state(Landroid/view/View;)Lio/nekohasekai/sagernet/ui/DrawerMorph$State;
 
     move-result-object p0
@@ -49,19 +83,19 @@
     return-object p0
 .end method
 
-.method static synthetic access$200(Landroid/view/View;)V
+.method static synthetic access$300(Landroid/view/View;)V
     .registers 1
 
-    .line 33
+    .line 35
     invoke-static {p0}, Lio/nekohasekai/sagernet/ui/DrawerMorph;->dropPaletteCache(Landroid/view/View;)V
 
     return-void
 .end method
 
-.method static synthetic access$300(Landroid/view/View;)V
+.method static synthetic access$400(Landroid/view/View;)V
     .registers 1
 
-    .line 33
+    .line 35
     invoke-static {p0}, Lio/nekohasekai/sagernet/ui/DrawerMorph;->resetTransform(Landroid/view/View;)V
 
     return-void
@@ -79,18 +113,18 @@
         }
     .end annotation
 
-    .line 201
+    .line 218
     invoke-interface {p0, p1}, Ljava/util/Map;->remove(Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 202
+    .line 219
     instance-of v0, p1, Landroid/view/ViewGroup;
 
     if-eqz v0, :cond_1a
 
-    .line 203
+    .line 220
     check-cast p1, Landroid/view/ViewGroup;
 
-    .line 204
+    .line 221
     const/4 v0, 0x0
 
     :goto_a
@@ -110,7 +144,7 @@
 
     goto :goto_a
 
-    .line 206
+    .line 223
     :cond_1a
     return-void
 .end method
@@ -118,7 +152,7 @@
 .method private static dropPaletteCache(Landroid/view/View;)V
     .registers 3
 
-    .line 194
+    .line 211
     :try_start_0
     const-class v0, Lio/nekohasekai/sagernet/ui/RosePalette;
 
@@ -128,12 +162,12 @@
 
     move-result-object v0
 
-    .line 195
+    .line 212
     const/4 v1, 0x1
 
     invoke-virtual {v0, v1}, Ljava/lang/reflect/Field;->setAccessible(Z)V
 
-    .line 196
+    .line 213
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Ljava/lang/reflect/Field;->get(Ljava/lang/Object;)Ljava/lang/Object;
@@ -142,7 +176,7 @@
 
     check-cast v0, Ljava/util/Map;
 
-    .line 197
+    .line 214
     if-eqz v0, :cond_1a
 
     invoke-static {v0, p0}, Lio/nekohasekai/sagernet/ui/DrawerMorph;->dropCache(Ljava/util/Map;Landroid/view/View;)V
@@ -151,7 +185,7 @@
 
     goto :goto_1a
 
-    .line 198
+    .line 215
     :catchall_19
     move-exception p0
 
@@ -159,14 +193,14 @@
     :goto_1a
     nop
 
-    .line 199
+    .line 216
     return-void
 .end method
 
 .method private static lerp(IIF)I
     .registers 4
 
-    .line 214
+    .line 231
     int-to-float v0, p0
 
     sub-int/2addr p1, p0
@@ -187,7 +221,7 @@
 .method public static reset(Lio/nekohasekai/sagernet/ui/JJGlassCapsule;)V
     .registers 2
 
-    .line 63
+    .line 69
     invoke-static {p0}, Lio/nekohasekai/sagernet/ui/DrawerMorph;->state(Landroid/view/View;)Lio/nekohasekai/sagernet/ui/DrawerMorph$State;
 
     move-result-object p0
@@ -205,7 +239,7 @@
 .method private static resetTransform(Landroid/view/View;)V
     .registers 2
 
-    .line 213
+    .line 230
     const/high16 v0, 0x3f800000    # 1.0f
 
     invoke-virtual {p0, v0}, Landroid/view/View;->setAlpha(F)V
@@ -222,7 +256,7 @@
 .method private static setPhysicalMargins(Landroid/widget/FrameLayout$LayoutParams;IILandroid/view/View;)V
     .registers 5
 
-    .line 209
+    .line 226
     iput p1, p0, Landroid/widget/FrameLayout$LayoutParams;->leftMargin:I
 
     iput p2, p0, Landroid/widget/FrameLayout$LayoutParams;->topMargin:I
@@ -233,7 +267,7 @@
 
     iput p2, p0, Landroid/widget/FrameLayout$LayoutParams;->rightMargin:I
 
-    .line 210
+    .line 227
     invoke-virtual {p3}, Landroid/view/View;->getLayoutDirection()I
 
     move-result p3
@@ -247,7 +281,7 @@
     :cond_11
     const/4 v0, 0x0
 
-    .line 211
+    .line 228
     :goto_12
     if-eqz v0, :cond_16
 
@@ -271,7 +305,7 @@
     :goto_1e
     invoke-virtual {p0, p1}, Landroid/widget/FrameLayout$LayoutParams;->setMarginEnd(I)V
 
-    .line 212
+    .line 229
     return-void
 .end method
 
@@ -293,14 +327,14 @@
         }
     .end annotation
 
-    .line 40
+    .line 46
     move-object/from16 v0, p4
 
     invoke-static/range {p0 .. p0}, Lio/nekohasekai/sagernet/ui/DrawerMorph;->state(Landroid/view/View;)Lio/nekohasekai/sagernet/ui/DrawerMorph$State;
 
     move-result-object v14
 
-    .line 42
+    .line 48
     if-eqz p6, :cond_c
 
     if-eqz p3, :cond_c
@@ -312,7 +346,7 @@
     :cond_c
     const/high16 v1, 0x3f800000    # 1.0f
 
-    .line 43
+    .line 49
     :goto_e
     if-nez p3, :cond_12
 
@@ -327,11 +361,11 @@
 
     iget v2, v2, Landroid/view/ViewGroup$LayoutParams;->width:I
 
-    .line 45
+    .line 51
     :goto_18
     if-eqz v14, :cond_39
 
-    .line 46
+    .line 52
     new-instance v1, Landroid/graphics/Rect;
 
     iget-object v2, v14, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->current:Landroid/graphics/Rect;
@@ -346,7 +380,7 @@
 
     iget v3, v14, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->menuWidth:I
 
-    .line 47
+    .line 53
     new-instance v4, Landroid/graphics/Rect;
 
     iget-object v5, v14, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->layout:Landroid/graphics/Rect;
@@ -367,7 +401,7 @@
 
     goto :goto_6c
 
-    .line 49
+    .line 55
     :cond_39
     invoke-virtual/range {p0 .. p0}, Lio/nekohasekai/sagernet/ui/JJGlassCapsule;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
@@ -375,7 +409,7 @@
 
     check-cast v3, Landroid/view/ViewGroup$MarginLayoutParams;
 
-    .line 50
+    .line 56
     iget v4, v3, Landroid/view/ViewGroup$MarginLayoutParams;->width:I
 
     if-lez v4, :cond_46
@@ -403,7 +437,7 @@
 
     move-result v5
 
-    .line 51
+    .line 57
     :goto_55
     new-instance v6, Landroid/graphics/Rect;
 
@@ -421,7 +455,7 @@
 
     invoke-direct {v6, v7, v8, v9, v3}, Landroid/graphics/Rect;-><init>(IIII)V
 
-    .line 52
+    .line 58
     new-instance v3, Landroid/graphics/Rect;
 
     invoke-direct {v3, v6}, Landroid/graphics/Rect;-><init>(Landroid/graphics/Rect;)V
@@ -432,11 +466,11 @@
 
     move-object v8, v3
 
-    .line 54
+    .line 60
     :goto_6c
     invoke-virtual {v8, v0}, Landroid/graphics/Rect;->union(Landroid/graphics/Rect;)V
 
-    .line 55
+    .line 61
     new-instance v15, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;
 
     new-instance v7, Landroid/graphics/Rect;
@@ -465,25 +499,25 @@
 
     invoke-direct/range {v1 .. v14}, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;-><init>(Lio/nekohasekai/sagernet/ui/JJGlassCapsule;Landroid/view/ViewGroup;Landroid/view/View;Landroid/view/View;Landroid/graphics/Rect;Landroid/graphics/Rect;Landroid/graphics/Rect;Landroid/graphics/Rect;ZFILkotlin/jvm/functions/Function0;Lio/nekohasekai/sagernet/ui/DrawerMorph$State;)V
 
-    .line 57
+    .line 63
     const v0, 0x7f0a0f48
 
     move-object/from16 v1, p0
 
     invoke-virtual {v1, v0, v15}, Lio/nekohasekai/sagernet/ui/JJGlassCapsule;->setTag(ILjava/lang/Object;)V
 
-    .line 58
+    .line 64
     :try_start_95
     invoke-virtual {v15}, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->prepare()V
     :try_end_98
     .catch Ljava/lang/RuntimeException; {:try_start_95 .. :try_end_98} :catch_9b
 
-    .line 59
+    .line 65
     iget-object v0, v15, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->animator:Landroid/animation/ValueAnimator;
 
     return-object v0
 
-    .line 58
+    .line 64
     :catch_9b
     move-exception v0
 
@@ -499,7 +533,7 @@
 .method private static state(Landroid/view/View;)Lio/nekohasekai/sagernet/ui/DrawerMorph$State;
     .registers 2
 
-    .line 36
+    .line 42
     const v0, 0x7f0a0f48
 
     invoke-virtual {p0, v0}, Landroid/view/View;->getTag(I)Ljava/lang/Object;

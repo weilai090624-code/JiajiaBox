@@ -13,6 +13,9 @@ import android.view.Window;
 import android.view.animation.Animation;
 import android.view.animation.AnimationSet;
 import android.view.animation.Interpolator;
+import androidx.dynamicanimation.animation.DynamicAnimation;
+import androidx.dynamicanimation.animation.SpringAnimation;
+import androidx.dynamicanimation.animation.SpringForce;
 
 /**
  * 全应用统一动效：Apple HIG 的流畅减速曲线 cubic-bezier(0.32, 0.72, 0, 1)，
@@ -117,6 +120,47 @@ public final class AppMotion {
             view.performHapticFeedback(android.view.HapticFeedbackConstants.REJECT);
         } catch (Throwable ignored) {
         }
+    }
+
+    /**
+     * 弹簧参数：damping 0.85 / stiffness 200，约等于 HIG 的 spring(response: 0.35)。
+     * 弹簧是「可打断」的关键——改目标时会把当前速度带过去，而不是从零重新来一段缓动。
+     */
+    public static final float SPRING_DAMPING = 0.85f;
+    public static final float SPRING_STIFFNESS = 200f;
+
+    public static SpringAnimation spring(Object holder, DynamicAnimation.FloatPropertyCompat property, float target, float startVelocity) {
+        SpringAnimation animation = new SpringAnimation(holder, property, target);
+        SpringForce force = animation.getSpring();
+        force.setDampingRatio(SPRING_DAMPING);
+        force.setStiffness(SPRING_STIFFNESS);
+        animation.setStartVelocity(startVelocity);
+        animation.setMinimumVisibleChange(androidx.dynamicanimation.animation.DynamicAnimation.MIN_VISIBLE_CHANGE_SCALE);
+        return animation;
+    }
+
+    private static final java.util.WeakHashMap<View, SpringAnimation[]> PRESS = new java.util.WeakHashMap<>();
+
+    /** 列表行按下 / 松开：弹簧驱动，连点或中途反手都从当前缩放和速度接着走。 */
+    public static void press(View view, boolean down) {
+        if (view == null) return;
+        float target = down ? 0.97f : 1f;
+        if (down) tap(view);
+        if (!enabled()) {
+            view.setScaleX(target);
+            view.setScaleY(target);
+            return;
+        }
+        SpringAnimation[] pair = PRESS.get(view);
+        if (pair == null) {
+            pair = new SpringAnimation[]{
+                spring(view, DynamicAnimation.SCALE_X, target, 0f),
+                spring(view, DynamicAnimation.SCALE_Y, target, 0f)
+            };
+            PRESS.put(view, pair);
+        }
+        pair[0].animateToFinalPosition(target);
+        pair[1].animateToFinalPosition(target);
     }
 
     public static ViewPropertyAnimator animate(View view) {

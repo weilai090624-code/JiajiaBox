@@ -3,7 +3,7 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Landroid/animation/ValueAnimator$AnimatorUpdateListener;
+.implements Landroidx/dynamicanimation/animation/DynamicAnimation$OnAnimationEndListener;
 
 
 # instance fields
@@ -24,13 +24,13 @@
 
 
 # virtual methods
-.method public final onAnimationUpdate(Landroid/animation/ValueAnimator;)V
-    .registers 3
+.method public final onAnimationEnd(Landroidx/dynamicanimation/animation/DynamicAnimation;ZFF)V
+    .registers 6
 
     .line 0
     iget-object v0, p0, Lio/nekohasekai/sagernet/ui/DrawerMorph$State$$ExternalSyntheticLambda2;->f$0:Lio/nekohasekai/sagernet/ui/DrawerMorph$State;
 
-    invoke-virtual {v0, p1}, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->lambda$new$0$io-nekohasekai-sagernet-ui-DrawerMorph$State(Landroid/animation/ValueAnimator;)V
+    invoke-virtual {v0, p1, p2, p3, p4}, Lio/nekohasekai/sagernet/ui/DrawerMorph$State;->lambda$new$0$io-nekohasekai-sagernet-ui-DrawerMorph$State(Landroidx/dynamicanimation/animation/DynamicAnimation;ZFF)V
 
     return-void
 .end method

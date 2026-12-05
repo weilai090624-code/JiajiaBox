@@ -27,12 +27,18 @@ import android.view.ViewGroup;
 import android.view.ViewTreeObserver;
 import android.view.animation.LinearInterpolator;
 import android.widget.FrameLayout;
+import androidx.dynamicanimation.animation.DynamicAnimation;
+import androidx.dynamicanimation.animation.SpringAnimation;
 import kotlin.jvm.functions.Function0;
 
 /** Fixed-layout content with an animated material viewport. No frame requests layout. */
 public final class DrawerMorph {
     private static final int STATE_TAG=0x7f0a0f48;
     private static final long OPEN_MS=630,CLOSE_MS=480;
+    private static final DynamicAnimation.FloatPropertyCompat<State> FRACTION=new DynamicAnimation.FloatPropertyCompat<State>("jjFraction") {
+        @Override public float getValue(State state){return state.fraction;}
+        @Override public void setValue(State state,float value){if(!state.stopped)state.frame(value);}
+    };
     private static State state(View view){Object value=view.getTag(STATE_TAG);return value instanceof State?(State)value:null;}
 
     public static ValueAnimator start(JJGlassCapsule capsule,ViewGroup overlay,View page,View menu,
@@ -73,7 +79,9 @@ public final class DrawerMorph {
         float fraction;
         final int menuWidth;
         final Function0<?> onEnd;
-        final ValueAnimator animator=ValueAnimator.ofFloat(0f,1f);
+        final ValueAnimator animator=null;
+        final SpringAnimation spring;
+        float frameVelocity;long frameNanos;
         final View shield;
         ViewTreeObserver observer;
         DrawerWorkGate.Lease motionLease;
@@ -98,11 +106,11 @@ public final class DrawerMorph {
             pageOffset=new DrawerMotion.Track(previous==null?(expanding?10*density:0):previous.pageOffset.value(old),expanding?0:6*density);
             menuOffset=new DrawerMotion.Track(previous==null?(expanding?0:-4*density):previous.menuOffset.value(old),expanding?-4*density:0);
             // Track.value applies the curve once; this animator is only its elapsed-time clock.
-            animator.setDuration(duration);animator.setInterpolator(new LinearInterpolator());
-            animator.addUpdateListener(value->{if(!stopped)frame((Float)value.getAnimatedValue());});
-            animator.addListener(new AnimatorListenerAdapter(){
-                @Override public void onAnimationCancel(Animator value){stop(false);}
-                @Override public void onAnimationEnd(Animator value){if(!stopped)finish();}
+            // 弹簧是时钟：中途反手时把上一段的速度带进来，不会从 0 速度重新起步。
+            float startVelocity = previous == null ? 0f : previous.exitVelocity(expanding);
+            spring = AppMotion.spring(this, FRACTION, 1f, startVelocity);
+            spring.addEndListener((animation, canceled, value, velocity) -> {
+                if (!canceled && !stopped) finish();
             });
         }
         void prepare(){
@@ -137,12 +145,15 @@ public final class DrawerMorph {
                     if(menu!=null){dropPaletteCache(menu);RosePalette.prepare(menu);}
                 }, 120);
             });
-            animator.start();return true;
+            spring.start();return true;
         }
         void removePreDraw(){if(observer!=null&&observer.isAlive())observer.removeOnPreDrawListener(this);observer=null;}
         void frame(float progress){
+            long now=System.nanoTime();
+            if(frameNanos!=0L&&now>frameNanos){float dt=(now-frameNanos)/1e9f;if(dt>0.0005f)frameVelocity=(progress-fraction)/dt;}
+            frameNanos=now;
             fraction=progress;
-            float eased=AppMotion.ease(progress);
+            float eased=progress;
             current.set(Math.round(left.at(eased)),Math.round(top.at(eased)),
                         Math.round(right.at(eased)),Math.round(bottom.at(eased)));
             clip.set(current);clip.offset(-layout.left,-layout.top);capsule.setMorphClip(clip);
@@ -174,10 +185,16 @@ public final class DrawerMorph {
             if(finished)return;
             capsule.setSamplingPaused(false);
             if(!stopped){stopped=true;removePreDraw();capsule.removeOnAttachStateChangeListener(this);
-                overlay.removeView(shield);animator.cancel();releaseMotion();}
+                overlay.removeView(shield);if(spring!=null)spring.cancel();releaseMotion();}
             if(reset){capsule.setTag(STATE_TAG,null);capsule.setMorphClip(null);resetTransform(page);
                 if(menu!=null){restoreMenuWidth();resetTransform(menu);}}
             // Keep current geometry/compositing for an immediate reverse transition.
+        }
+        /** 上一段动画退出时的 fraction 速度（每秒），按新方向做一次投影，作为弹簧初速度。 */
+        float exitVelocity(boolean opening){
+            float velocity=frameVelocity;
+            if(!opening==expanding)return 0f;
+            return Math.max(-8f,Math.min(8f,velocity));
         }
         void restoreMenuWidth(){ViewGroup.LayoutParams lp=menu.getLayoutParams();if(lp.width!=menuWidth){lp.width=menuWidth;menu.setLayoutParams(lp);}}
         void releaseMotion(){

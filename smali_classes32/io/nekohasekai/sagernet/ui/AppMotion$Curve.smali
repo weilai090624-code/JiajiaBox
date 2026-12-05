@@ -21,7 +21,7 @@
 .method public constructor <init>()V
     .registers 1
 
-    .line 75
+    .line 78
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -32,7 +32,7 @@
 .method public getInterpolation(F)F
     .registers 2
 
-    .line 76
+    .line 79
     invoke-static {p1}, Lio/nekohasekai/sagernet/ui/AppMotion;->ease(F)F
 
     move-result p1
