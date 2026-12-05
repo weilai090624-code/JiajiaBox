@@ -1318,12 +1318,14 @@
 
     if-nez p1, :cond_19
 
+    invoke-static {p0}, Lio/nekohasekai/sagernet/ui/AppMotion;->tap(Landroid/view/View;)V
+
     .line 215
     invoke-virtual {p0}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
 
     move-result-object p0
 
-    const p1, 0x3f7c28f6    # 0.985f
+    const p1, 0x3f7851ec    # 0.97f
 
     invoke-virtual {p0, p1}, Landroid/view/ViewPropertyAnimator;->scaleX(F)Landroid/view/ViewPropertyAnimator;
 
@@ -1333,7 +1335,7 @@
 
     move-result-object p0
 
-    const-wide/16 v1, 0x87
+    const-wide/16 v1, 0x78
 
     goto :goto_30
 
@@ -1364,7 +1366,7 @@
 
     move-result-object p0
 
-    const-wide/16 v1, 0x10e
+    const-wide/16 v1, 0xf0
 
     .line 223
     :goto_30
