@@ -199,6 +199,30 @@ public final class AiRoutingPriority {
     }
 
 
+    /** 用户自己改过「远程 DNS」就听他的；否则用国内可达的 DoH，避开机场屏蔽 Cloudflare/Google 的情况。 */
+    private static String proxyDnsEndpoint() {
+        String fallback = "https://doh.pub/dns-query";
+        try {
+            Class<?> store = Class.forName("io.nekohasekai.sagernet.database.DataStore");
+            Object instance = store.getField("INSTANCE").get(null);
+            Object value = store.getMethod("getRemoteDns").invoke(instance);
+            if (!(value instanceof String)) return fallback;
+            String remote = ((String) value).trim();
+            if (remote.isEmpty() || remote.startsWith("https://dns.google")) return fallback;
+            return remote;
+        } catch (Throwable error) {
+            return fallback;
+        }
+    }
+
+    private static boolean isBlockedDoh(JSONObject server) {
+        String address = server.optString("address");
+        String host = server.optString("server");
+        String text = (address + " " + host).toLowerCase(java.util.Locale.ROOT);
+        return text.contains("1.1.1.1") || text.contains("8.8.8.8")
+            || text.contains("cloudflare-dns") || text.contains("dns.google");
+    }
+
     /** 国内域名走直连解析，其余一律交给节点解析，避免国内 DNS 返回污染结果。 */
     private static String routeDnsThroughProxy(String config) {
         try {
@@ -211,13 +235,29 @@ public final class AiRoutingPriority {
             for (int index = 0; index < servers.length(); index++) {
                 if ("dns-proxy".equals(servers.getJSONObject(index).optString("tag"))) { hasRemote = true; break; }
             }
+            // 走节点的 DoH 端点：默认用腾讯 doh.pub。
+            // 原来写死 https://1.1.1.1/dns-query，但不少机场出口屏蔽 Cloudflare / Google 的 DoH，
+            // 一旦选到这种节点，所有域名解析都会失败 —— 表现为「节点连得上、网站打不开」。
+            String endpoint = proxyDnsEndpoint();
             if (!hasRemote) {
                 JSONObject remote = new JSONObject();
                 remote.put("tag", "dns-proxy");
-                remote.put("address", "https://1.1.1.1/dns-query");
+                remote.put("address", endpoint);
                 remote.put("address_resolver", "dns-direct");
                 remote.put("detour", "proxy");
                 servers.put(remote);
+            } else {
+                for (int index = 0; index < servers.length(); index++) {
+                    JSONObject server = servers.getJSONObject(index);
+                    String tag = server.optString("tag");
+                    if (!"dns-proxy".equals(tag) && !"dns-remote".equals(tag)) continue;
+                    if (isBlockedDoh(server)) {
+                        server.remove("address");
+                        server.put("address", endpoint);
+                        server.remove("server");
+                        server.remove("path");
+                    }
+                }
             }
             // sing-box 的 DNS 配置只有 final，写 default 会触发 unknown field 解析失败。
             dns.put("final", "dns-proxy");
