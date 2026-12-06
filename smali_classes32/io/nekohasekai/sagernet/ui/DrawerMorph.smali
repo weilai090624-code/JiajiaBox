@@ -14,10 +14,10 @@
 # static fields
 .field private static final CLOSE_MS:J = 0x1e0L
 
-.field private static final FRACTION:Landroidx/dynamicanimation/animation/DynamicAnimation$FloatPropertyCompat;
+.field private static final FRACTION:Landroidx/dynamicanimation/animation/FloatPropertyCompat;
     .annotation system Ldalvik/annotation/Signature;
         value = {
-            "Landroidx/dynamicanimation/animation/DynamicAnimation$FloatPropertyCompat<",
+            "Landroidx/dynamicanimation/animation/FloatPropertyCompat<",
             "Lio/nekohasekai/sagernet/ui/DrawerMorph$State;",
             ">;"
         }
@@ -40,7 +40,7 @@
 
     invoke-direct {v0, v1}, Lio/nekohasekai/sagernet/ui/DrawerMorph$1;-><init>(Ljava/lang/String;)V
 
-    sput-object v0, Lio/nekohasekai/sagernet/ui/DrawerMorph;->FRACTION:Landroidx/dynamicanimation/animation/DynamicAnimation$FloatPropertyCompat;
+    sput-object v0, Lio/nekohasekai/sagernet/ui/DrawerMorph;->FRACTION:Landroidx/dynamicanimation/animation/FloatPropertyCompat;
 
     return-void
 .end method
@@ -54,11 +54,11 @@
     return-void
 .end method
 
-.method static synthetic access$000()Landroidx/dynamicanimation/animation/DynamicAnimation$FloatPropertyCompat;
+.method static synthetic access$000()Landroidx/dynamicanimation/animation/FloatPropertyCompat;
     .registers 1
 
     .line 35
-    sget-object v0, Lio/nekohasekai/sagernet/ui/DrawerMorph;->FRACTION:Landroidx/dynamicanimation/animation/DynamicAnimation$FloatPropertyCompat;
+    sget-object v0, Lio/nekohasekai/sagernet/ui/DrawerMorph;->FRACTION:Landroidx/dynamicanimation/animation/FloatPropertyCompat;
 
     return-object v0
 .end method

@@ -27,7 +27,7 @@ import android.view.ViewGroup;
 import android.view.ViewTreeObserver;
 import android.view.animation.LinearInterpolator;
 import android.widget.FrameLayout;
-import androidx.dynamicanimation.animation.DynamicAnimation;
+import androidx.dynamicanimation.animation.FloatPropertyCompat;
 import androidx.dynamicanimation.animation.SpringAnimation;
 import kotlin.jvm.functions.Function0;
 
@@ -35,7 +35,7 @@ import kotlin.jvm.functions.Function0;
 public final class DrawerMorph {
     private static final int STATE_TAG=0x7f0a0f48;
     private static final long OPEN_MS=630,CLOSE_MS=480;
-    private static final DynamicAnimation.FloatPropertyCompat<State> FRACTION=new DynamicAnimation.FloatPropertyCompat<State>("jjFraction") {
+    private static final FloatPropertyCompat<State> FRACTION=new FloatPropertyCompat<State>("jjFraction") {
         @Override public float getValue(State state){return state.fraction;}
         @Override public void setValue(State state,float value){if(!state.stopped)state.frame(value);}
     };

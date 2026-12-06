@@ -437,12 +437,12 @@
 
     .line 111
     :goto_101
-    # getter for: Lio/nekohasekai/sagernet/ui/DrawerMorph;->FRACTION:Landroidx/dynamicanimation/animation/DynamicAnimation$FloatPropertyCompat;
-    invoke-static {}, Lio/nekohasekai/sagernet/ui/DrawerMorph;->access$000()Landroidx/dynamicanimation/animation/DynamicAnimation$FloatPropertyCompat;
+    # getter for: Lio/nekohasekai/sagernet/ui/DrawerMorph;->FRACTION:Landroidx/dynamicanimation/animation/FloatPropertyCompat;
+    invoke-static {}, Lio/nekohasekai/sagernet/ui/DrawerMorph;->access$000()Landroidx/dynamicanimation/animation/FloatPropertyCompat;
 
     move-result-object p1
 
-    invoke-static {p0, p1, p4, p7}, Lio/nekohasekai/sagernet/ui/AppMotion;->spring(Ljava/lang/Object;Landroidx/dynamicanimation/animation/DynamicAnimation$FloatPropertyCompat;FF)Landroidx/dynamicanimation/animation/SpringAnimation;
+    invoke-static {p0, p1, p4, p7}, Lio/nekohasekai/sagernet/ui/AppMotion;->spring(Ljava/lang/Object;Landroidx/dynamicanimation/animation/FloatPropertyCompat;FF)Landroidx/dynamicanimation/animation/SpringAnimation;
 
     move-result-object p1
 
@@ -455,7 +455,7 @@
 
     invoke-direct {p2, p0}, Lio/nekohasekai/sagernet/ui/DrawerMorph$State$$ExternalSyntheticLambda2;-><init>(Lio/nekohasekai/sagernet/ui/DrawerMorph$State;)V
 
-    invoke-virtual {p1, p2}, Landroidx/dynamicanimation/animation/SpringAnimation;->addEndListener(Landroidx/dynamicanimation/animation/DynamicAnimation$OnAnimationEndListener;)V
+    invoke-virtual {p1, p2}, Landroidx/dynamicanimation/animation/SpringAnimation;->addEndListener(Landroidx/dynamicanimation/animation/DynamicAnimation$OnAnimationEndListener;)Landroidx/dynamicanimation/animation/DynamicAnimation;
 
     .line 115
     return-void

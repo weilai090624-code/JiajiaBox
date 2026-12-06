@@ -14,6 +14,7 @@ import android.view.animation.Animation;
 import android.view.animation.AnimationSet;
 import android.view.animation.Interpolator;
 import androidx.dynamicanimation.animation.DynamicAnimation;
+import androidx.dynamicanimation.animation.FloatPropertyCompat;
 import androidx.dynamicanimation.animation.SpringAnimation;
 import androidx.dynamicanimation.animation.SpringForce;
 
@@ -129,7 +130,7 @@ public final class AppMotion {
     public static final float SPRING_DAMPING = 0.85f;
     public static final float SPRING_STIFFNESS = 200f;
 
-    public static SpringAnimation spring(Object holder, DynamicAnimation.FloatPropertyCompat property, float target, float startVelocity) {
+    public static SpringAnimation spring(Object holder, FloatPropertyCompat property, float target, float startVelocity) {
         SpringAnimation animation = new SpringAnimation(holder, property, target);
         SpringForce force = animation.getSpring();
         force.setDampingRatio(SPRING_DAMPING);

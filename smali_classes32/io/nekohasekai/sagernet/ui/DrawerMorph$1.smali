@@ -1,5 +1,5 @@
 .class Lio/nekohasekai/sagernet/ui/DrawerMorph$1;
-.super Landroidx/dynamicanimation/animation/DynamicAnimation$FloatPropertyCompat;
+.super Landroidx/dynamicanimation/animation/FloatPropertyCompat;
 .source "DrawerMorph.java"
 
 
@@ -15,7 +15,7 @@
 
 .annotation system Ldalvik/annotation/Signature;
     value = {
-        "Landroidx/dynamicanimation/animation/DynamicAnimation$FloatPropertyCompat<",
+        "Landroidx/dynamicanimation/animation/FloatPropertyCompat<",
         "Lio/nekohasekai/sagernet/ui/DrawerMorph$State;",
         ">;"
     }
@@ -27,7 +27,7 @@
     .registers 2
 
     .line 38
-    invoke-direct {p0, p1}, Landroidx/dynamicanimation/animation/DynamicAnimation$FloatPropertyCompat;-><init>(Ljava/lang/String;)V
+    invoke-direct {p0, p1}, Landroidx/dynamicanimation/animation/FloatPropertyCompat;-><init>(Ljava/lang/String;)V
 
     return-void
 .end method
