@@ -713,15 +713,15 @@
 .method public static show(Landroid/app/Dialog;)V
     .registers 4
 
-    .line 226
+    .line 235
     invoke-virtual {p0}, Landroid/app/Dialog;->getWindow()Landroid/view/Window;
 
     move-result-object v0
 
-    .line 227
+    .line 236
     if-eqz v0, :cond_29
 
-    .line 230
+    .line 239
     invoke-virtual {v0}, Landroid/view/Window;->getDecorView()Landroid/view/View;
 
     move-result-object v1
@@ -732,14 +732,14 @@
 
     invoke-static {v1, v2}, Lio/nekohasekai/sagernet/ui/PopupBackdrop;->bind(Landroid/view/View;Landroid/content/Context;)V
 
-    .line 231
+    .line 240
     invoke-virtual {v0}, Landroid/view/Window;->getAttributes()Landroid/view/WindowManager$LayoutParams;
 
     move-result-object v1
 
     iget v1, v1, Landroid/view/WindowManager$LayoutParams;->windowAnimations:I
 
-    .line 232
+    .line 241
     if-eqz v1, :cond_1e
 
     ushr-int/lit8 v1, v1, 0x18
@@ -748,7 +748,7 @@
 
     if-ne v1, v2, :cond_29
 
-    .line 233
+    .line 242
     :cond_1e
     invoke-virtual {v0}, Landroid/view/Window;->getContext()Landroid/content/Context;
 
@@ -760,11 +760,41 @@
 
     invoke-virtual {v0, v1}, Landroid/view/Window;->setWindowAnimations(I)V
 
-    .line 235
+    .line 244
     :cond_29
     invoke-virtual {p0}, Landroid/app/Dialog;->show()V
 
-    .line 236
+    .line 245
+    return-void
+.end method
+
+.method public static showMorph(Landroid/app/Dialog;)V
+    .registers 3
+
+    .line 227
+    invoke-virtual {p0}, Landroid/app/Dialog;->getWindow()Landroid/view/Window;
+
+    move-result-object v0
+
+    .line 228
+    if-eqz v0, :cond_11
+
+    .line 229
+    invoke-virtual {v0}, Landroid/view/Window;->getDecorView()Landroid/view/View;
+
+    move-result-object v0
+
+    invoke-virtual {p0}, Landroid/app/Dialog;->getContext()Landroid/content/Context;
+
+    move-result-object v1
+
+    invoke-static {v0, v1}, Lio/nekohasekai/sagernet/ui/PopupBackdrop;->bind(Landroid/view/View;Landroid/content/Context;)V
+
+    .line 231
+    :cond_11
+    invoke-virtual {p0}, Landroid/app/Dialog;->show()V
+
+    .line 232
     return-void
 .end method
 

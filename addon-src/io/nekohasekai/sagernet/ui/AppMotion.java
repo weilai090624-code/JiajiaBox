@@ -222,6 +222,15 @@ public final class AppMotion {
         return context.getResources().getIdentifier("Animation.AppCompat.Dialog", "style", context.getPackageName());
     }
 
+    /** 弹层：只绑材质背景再显示，不动 windowAnimations（SpeedTestCard 等在用）。 */
+    public static void showMorph(Dialog dialog) {
+        Window window = dialog.getWindow();
+        if (window != null) {
+            PopupBackdrop.bind(window.getDecorView(), dialog.getContext());
+        }
+        dialog.show();
+    }
+
     public static void show(Dialog dialog) {
         Window window = dialog.getWindow();
         if (window != null) {
