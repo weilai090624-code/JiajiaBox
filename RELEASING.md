@@ -1,23 +1,28 @@
 # 源码与成品上传信息
 
-当前发布版本：`0.0.5 beta`，内部版本号 `668`，Android 包名 `com.linjiajia.top`，架构 `arm64-v8a`。本次发布 668，修复「节点能连但网站打不开」：代理侧 DoH 端点改用可达的 doh.pub；同时包含 667 的排序修复、Google 全系走代理、移除 Play 商店规则与分应用代理。
+当前发布版本：`0.0.5 beta`，内部版本号 `672`，Android 包名 `com.linjiajia.top`，架构 `arm64-v8a`。本次发布 672，动效改为弹簧驱动（可打断、带速度交接）；并包含 668 的 DoH 端点修复、667 的排序修复、Google 全系走代理、移除 Play 商店规则与分应用代理。
 
 | 项目 | 值 |
 | --- | --- |
 | GitHub 仓库 | https://github.com/weilai090624-code/JiajiaBox |
 | Git HTTPS 地址 | https://github.com/weilai090624-code/JiajiaBox.git |
 | 源码分支 | `main` |
-| 对应版本标签 | `v0.0.5-beta.668` |
-| 预发布页面 | https://github.com/weilai090624-code/JiajiaBox/releases/tag/v0.0.5-beta.668 |
-| APK | `JiajiaBox-0.0.5-beta-668-doh-endpoint.apk` |
-| APK SHA-256 | `29ae2056c16011bbae2ea5357968dfcb80afc15497811e7da5dcc29a46063872` |
-| 对应源码归档 | `JiajiaBox-v0.0.5-beta.668-source.tar.gz` |
+| 对应版本标签 | `v0.0.5-beta.672` |
+| 预发布页面 | https://github.com/weilai090624-code/JiajiaBox/releases/tag/v0.0.5-beta.672 |
+| APK | `JiajiaBox-0.0.5-beta-672-motion-spring-missing-fix.apk` |
+| APK SHA-256 | `5e738779024f31d74207056d4f416fe3b443ba64363b57ad6327b5bbf363c4dd` |
+| 对应源码归档 | `JiajiaBox-v0.0.5-beta.672-source.tar.gz` |
 | 校验清单 | `SHA256SUMS.txt`（含 APK 与源码归档） |
 
 本机项目路径：`/root/JiajiaBox-push`。成品位于 `/sdcard/Download/JiajiaBox Claude code/builds/next/`；发布素材位于 `build/release-upload-535/`。`build/`、缓存、APK、DEX 与 `.so` 产物由 `.gitignore` 排除，APK 作为 Releases 附件发布。
 
 本版主要变化：
 
+- **动效改成弹簧驱动（可打断）**：列表行按压与抽屉开合由「固定时长 + 缓动」换成
+  `SpringAnimation`（damping 0.85 / stiffness 200），中途反向会顺着当前速度接上，
+  连点也只是改目标而不重启动画；抽屉逐帧记录速度并在中断时传给新一段弹簧。
+  曲线同时换成 HIG 的 `cubic-bezier(0.32, 0.72, 0, 1)`，Material 那批 420/450/540ms 统一压到 320ms，
+  并跟随系统「动画时长缩放」。
 - **修复「节点能连上但网站打不开」**：App 把所有域名解析交给走节点的 DoH，端点原来写死
   `https://1.1.1.1/dns-query`；部分机场出口屏蔽 Cloudflare / Google 的 DoH，选到这类节点就
   一律解析失败。改为 `https://doh.pub/dns-query`，并把配置里指向 1.1.1.1 / 8.8.8.8 / dns.google
