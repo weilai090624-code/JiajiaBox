@@ -14,7 +14,7 @@
 | 对应源码归档 | `JiajiaBox-v0.0.5-beta.672-source.tar.gz` |
 | 校验清单 | `SHA256SUMS.txt`（含 APK 与源码归档） |
 
-本机项目路径：`/root/JiajiaBox-push`。成品位于 `/sdcard/Download/JiajiaBox Claude code/builds/next/`；发布素材位于 `build/release-upload-535/`。`build/`、缓存、APK、DEX 与 `.so` 产物由 `.gitignore` 排除，APK 作为 Releases 附件发布。
+下文命令中的 `OWNER/REPO`、`TAG`、`APK_PATH`、`RELEASE_DIR`、`KEYSTORE_PATH`、`GO_BIN` 均为占位符，按本机实际情况替换。`build/`、缓存、APK、DEX 与 `.so` 产物由 `.gitignore` 排除，APK 作为 Releases 附件发布。
 
 本版主要变化：
 
@@ -23,10 +23,10 @@
   连点也只是改目标而不重启动画；抽屉逐帧记录速度并在中断时传给新一段弹簧。
   曲线同时换成 HIG 的 `cubic-bezier(0.32, 0.72, 0, 1)`，Material 那批 420/450/540ms 统一压到 320ms，
   并跟随系统「动画时长缩放」。
-- **修复「节点能连上但网站打不开」**：App 把所有域名解析交给走节点的 DoH，端点原来写死
-  `https://1.1.1.1/dns-query`；部分机场出口屏蔽 Cloudflare / Google 的 DoH，选到这类节点就
-  一律解析失败。改为 `https://doh.pub/dns-query`，并把配置里指向 1.1.1.1 / 8.8.8.8 / dns.google
-  的 `dns-proxy`、`dns-remote` 一并改掉；设置里自定义过「远程 DNS」的仍按自定义地址走。
+- **修复「节点能连上但网站打不开」**：App 把所有域名解析交给走节点的 DoH，端点原来写死为
+  `OLD_DOH_URL`；部分服务商出口会屏蔽常见公共 DoH，选到这类节点就会一律解析失败。
+  改为 `NEW_DOH_URL`，并把配置里指向公共 DoH 的 `dns-proxy`、`dns-remote` 一并改掉；
+  设置里自定义过「远程 DNS」的仍按自定义地址走。
 - **修复节点排序**：
   - 全测结束后不再把「按延迟排好的顺序」写回 `userOrder` 并落库 —— 之前每跑一次全测，
     订阅顺序就被永久改写成延迟顺序，切换排序看着像没反应；
@@ -75,18 +75,18 @@ git push origin main
 为新的内部版本建立独立标签，再推送。已发布标签继续对应原来的源码；后续版本使用新的编号。
 
 ```bash
-tag=v0.0.5-beta.511
-git tag "$tag"
-git push origin "$tag"
+VERSION_TAG=vX.Y.Z-beta.NNN
+git tag "$VERSION_TAG"
+git push origin "$VERSION_TAG"
 ```
 
 生成与标签一致的源码归档：
 
 ```bash
-mkdir -p build/release-upload-511
-git archive --format=tar.gz --prefix="JiajiaBox-$tag/" \
-  --output="build/release-upload-511/JiajiaBox-$tag-source.tar.gz" \
-  "$tag" -- ':(exclude)release/*.apk'
+mkdir -p build/RELEASE_DIR
+git archive --format=tar.gz --prefix="JiajiaBox-$VERSION_TAG/" \
+  --output="build/RELEASE_DIR/JiajiaBox-$VERSION_TAG-source.tar.gz" \
+  "$VERSION_TAG" -- ':(exclude)release/*.apk'
 ```
 
 源码归档排除 `release/` 下历史 APK 二进制，避免归档膨胀；源码、构建脚本和许可证文件仍完整保留。
@@ -97,16 +97,15 @@ git archive --format=tar.gz --prefix="JiajiaBox-$tag/" \
 
 ```bash
 python3 tools/publish_release.py \
-  --repo weilai090624-code/JiajiaBox \
-  --tag v0.0.5-beta.511 \
-  --commit "$(git rev-parse v0.0.5-beta.511^{commit})" \
-  --title "JiajiaBox v0.0.5-beta.511 预发布版" \
-  --notes-file build/release-upload-511/RELEASE_NOTES.md \
-  --asset "/sdcard/Download/JiajiaBox Claude code/builds/next/JiajiaBox-0.0.5-beta-511-stop-test.apk" \
-  --asset "/sdcard/Download/JiajiaBox Claude code/builds/next/JiajiaBox-0.0.5-beta-511-stop-test.apk.sha256" \
-  --asset build/release-upload-511/JiajiaBox-v0.0.5-beta.511-source.tar.gz \
-  --asset build/release-upload-511/SHA256SUMS.txt \
-  --output-json build/release-upload-511/github-publish.json
+  --repo OWNER/REPO \
+  --tag "$VERSION_TAG" \
+  --commit "$(git rev-parse "$VERSION_TAG"^{commit})" \
+  --title "JiajiaBox $VERSION_TAG 预发布版" \
+  --notes-file build/RELEASE_DIR/RELEASE_NOTES.md \
+  --asset APK_PATH \
+  --asset "build/RELEASE_DIR/JiajiaBox-$VERSION_TAG-source.tar.gz" \
+  --asset build/RELEASE_DIR/SHA256SUMS.txt \
+  --output-json build/RELEASE_DIR/github-publish.json
 ```
 
 脚本先验证标签对应提交，再创建草稿，逐个上传并核对附件大小及服务端 SHA-256，全部成功后发布为预发布版。同名同校验附件会复用，不同内容会停止以避免混淆版本。创建草稿后会立即保存 Release ID；中断后使用同一命令和 `--output-json` 续传，也可指定 `--release-id`，复用已校验附件。发布结果中的 Release ID、附件 ID、下载地址和校验值保存在指定 JSON 中。
@@ -115,9 +114,9 @@ python3 tools/publish_release.py \
 
 `addon-src/` 是项目修改的 Java 源码；`smali*` 是与该版 APK 同步的完整汇编源码；`assets/globe/` 包含地球网页与已署名贴图。内核源码位于 `native-src/`，当前 JNI 的 Go/C 绑定源码已收录在 `native-src/bindings/android-arm64/`。
 
-`native-src/build.sh` 使用上述已收录绑定；当前环境的 Go 路径为 `/root/.local/go/bin/go`，Android 编译器包装器为 `native-src/android-cc.sh`，其 NDK/Termux 路径需要按构建机器调整。可用 `JIAJIA_NATIVE_OUTPUT` 指定原生库输出位置，`JIAJIA_GO_BINARY` 指定 Go 可执行程序。
+`native-src/build.sh` 使用上述已收录绑定；Go 可执行文件路径为 `GO_BIN`，Android 编译器包装器为 `native-src/android-cc.sh`，其 NDK/Termux 路径需要按构建机器调整。可用 `JIAJIA_NATIVE_OUTPUT` 指定原生库输出位置，`JIAJIA_GO_BINARY` 指定 Go 可执行程序。
 
 完整汇编源码可由 `tools/sync_apk_sources.py APK路径` 从已验证 APK 同步（需要 baksmali），同时恢复 Git 忽略的运行库。当前仓库是解包后的 Android 工程，不是完整的原始 Gradle 工程；重新打包使用 apktool，签名使用 apksigner。APK 包内未修改的运行库可从对应 Release APK 恢复，或由所收录的原生源码重新编译。
 
-本机继续覆盖安装所用签名文件为 `/root/.android/debug.keystore`，别名 `androiddebugkey`；须复用相同签名。私钥文件不随源码或 Release 附件上传。
+覆盖安装必须复用同一签名：签名文件为 `KEYSTORE_PATH`，别名为 `KEY_ALIAS`。私钥文件不随源码或 Release 附件上传。
 

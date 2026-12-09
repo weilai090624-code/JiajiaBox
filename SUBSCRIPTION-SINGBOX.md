@@ -37,7 +37,7 @@ JiajiaBox/Android/0.0.5
     {
       "type": "vless",
       "tag": "hk-1",
-      "server": "entry-11111111111111111111111111111111.d770.org",
+      "server": "entry-11111111111111111111111111111111.example.com",
       "server_port": 443,
       "uuid": "00000000-0000-0000-0000-000000000000",
       "flow": "xtls-rprx-vision",
@@ -56,13 +56,13 @@ JiajiaBox/Android/0.0.5
     "servers": [
       {
         "tag": "private-doh",
-        "address": "https://r7.d770.org/api/v1/private-dns/<token>/dns-query",
+        "address": "https://doh.example.com/api/v1/private-dns/<token>/dns-query",
         "detour": "bypass",
         "address_resolver": "dns-direct"
       },
       {
         "tag": "public-doh",
-        "address": "https://doh.pub/dns-query",
+        "address": "https://doh.example.com/dns-query",
         "detour": "bypass",
         "address_resolver": "dns-direct"
       }
@@ -70,8 +70,8 @@ JiajiaBox/Android/0.0.5
     "rules": [
       {
         "domain": [
-          "entry-11111111111111111111111111111111.d770.org",
-          "entry-22222222222222222222222222222222.d770.org"
+          "entry-11111111111111111111111111111111.example.com",
+          "entry-22222222222222222222222222222222.example.com"
         ],
         "server": "private-doh"
       }
@@ -86,8 +86,8 @@ JiajiaBox/Android/0.0.5
 - **必须同时有 `outbounds` 和 `dns`**。客户端的订阅 DNS 提取要求正文里存在
   `outbounds`，单独的 `dns` 对象不会被应用。
 - `dns.servers` 不能为空。
-- **私有 DoH 通常只解析入口域名，对 `example.com`、`google.com` 等普通域名会返回
-  NXDOMAIN。因此必须再提供一个公共递归 DNS（如 `doh.pub` / `dns.alidns.com`），
+- **私有 DoH 通常只解析入口域名，对其他普通域名会返回
+  NXDOMAIN。因此必须再提供一个公共递归 DNS（如 `PUBLIC_DOH_URL`），
   并用 `dns.final` 指向它；否则节点可能连上，但所有其它域名都解析失败。**
 - `server` 可以是域名，客户端会用 `address_resolver` 解析它。
 - 入口域名很多时，可以用 `domain_suffix` 或 `domain_regex` 代替逐条 `domain`。
@@ -115,7 +115,7 @@ JiajiaBox/Android/0.0.5
 | 字段 | 说明 |
 | --- | --- |
 | `domain` | 精确域名列表 |
-| `domain_suffix` | 域名后缀列表，适合 `*.d770.org` 这类规则 |
+| `domain_suffix` | 域名后缀列表，适合 `*.example.com` 这类规则 |
 | `domain_regex` | 正则列表；不要把反斜杠写错 |
 | `server` | 对应 `dns.servers[].tag` |
 
@@ -133,7 +133,7 @@ JiajiaBox/Android/0.0.5
 496 起按 FlClash/Clash 的方式处理：
 
 - **有 `dns.rules` 但没有 `final`**：客户端把应用自己的 `dns-direct`
-  （默认 `https://223.5.5.5/dns-query`，直连）作为默认 DNS，只把规则里
+  （默认 `PUBLIC_DOH_URL`，直连）作为默认 DNS，只把规则里
   列出的入口域名交给私有 DoH。等价于 Clash 的 `nameserver` +
   `proxy-server-nameserver-policy`。
 - **没有 `dns.rules`**：仍然把 `dns.servers[0]` 当作 `final`（486 行为）。
@@ -152,7 +152,7 @@ JiajiaBox/Android/0.0.5
       {
         "tag": "private-doh",
         "type": "https",
-        "server": "r7.d770.org",
+        "server": "doh.example.com",
         "server_port": 443,
         "path": "/api/v1/private-dns/<token>/dns-query",
         "detour": "direct",
@@ -161,7 +161,7 @@ JiajiaBox/Android/0.0.5
       {
         "tag": "public-doh",
         "type": "https",
-        "server": "doh.pub",
+        "server": "doh.example.com",
         "server_port": 443,
         "path": "/dns-query",
         "detour": "direct",
@@ -170,7 +170,7 @@ JiajiaBox/Android/0.0.5
     ],
     "rules": [
       {
-        "domain_regex": ["^entry-[0-9a-f]+\\.d770\\.org$"],
+        "domain_regex": ["^entry-[0-9a-f]+\\.example\\.com$"],
         "server": "private-doh"
       }
     ],
@@ -210,10 +210,10 @@ Clash 格式里通常已经有：
 
 ```yaml
 proxy-server-nameserver-policy:
-  "entry-11111111111111111111111111111111.d770.org":
-  - "https://r7.d770.org/api/v1/private-dns/<token>/dns-query"
-  "entry-22222222222222222222222222222222.d770.org":
-  - "https://r7.d770.org/api/v1/private-dns/<token>/dns-query"
+  "entry-11111111111111111111111111111111.example.com":
+  - "https://doh.example.com/api/v1/private-dns/<token>/dns-query"
+  "entry-22222222222222222222222222222222.example.com":
+  - "https://doh.example.com/api/v1/private-dns/<token>/dns-query"
 ```
 
 转换规则：
@@ -267,7 +267,7 @@ PY
 | 报出站不存在 | `detour` 写了不存在的 tag | 改成 `bypass` / `direct` / `proxy` |
 | 私有 DoH 解析失败 | DoH 域名被代理循环解析，或 URL/token 错误 | `detour: bypass` + `address_resolver: dns-direct`；核对 URL |
 | 节点能连但网页全部打不开 / 连通性测试全失败 | 没有提供公共递归 DNS，或缺 `dns.final`；只解析入口域名的私有 DoH 被当成了全局默认 | 增加公共 DoH，并设置 `"final": "public-doh"`；详见第 3 节 |
-| `final` 指向私有 DoH 后普通域名 NXDOMAIN | 私有 DoH 不是递归解析器 | `final` 必须指向 `doh.pub` / `dns.alidns.com` 等公共递归 DNS |
+| `final` 指向私有 DoH 后普通域名 NXDOMAIN | 私有 DoH 不是递归解析器 | `final` 必须指向 `PUBLIC_DOH_URL` 这类公共递归 DNS |
 | 规则不生效 | 域名匹配写错，或被更早的规则/应用自定义规则覆盖 | 用精确 `domain` 或正确 `domain_suffix`；检查应用内 DNS 设置 |
 | JSON 被拒绝 | DNS 对象里有额外字段，或 JSON 不合法 | 只保留 `servers`/`rules`（可选 `final`/`strategy` 等），去掉 `disabled` |
 | 其他客户端不认 | 客户端只支持 base64 v2ray | 按 UA 返回对应格式；只支持 base64 的客户端没有按域名 DNS 能力 |
@@ -285,8 +285,8 @@ PY
 - 486 起只依赖标准 sing-box JSON 的 `dns` 字段；Clash 客户端继续使用 Clash 自己的私有 DNS 字段。
 - 487 修复：订阅 `dns` 省略 `final` 时，不再把 `dns.servers[0]` 强制设为全局默认，而是保留应用自身的默认 DNS。
 - 488 修复：延迟/URL 测试使用的临时配置也会应用订阅 DNS（此前测试路径完全跳过订阅 DNS，只解析入口域名的机场会全部测试失败）。
-- 489 修复：`dns-remote` 改为通过代理连接（默认 `https://dns.google/dns-query` 直连在国内会超时，导致“测试正常但实际不可用”）。
-- 490 修复：`DnsIpRouting` 的 `resolve` 动作优先使用 `dns-direct`（默认 `https://223.5.5.5/dns-query`，直连稳定），不再把普通域名解析绑定到经节点的 `dns-remote`。
+- 489 修复：`dns-remote` 改为通过代理连接（公共 DoH 直连可能超时，导致“测试正常但实际不可用”）。
+- 490 修复：`DnsIpRouting` 的 `resolve` 动作优先使用 `dns-direct`（默认 `PUBLIC_DOH_URL`，直连稳定），不再把普通域名解析绑定到经节点的 `dns-remote`。
 - 491 修复：订阅 DNS 同时写入应用文件目录。VPN 内核在 `:bg` 进程，SharedPreferences 跨进程缓存导致实际连接配置拿不到订阅 DNS，而测试进程能拿到。
 - 492 修复：订阅 DNS 文件增加 `_latest` 兜底，并在主进程启动时把 SharedPreferences 里的 DNS 自动迁移到文件，避免分组 id 不一致或未重新更新订阅时 VPN 仍读不到。
 - 493 修复：`SubscriptionDnsFile.read` 再增加直接读取 `shared_prefs/subscription_dns.xml` 的兜底（按 groupId 匹配，找不到时取第一条有效记录），并输出 `SubDnsFile read id=… src=…` 日志，彻底绕开 SharedPreferences 的进程缓存与迁移时序。

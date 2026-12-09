@@ -9,7 +9,7 @@
 ## 依赖
 
 - Go 1.25.x（本项目验证版本 `go1.25.8`）
-- Android NDK r25c（默认查找 `/root/ndk-tc/android-ndk-r25c`）
+- Android NDK r25c（通过 `ANDROID_NDK_ROOT` 指定，示例：`/path/to/android-ndk-r25c`）
 - `clang`、`aarch64-linux-gnu-as`
 - Java 21
 - Android SDK build-tools：`zipalign`、`apksigner`、`aapt`
@@ -23,8 +23,8 @@
 ## 1. 获取源码
 
 ```bash
-git clone https://github.com/weilai090624-code/JiajiaBox.git
-cd JiajiaBox
+git clone https://github.com/OWNER/REPO.git
+cd REPO
 git checkout <tag>
 ```
 
@@ -66,12 +66,12 @@ java -jar smali.jar assemble smali_classes32 -o classes32.dex
 
 ```bash
 python3 -I tools/package_update.py \
-  --base /path/to/base-release.apk \
-  --output /path/to/JiajiaBox-new.apk \
+  --base /path/to/base.apk \
+  --output /path/to/out.apk \
   --version-code 470 \
   --replace classes32.dex=/path/to/classes32.dex \
   --replace lib/arm64-v8a/libgojni.so=build/native/libgojni.so \
-  --keystore /path/to/your.keystore \
+  --keystore /path/to/keystore \
   --ks-alias androiddebugkey \
   --ks-pass android \
   --key-pass android \
@@ -111,7 +111,7 @@ export GH_TOKEN=...
 export GIT_ASKPASS="$PWD/tools/github_askpass.py"
 export GIT_TERMINAL_PROMPT=0
 python3 -I tools/publish_release.py \
-  --repo weilai090624-code/JiajiaBox \
+  --repo OWNER/REPO \
   --tag "$tag" \
   --commit "$(git rev-parse "$tag^{commit}")" \
   --title "JiajiaBox $tag 预发布版" \
