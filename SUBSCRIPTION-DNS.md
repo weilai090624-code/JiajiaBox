@@ -41,7 +41,7 @@ Subscription-Dns: <JSON>
   "servers": [
     {
       "tag": "private",
-      "address": "https://doh.example.com/api/v1/private-dns/<token>/dns-query",
+      "address": "https://private-doh.example.com/dns-query/<TOKEN>",
       "detour": "bypass",
       "address_resolver": "dns-direct"
     }
@@ -49,8 +49,8 @@ Subscription-Dns: <JSON>
   "rules": [
     {
       "domain": [
-        "entry-11111111111111111111111111111111.example.com",
-        "entry-22222222222222222222222222222222.example.com"
+        "node-1.example.com",
+        "node-2.example.com"
       ],
       "server": "private"
     }
@@ -65,14 +65,14 @@ Subscription-Dns: <JSON>
   "servers": [
     {
       "tag": "private",
-      "address": "https://doh.example.com/api/v1/private-dns/<token>/dns-query",
+      "address": "https://private-doh.example.com/dns-query/<TOKEN>",
       "detour": "bypass",
       "address_resolver": "dns-direct"
     }
   ],
   "rules": [
     {
-      "domain_regex": ["^entry-[0-9a-f]+\\.example\\.com$"],
+      "domain_regex": ["^node-[0-9]+\\.example\\.com$"],
       "server": "private"
     }
   ]

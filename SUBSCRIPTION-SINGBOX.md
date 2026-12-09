@@ -37,7 +37,7 @@ JiajiaBox/Android/0.0.5
     {
       "type": "vless",
       "tag": "hk-1",
-      "server": "entry-11111111111111111111111111111111.example.com",
+      "server": "node-1.example.com",
       "server_port": 443,
       "uuid": "00000000-0000-0000-0000-000000000000",
       "flow": "xtls-rprx-vision",
@@ -56,13 +56,13 @@ JiajiaBox/Android/0.0.5
     "servers": [
       {
         "tag": "private-doh",
-        "address": "https://doh.example.com/api/v1/private-dns/<token>/dns-query",
+        "address": "https://private-doh.example.com/dns-query/<TOKEN>",
         "detour": "bypass",
         "address_resolver": "dns-direct"
       },
       {
         "tag": "public-doh",
-        "address": "https://doh.example.com/dns-query",
+        "address": "https://public-doh.example.net/dns-query",
         "detour": "bypass",
         "address_resolver": "dns-direct"
       }
@@ -70,8 +70,8 @@ JiajiaBox/Android/0.0.5
     "rules": [
       {
         "domain": [
-          "entry-11111111111111111111111111111111.example.com",
-          "entry-22222222222222222222222222222222.example.com"
+          "node-1.example.com",
+          "node-2.example.com"
         ],
         "server": "private-doh"
       }
@@ -152,16 +152,16 @@ JiajiaBox/Android/0.0.5
       {
         "tag": "private-doh",
         "type": "https",
-        "server": "doh.example.com",
+        "server": "private-doh.example.com",
         "server_port": 443,
-        "path": "/api/v1/private-dns/<token>/dns-query",
+        "path": "/dns-query/<TOKEN>",
         "detour": "direct",
         "domain_resolver": "dns-direct"
       },
       {
         "tag": "public-doh",
         "type": "https",
-        "server": "doh.example.com",
+        "server": "public-doh.example.net",
         "server_port": 443,
         "path": "/dns-query",
         "detour": "direct",
@@ -170,7 +170,7 @@ JiajiaBox/Android/0.0.5
     ],
     "rules": [
       {
-        "domain_regex": ["^entry-[0-9a-f]+\\.example\\.com$"],
+        "domain_regex": ["^node-[0-9]+\\.example\\.com$"],
         "server": "private-doh"
       }
     ],
@@ -210,10 +210,10 @@ Clash 格式里通常已经有：
 
 ```yaml
 proxy-server-nameserver-policy:
-  "entry-11111111111111111111111111111111.example.com":
-  - "https://doh.example.com/api/v1/private-dns/<token>/dns-query"
-  "entry-22222222222222222222222222222222.example.com":
-  - "https://doh.example.com/api/v1/private-dns/<token>/dns-query"
+  "node-1.example.com":
+  - "https://private-doh.example.com/dns-query/<TOKEN>"
+  "node-2.example.com":
+  - "https://private-doh.example.com/dns-query/<TOKEN>"
 ```
 
 转换规则：
