@@ -1,22 +1,22 @@
 # 源码与成品上传信息
 
-当前发布版本：`0.0.5 beta`，内部版本号 `672`，Android 包名 `com.linjiajia.top`，架构 `arm64-v8a`。本次发布 672，动效改为弹簧驱动（可打断、带速度交接）；并包含 668 的 DoH 端点修复、667 的排序修复、Google 全系走代理、移除 Play 商店规则与分应用代理。
+当前发布版本：`0.0.5 beta`，内部版本号 `673`，Android 包名 `com.linjiajia.top`，架构 `arm64-v8a`。本次发布 673，修复非 gVisor TUN 栈下内核 TCP 本地回环失败导致的「流量统计正常但无法联网」：运行时配置将 TUN `stack` 固定为 `gvisor`；并包含 672 的弹簧动效、668 的 DoH 端点修复、667 的排序与 Google 分流改动。
 
 | 项目 | 值 |
 | --- | --- |
 | GitHub 仓库 | https://github.com/weilai090624-code/JiajiaBox |
 | Git HTTPS 地址 | https://github.com/weilai090624-code/JiajiaBox.git |
 | 源码分支 | `main` |
-| 对应版本标签 | `v0.0.5-beta.672` |
-| 预发布页面 | https://github.com/weilai090624-code/JiajiaBox/releases/tag/v0.0.5-beta.672 |
-| APK | `JiajiaBox-0.0.5-beta-672-motion-spring-missing-fix.apk` |
-| APK SHA-256 | `5e738779024f31d74207056d4f416fe3b443ba64363b57ad6327b5bbf363c4dd` |
-| 对应源码归档 | `JiajiaBox-v0.0.5-beta.672-source.tar.gz` |
+| 对应版本标签 | `v0.0.5-beta.673` |
+| 预发布页面 | https://github.com/weilai090624-code/JiajiaBox/releases/tag/v0.0.5-beta.673 |
+| APK | `JiajiaBox-0.0.5-beta-673-tun-gvisor-fix.apk` |
+| APK SHA-256 | `bf7e62aa093af85c0a440f1feb5c40dba8be91ee2d2e271ea32c9118f938410a` |
+| 对应源码归档 | `JiajiaBox-v0.0.5-beta.673-source.tar.gz` |
 | 校验清单 | `SHA256SUMS.txt`（含 APK 与源码归档） |
 
 下文命令中的 `OWNER/REPO`、`TAG`、`APK_PATH`、`RELEASE_DIR`、`KEYSTORE_PATH`、`GO_BIN` 均为占位符，按本机实际情况替换。`build/`、缓存、APK、DEX 与 `.so` 产物由 `.gitignore` 排除，APK 作为 Releases 附件发布。
 
-本版主要变化：
+本版主要变化（673 新增 TUN 栈修复，其余沿用 672 及以下）：
 
 - **动效改成弹簧驱动（可打断）**：列表行按压与抽屉开合由「固定时长 + 缓动」换成
   `SpringAnimation`（damping 0.85 / stiffness 200），中途反向会顺着当前速度接上，

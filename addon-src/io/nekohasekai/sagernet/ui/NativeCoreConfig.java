@@ -119,7 +119,7 @@ public final class NativeCoreConfig {
         JSONArray prefix=new JSONArray(),inbounds=root.optJSONArray("inbounds");
         if(inbounds!=null)for(int i=0;i<inbounds.length();i++){
             JSONObject in=inbounds.getJSONObject(i);String tag=in.optString("tag");if(tag.isEmpty()){tag="jiajia-in-"+i;in.put("tag",tag);}JSONArray match=new JSONArray().put(tag);
-            if("tun".equals(in.optString("type"))){
+            if("tun".equals(in.optString("type"))){in.put("stack","gvisor");
                 for(String[] pair:new String[][]{{"address","inet4_address","inet6_address"},{"route_address","inet4_route_address","inet6_route_address"},{"route_exclude_address","inet4_route_exclude_address","inet6_route_exclude_address"}}){
                     for(int j=1;j<3;j++)if(in.has(pair[j])){JSONArray values=array(in.opt(pair[0]));append(values,array(in.remove(pair[j])));in.put(pair[0],values);}
                 }
